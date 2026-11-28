@@ -1,0 +1,1 @@
+import {db} from '@/lib/db';export const dynamic='force-dynamic';export async function GET(){try{return Response.json(await db.project.findMany({where:{published:true},orderBy:[{discipline:'asc'},{position:'asc'},{id:'asc'}],select:{id:true,discipline:true,data:true}}));}catch{return Response.json({error:'Catalog unavailable'},{status:503})}}

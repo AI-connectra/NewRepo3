@@ -1,0 +1,5 @@
+window.connectraCatalogReady = (async () => {
+  const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean = (v,key) => {if(typeof v==='string'){if(key==='src'){try{const u=new URL(v,location.origin);if(u.protocol!=='https:'&&u.origin!==location.origin)return '';return escape(u.href)}catch{return ''}}return escape(v)}if(Array.isArray(v))return v.map(x=>clean(x,key));if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clean(x,k)]));return v};
+  try{const r=await fetch('/api/projects',{cache:'no-store'});if(!r.ok)throw Error('Catalog unavailable');const rows=await r.json();if(!Array.isArray(rows))throw Error('Invalid catalog');for(const row of rows){if(projectsData[row.discipline])projectsData[row.discipline].projects.push(clean(row.data));}}catch(e){const notice=document.createElement('p');notice.textContent='Catalog temporarily unavailable. Please try again later.';notice.setAttribute('role','alert');document.body.prepend(notice);throw e;}
+})();

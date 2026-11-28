@@ -1,0 +1,1 @@
+const {PrismaClient}=require('@prisma/client');const rows=require('../content/projects.json');const db=new PrismaClient();(async()=>{await db.project.createMany({data:rows,skipDuplicates:true});console.log('Seed complete; existing records preserved');})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>db.$disconnect());

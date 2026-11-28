@@ -1,0 +1,2 @@
+export async function stripe(path:string,params?:URLSearchParams){if(!process.env.STRIPE_SECRET_KEY)throw Error('Billing not configured');const r=await fetch('https://api.stripe.com/v1/'+path,{method:params?'POST':'GET',headers:{Authorization:'Bearer '+process.env.STRIPE_SECRET_KEY,...(params?{'Content-Type':'application/x-www-form-urlencoded'}:{})},body:params,signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Billing provider error');return r.json();}
+export function site(){const u=process.env.APP_URL;if(!u)throw Error('APP_URL missing');return new URL(u).origin;}
