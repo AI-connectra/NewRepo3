@@ -1,0 +1,2 @@
+export const disciplines:Record<string,string>={eee:'Electrical Engineering',ece:'Telecommunications',civil:'Civil Engineering',agriculture:'Agriculture',business:'Business & Finance',healthcare:'Healthcare',cs:'Computer Science',mechanical:'Mechanical Engineering',environment:'Environmental Science',education:'Education'};
+export const symbols:Record<string,string>={eee:'zap',ece:'radio',civil:'building',agriculture:'leaf',business:'chart',healthcare:'heart',cs:'code',mechanical:'settings',environment:'globe',education:'book'};

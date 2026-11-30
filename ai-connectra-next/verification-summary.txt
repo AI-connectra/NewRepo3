@@ -1,0 +1,14 @@
+AI Connectra 4.0 — release verification
+
+Catalog: 260 original project IDs, 10 disciplines and 40 curated research-focus records.
+Each guide has a documented source or research resource, a data contract and a task-specific 100-point rubric.
+Nine starters use five CC BY 4.0 data releases; 251 use synthetic teaching inputs.
+Python: 260 project starters executed offline and re-executed from local CSVs. All 18 module labs and 13 method notebooks executed. Zero failures. Content hashes, row counts and individual outcomes are in notebook-test-results.json.
+Node: npm ci, Prisma client generation, npm test, TypeScript check and Next.js production build passed.
+Database: PostgreSQL migrations, seed and safe-upgrade dry run executed on a disposable local database.
+Migration replay: applied a V3 upgrade to unchanged original content, retained its unpublished state and skipped a customized record.
+HTTP: all 260 published notebook downloads matched the executed notebook files. Unknown and unpublished notebooks returned 404.
+Browser: Chromium at desktop and mobile widths. Verified theme persistence, account menu, research and data filters, concrete guide, the module exercise/quiz completion rule, persisted learning progress and mobile project-guide navigation.
+Local identity integration: student access to admin denied; reviewer sign-offs recorded; changed content invalidated existing approvals; stale review rejected; bookmark persisted; checkout remained disabled without operator configuration.
+
+Limits: the identity provider used test identities. Hosted Supabase email delivery, Stripe transactions and live deployment were not exercised. The source notes distinguish measured data, simulations, partial inputs and reference material. Academic and technical reviewer approval of all scientific study designs remains a human editorial task.

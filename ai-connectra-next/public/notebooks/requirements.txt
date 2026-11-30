@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+pandas>=2,<4
+scikit-learn>=1.4,<2
+jupyter>=1,<2
+pillow>=10
+matplotlib>=3.7

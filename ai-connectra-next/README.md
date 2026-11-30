@@ -1,29 +1,96 @@
-# AI Connectra — Next.js migration
+# AI Connectra 4.0 — NewRepo3 Premium Learning & Research Upgrade
 
-Next.js App Router / TypeScript, Prisma 6, Supabase PostgreSQL, Supabase Auth and Storage, optional server-side OpenAI API. The original HTML, CSS, browser navigation and project content are retained using a legacy DOM renderer inside Next.js. The catalog API reads published projects from PostgreSQL; the bundled original catalog is a fallback on database failure. This fallback can expose previously unpublished original records during outages; disable fallback before relying on unpublishing for sensitive content. The admin editor is for trusted operators only: original renderer uses innerHTML and is not hardened for untrusted content. Do not enable public project submissions without sanitizing/replacing that renderer. The UI's original fixed marketing counts may differ from the actual 260 records.
+This is an upgrade of **NewRepo3-master / ai-connectra-next**, not the separate ASP.NET V12 research platform. The existing Next.js App Router, TypeScript, Prisma 6, Supabase Auth/PostgreSQL/Storage, Stripe endpoints, admin allowlist and all original 260 project IDs are retained. The public legacy HTML/DOM renderer is replaced with typed React pages and a responsive navy/blue/teal design system.
 
-## Setup
-1. Use Node.js 22 and create a Supabase project. Copy `.env.example` to `.env` (Next.js and Prisma both read it). Fill `DATABASE_URL` with the Supabase transaction pooler connection string (include `pgbouncer=true` if required by Prisma), `DIRECT_URL` with direct or session pooler URL for migrations. Use the connection strings shown by Supabase, including URL-encoded password. Fill public URL and anon/publishable key. Never commit credentials.
-2. Run `npm install`, `npm run db:deploy`, `npm run db:seed`. Seed is insert-only and preserves existing IDs. Commit generated package-lock.json after verifying install.
-3. In Supabase Authentication, create a confirmed admin account; copy its user UUID into `ADMIN_USER_IDS` (comma-separated). Do not grant admin access by email alone. Public signup is not needed for this version.
-4. For image uploads, create a public `project-media` storage bucket with a 3 MB size limit and PNG/JPEG/WebP allowed MIME types. Apply the SQL below, replacing UUID with the admin UUID. Add further explicit IDs as required. Public images are not for confidential uploads.
+## 1. Local visual preview (no database needed)
+
+Requires Node.js 22+, npm registry access, and a terminal inside `ai-connectra-next`.
+
+```bash
+npm ci
+CATALOG_PREVIEW=1 npm run dev
+```
+
+On Windows PowerShell:
+
+```powershell
+npm ci
+$env:CATALOG_PREVIEW="1"
+npm run dev
+```
+
+Open `http://localhost:3000`. The preview uses the bundled seed catalog and clearly labels it as local preview data. Academy, research guides and practice notebooks work without account credentials. Student login, live courses, recommendations, administration and billing require real configuration. The preview flag is deliberately ignored in production. Database outages in production never fall back to seed records.
+
+## 2. Production setup / existing NewRepo3 deployment
+
+1. Back up the existing PostgreSQL database and keep a copy of the existing Git branch. Create a separate review branch.
+2. Copy `.env.example` to `.env` locally and configure Supabase pooler/direct connection strings, public URL and anon/publishable key, and the comma-separated confirmed administrator user UUIDs. Keep secrets out of Git. Do not commit `.env`.
+3. Run:
+
+```bash
+npm ci
+npm run db:deploy
+npm run db:upgrade-catalog
+```
+
+The catalog upgrade command is a **dry run** by default. Inspect `catalog-upgrade-report.json`: it identifies original, already upgraded, missing and customized project records. Only records whose data hash matches the original NewRepo3 seed or its released V3 data are eligible; publication state and position are not overwritten. Customized records are skipped for manual merging. Back up before applying:
+
+```bash
+npm run db:upgrade-catalog -- --apply
+npm run db:seed
+npm test
+npm run typecheck
+npm run build
+```
+
+`db:seed` is insert-only. Run it only if you want missing original records restored as new published seed records. If previously deleted projects were deliberately removed, do not seed missing records without review. For a new database use `npm run db:deploy` then `npm run db:seed`.
+
+4. Configure Supabase email confirmation and allow the canonical `/reset-password` redirect. For image uploads use a `project-media` storage bucket configured for PNG/JPEG/WebP and a 3 MB limit. Public project images are not private data. Example explicit admin upload policy (replace with the confirmed admin UUID):
 
 ```sql
 create policy "Connectra admin uploads" on storage.objects for insert to authenticated
 with check (bucket_id = 'project-media' and auth.uid() in ('REPLACE_WITH_ADMIN_UUID'::uuid) and (storage.foldername(name))[1] = auth.uid()::text);
 ```
 
-5. Optional: set `OPENAI_API_KEY` and `OPENAI_MODEL` to a model available to your account supporting chat completions. AI requests are admin-only, capped at 20 attempts per user per UTC day. Drafts are not automatically published.
-6. `npm run dev` then open http://localhost:3000 and `/admin`. Run `npm run typecheck` and `npm run build` before release. Test login, unauthorized API requests, CRUD, database outage, hash navigation, upload and AI calls. Never store untrusted HTML in project data.
+5. Deploy on Vercel using the `ai-connectra-next` root, Node 22, `npm run build`. Configure all relevant environment variables and canonical `APP_URL`. Never set `CATALOG_PREVIEW` in production. Apply database migrations and catalog upgrades from an authorized environment. Test all routes and permissions in staging before switching live traffic.
 
-## Deploy from GitHub to Vercel
-Push contents of this folder to a new GitHub repository. Import it into Vercel, select Next.js, Node 22, default output and build command (`npm run build`). Set environment variables from `.env.example` in Vercel, including server-only secrets. Apply database migrations and seed separately before deploying. Add the Vercel domain to Supabase Auth configuration. Do not use local SQLite or filesystem uploads on Vercel. The deployment is not live-tested; dependency installation was blocked by DNS in the authoring environment. No user accounts or external services were created. The admin is a basic JSON editor, not the final polished CMS. Public accounts, bookmarks, subscriptions, dynamic discipline metadata, SSR project routes and public submissions are future work.
+## 3. Application routes
 
-## Release 2 — platform modules
-Run the existing setup instructions, then `npm run db:deploy` (additive migration) and `npm run db:seed` (does not overwrite existing projects). Configure Supabase Auth email confirmation and allow `/reset-password` redirect. Admin IDs remain an explicit environment allowlist. Use `/admin` for projects, courses, lessons, SEO, students, subscriptions and reports; `/student` for registration, bookmarks, progress, recommendations and course access. `/courses` lists published courses. New courses are created by admin; no fake course completion or payment data is seeded.
+| Route | Purpose |
+|---|---|
+| `/` | Premium responsive homepage, computed catalog totals and featured projects |
+| `/projects` | Global catalog with search, six filters, pagination and discipline, difficulty and research-focus URL presets |
+| `/projects/[id]` | Structured capstone guide, workflow, metrics, deliverables and assessment rubric |
+| `/projects/[id]/notebook` | Project-specific downloadable exercise, checked against published catalog |
+| `/academy` | Six open stages, 18 modules, lessons, exercises, quizzes and browser-local completion |
+| `/resources` | Candidate datasets, method notebooks, research guides and CSV/Markdown templates |
+| `/courses` | Actual published free/premium courses, with no fictional price or enrollment |
+| `/student` | Authenticated workspace, saved projects, ordered milestones, lessons, profile, recommendations and account billing |
+| `/admin` | Allowlisted administration, structured core project fields, full JSON guide editor, course CMS and reports |
+| `/contact`, `/policies` | Operator support channel and approved policy links |
+| `/about` | Mission, editorial status, access and privacy overview |
 
-### Billing (optional, test mode first)
-Set APP_URL to the canonical site origin, STRIPE_SECRET_KEY, STRIPE_PRICE_ID (recurring price), STRIPE_WEBHOOK_SECRET. Configure Stripe customer portal and webhook `/api/billing/webhook` for customer.subscription.created/updated/deleted. Only authenticated users can initiate checkout; entitlement derives from verified subscription status, not browser redirects. An eligible adult/business operator must configure the provider account and comply with applicable consent/payment rules. Do not accept live payments before duplicate-checkout, cancellation, out-of-order webhook and recovery scenarios are tested. No live credentials included.
+## 4. Capstones and Academy
 
-### Verification and outstanding production work
-`npm test` checks catalog integrity and additive migration structure; GitHub Actions runs actual dependencies, PostgreSQL migration, seed, typecheck and production build. The build and hosted services were not executed in the authoring environment. Test student/admin authorization, payment lifecycle in Stripe test mode, email confirmation/password reset, private premium access, storage policies, all legacy catalog routes and responsive UI. The legacy renderer still uses inline handlers and HTML interpolation; dynamic strings are escaped and the offline project fallback removed, but a full React rewrite, stricter CSP, security review and penetration tests are required before public launch. Some legacy promotional counts and metadata are static. Reports count selected authenticated actions, not unique visitors; lists are capped at 200. The course CMS supports text lessons, not a full video/LMS or assessments; project JSON editing remains available. Add actual course materials, privacy/terms, retention/deletion procedures, operational monitoring and backup testing before launch. AI suggestions use catalog candidates and fall back to keyword ranking when credentials are absent; explanations are not guaranteed accurate. No payment processing or production deployment has been validated.
+Each of the 260 project pages includes a data card, a research source or method reference, an assessment rubric and a downloadable notebook. Every notebook runs offline and accepts a local CSV using its documented schema. The research scope and starter task are identified separately. Forty projects have a research-focus tag.
+
+Nine starters use published observations from five data releases. Concrete strength uses 1,030 laboratory observations, solar forecasting uses 269 contiguous hours of PVDAQ measurements, appliance-energy forecasting uses 336 hours, rice classification uses 3,810 grains, and product sentiment uses 1,000 labelled sentences. Data creators, source URLs, transformations, limitations and licenses are recorded in `public/datasets/credits.json` and in the notebooks. The other 251 starters use explicitly labelled original synthetic examples. A linked source can provide context, a simulator, or one component of the full study. Each source note explains its applicability. Confirm the exact release and rights for the proposed study.
+
+The Academy includes 18 dedicated notebooks and attributed videos in six stages. Module completion combines a practical exercise and a correct self-check. The resource library also has 13 method demonstrations.
+
+To replay the notebooks:
+
+```bash
+python -m pip install -r public/notebooks/requirements.txt
+python scripts/curriculum/verify.py
+```
+
+The verifier executes each distributed notebook. It exports every project input table and reruns its notebook through the CSV import path. Update project specifications in `content/practice-designs.tsv`, research links in `content/domain-sources.tsv`, and run `python scripts/curriculum/build.py` after editing them. Run `python scripts/curriculum/modules.py` to regenerate module labs. Changing project content creates a new review revision. An authorized reviewer can record a technical or academic sign-off with evidence in the project editor. Drafts remain visible when the publication switch is enabled.
+
+## 5. Enrollment and public policies
+
+Set `SUPPORT_EMAIL`, `PRIVACY_POLICY_URL`, `ENROLLMENT_TERMS_URL` and `REFUND_POLICY_URL` to the operator’s approved public details. These values appear on the contact and policy pages. Paid checkout requires them, a published premium course, Stripe price and webhook configuration, and `BILLING_ENABLED=1`. The Stripe customer portal remains available to existing eligible subscribers. Course prices come from the configured checkout.
+
+## 6. Verification
+
+See `docs/IMPLEMENTATION_CHECKLIST.md` and `verification-summary.txt`. The local integration checks use a disposable PostgreSQL instance and test identities. They do not exercise a hosted Supabase project, real subscriptions or live payments. Domain reviewers sign off individual project revisions after checking the scientific assumptions, data rights, bibliography and study design.

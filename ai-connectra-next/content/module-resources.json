@@ -1,0 +1,92 @@
+{
+  "Python fundamentals": {
+    "notebook": "modules/functions",
+    "label": "MIT OpenCourseWare · Decomposition, Abstraction, and Functions",
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-4-decomposition-abstraction-and-functions/"
+  },
+  "NumPy and Pandas": {
+    "notebook": "modules/dataframes",
+    "label": "Corey Schafer · Getting Started with pandas",
+    "url": "https://www.youtube.com/watch?v=ZyhVh-qRZPA"
+  },
+  "Visualization and reproducibility": {
+    "notebook": "modules/visualize",
+    "label": "Corey Schafer · Creating and Customizing Our First Plots",
+    "url": "https://www.youtube.com/watch?v=0No92UJPOhA"
+  },
+  "Linear algebra": {
+    "notebook": "modules/vectors",
+    "label": "MIT OpenCourseWare · Projection Matrices and Least Squares",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/"
+  },
+  "Probability and statistics": {
+    "notebook": "modules/sampling",
+    "label": "3Blue1Brown · The Central Limit Theorem",
+    "url": "https://www.youtube.com/watch?v=zeJD6dqJ5lo"
+  },
+  "Optimization": {
+    "notebook": "modules/descent",
+    "label": "3Blue1Brown · Gradient Descent",
+    "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w"
+  },
+  "Regression": {
+    "notebook": "modules/regression-lab",
+    "label": "StatQuest · Linear Regression",
+    "url": "https://www.youtube.com/watch?v=nk2CQITm_eo"
+  },
+  "Classification and calibration": {
+    "notebook": "modules/classification-lab",
+    "label": "StatQuest · Logistic Regression",
+    "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8"
+  },
+  "Clustering and anomaly detection": {
+    "notebook": "modules/anomalies",
+    "label": "StatQuest · K-means Clustering",
+    "url": "https://www.youtube.com/watch?v=4b5d3muPQmA"
+  },
+  "Neural networks": {
+    "notebook": "modules/network",
+    "label": "PyTorch · Training with PyTorch",
+    "url": "https://www.youtube.com/watch?v=jF43_wj_DCQ"
+  },
+  "Vision and transfer learning": {
+    "notebook": "modules/vision-lab",
+    "label": "PyTorch · Transfer Learning for Computer Vision",
+    "url": "https://www.youtube.com/watch?v=h-rvIsD7WOo"
+  },
+  "Sequence models and transformers": {
+    "notebook": "modules/attention",
+    "label": "3Blue1Brown · Attention in Transformers, Step by Step",
+    "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc"
+  },
+  "Choose and scope a capstone": {
+    "notebook": "modules/scope",
+    "label": "Google for Developers · Machine Learning Generalization",
+    "url": "https://www.youtube.com/watch?v=TyT8i8YIcwI"
+  },
+  "Domain validation": {
+    "notebook": "modules/validation",
+    "label": "StatQuest · Cross Validation",
+    "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
+  },
+  "Compare and interpret": {
+    "notebook": "modules/comparison",
+    "label": "Google for Developers · Generalization and Held-out Evidence",
+    "url": "https://www.youtube.com/watch?v=TyT8i8YIcwI"
+  },
+  "Literature and research gaps": {
+    "notebook": "modules/literature",
+    "label": "Cochrane · What Is Evidence Synthesis?",
+    "url": "https://www.youtube.com/watch?v=nZR0xQmZVQg"
+  },
+  "Reproducible experiments": {
+    "notebook": "modules/manifest",
+    "label": "Kirstie Whitaker · The Turing Way, PyData London",
+    "url": "https://www.youtube.com/watch?v=IG3PcZ6EhiU"
+  },
+  "Responsible deployment and reporting": {
+    "notebook": "modules/model-card",
+    "label": "Machine Learning Experts · Margaret Mitchell on Model Reporting",
+    "url": "https://www.youtube.com/watch?v=FpIxYGyJBbs"
+  }
+}

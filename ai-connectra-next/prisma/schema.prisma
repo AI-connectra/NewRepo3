@@ -7,6 +7,7 @@ datasource db {
  directUrl = env("DIRECT_URL")
 }
 model Project {
+ reviews ProjectReview[]
  id String @id
  discipline String
  position Int
@@ -77,4 +78,15 @@ model AnalyticsEvent {
 model SiteSetting {
  key String @id
  value String
+}
+
+model ProjectReview {
+ projectId String
+ revision String
+ role String
+ reviewerId String
+ note String
+ createdAt DateTime @default(now())
+ project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+ @@id([projectId,revision,role])
 }

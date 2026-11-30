@@ -1,0 +1,51 @@
+{
+  "concrete": {
+    "ids": [
+      "civil-22",
+      "civ-10"
+    ],
+    "credit": "I-Cheng Yeh, Concrete Compressive Strength, UCI Machine Learning Repository",
+    "url": "https://doi.org/10.24432/C5PK67",
+    "changes": "All 1,030 rows retained. Shortened column names and added a grouping ID for identical seven-ingredient mixes.",
+    "limitations": "One published laboratory dataset. Grouped internal validation does not establish performance on a new laboratory or concrete formulation."
+  },
+  "appliances": {
+    "ids": [
+      "eee-17",
+      "civ-14",
+      "civil-25"
+    ],
+    "credit": "Luis Candanedo, Véronique Feldheim and Dominique Deramaix, Appliances Energy Prediction, UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "changes": "First 336 complete hourly bins from the released ten-minute series. Summed appliance Wh and converted to kWh. Averaged indoor kitchen and outdoor temperatures.",
+    "limitations": "One house and two weeks. The measured target is appliance energy, which covers only part of total building demand."
+  },
+  "rice": {
+    "ids": [
+      "agr-10",
+      "agr-13"
+    ],
+    "credit": "İlker Cinar and Murat Koklu, Rice (Cammeo and Osmancik), UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/545/rice+cammeo+and+osmancik",
+    "changes": "All 3,810 grain records retained. Selected pixel area, perimeter and variety; added a row identifier.",
+    "limitations": "The distributed table has no independent harvest-lot key. The included split evaluates unseen grain records only."
+  },
+  "sentiment": {
+    "ids": [
+      "biz-06"
+    ],
+    "credit": "Dimitrios Kotzias, Sentiment Labelled Sentences, UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences",
+    "changes": "Amazon subset of 1,000 labelled sentences. Converted integer sentiment labels to words and grouped normalized duplicate sentences.",
+    "limitations": "Product and reviewer identities are unavailable. Grouping duplicate text cannot establish generalization to new products or reviewers."
+  },
+  "solar": {
+    "ids": [
+      "eee-04"
+    ],
+    "credit": "National Renewable Energy Laboratory, Photovoltaic Data Acquisition (PVDAQ) Public Datasets, system 10",
+    "url": "https://doi.org/10.25984/1846021",
+    "changes": "Longest contiguous sequence of complete hours in system 10 across June 1–14, 2011: 269 hours from 2011-06-03 19:00:00 to 2011-06-14 23:00:00, in source clock time. Hourly means of AC power (W converted to kW), plane-of-array irradiance and ambient temperature. Preserved small negative nighttime sensor readings.",
+    "limitations": "One array and a short summer interval. Use earlier observed weather only. Test seasonal transfer on additional dates."
+  }
+}
