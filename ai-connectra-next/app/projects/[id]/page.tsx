@@ -1,8 +1,148 @@
 import notebookRuns from '@/notebook-test-results.json';
-import {reviewStatus} from '@/lib/reviews';
-import {getPractice} from '@/lib/practice';
-import Link from 'next/link';import {getProject} from '@/lib/catalog';import {disciplines} from '@/lib/taxonomy';import {notFound} from 'next/navigation';import type {Metadata} from 'next';import {Icon} from '@/components/icon';import {getGuide,families} from '@/lib/guide';
-export const dynamic='force-dynamic';type Props={params:Promise<{id:string}>};const txt=(v:unknown)=>typeof v==='string'?v:undefined;const safe=(s:string)=>/^https:\/\//i.test(s);
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {id}=await params;const p=await getProject(id).catch(()=>null);return p?{title:p.data.title+' | AI Connectra',description:p.data.summary?.slice(0,160)}:{title:'Project unavailable',robots:{index:false}}}
-function List({items,ordered=false}:{items?:string[];ordered?:boolean}){const Tag=ordered?'ol':'ul';return items?.length?<Tag>{items.map((x,i)=><li key={i}>{x}</li>)}</Tag>:<p className="muted">Pending editorial review.</p>}
-export default async function ProjectPage({params}:Props){const {id}=await params;let p;try{p=await getProject(id)}catch{return <main className="wrap section"><h1>Project temporarily unavailable</h1><p>The live catalog could not be reached.</p><Link href="/projects">Return to catalog</Link></main>}if(!p)notFound();const d=p.data,g=getGuide(d.guide),practice=getPractice(d.practice);const run=Object.hasOwn(notebookRuns.projects,id)?notebookRuns.projects[id as keyof typeof notebookRuns.projects]:undefined;const tested=Boolean(run&&run.sha256===d.notebookSha256);const reviews=await reviewStatus(p.id,d).catch(()=>null);const sections=[['overview','Overview'],['background','Scientific background'],['question','Research question'],['objectives','Learning objectives'],['dataset','Data & prerequisites'],['methods','Methods & architecture'],['implementation','Implementation'],['evaluation','Evaluation'],['deliverables','Deliverables'],['extensions','Extensions & ethics'],['references','References'],['rubric','Assessment']];return <main className="wrap section"><div className="page-intro"><p className="muted"><Link href="/projects">Projects</Link> / <Link href={'/projects?discipline='+p.discipline}>{disciplines[p.discipline]||p.discipline}</Link></p><div className="project-tags"><span className="tag">{d.difficulty||'Unspecified'}</span><span><Icon name="clock" size={16}/>{d.duration}</span><span>{g?.method}</span></div><h1 style={{marginTop:16}}>{d.title}</h1><p>{d.summary}</p><p className="notice">{reviews===null?'Review status unavailable':reviews.length===2?'Technical and academic reviews recorded':reviews.length===1?reviews[0].role+' review recorded · second review pending':'Draft · technical and academic reviews pending'}</p><div className="actions"><Link className="button primary" href={'/student?project='+encodeURIComponent(p.id)}>Save and track project <Icon name="arrow" size={17}/></Link><Link className="button secondary" href="/projects">Browse projects</Link></div></div><div className="detail-grid"><div><section className="plain-card detail-section" id="overview"><h2>Project overview</h2><p>{txt(d.description)||d.summary}</p><h3>Problem statement</h3><p>{txt(d.problem)}</p>{txt(d.project_scope_note)&&<p className="notice">{txt(d.project_scope_note)}</p>}</section><section className="plain-card detail-section" id="background"><h2>Scientific background</h2><p>{g?.background||'Domain background needs editorial review.'}</p></section><section className="plain-card detail-section" id="question"><h2>Research question</h2><p>{g?.research_question||txt(d.challenge)}</p></section><section className="plain-card detail-section" id="objectives"><h2>Learning objectives</h2><List items={g?.learning_objectives}/></section><section className="plain-card detail-section" id="dataset"><h2>Dataset and prerequisites</h2><p>{g?.dataset||txt(d.data_pipeline)}</p>{practice&&<><h3>Starter dataset</h3><p>{practice.activity}</p><dl><dt>Records and format</dt><dd>{practice.records.toLocaleString('en-US')} rows · {practice.kind} · {practice.format} export and import</dd><dt>Inputs</dt><dd>{practice.inputs.join(', ')}</dd><dt>Outcome or labels</dt><dd>{practice.output}</dd><dt>Independent unit</dt><dd>{practice.group}</dd><dt>License and limitations</dt><dd>{practice.license}. {practice.scope}</dd></dl>{practice.file&&/^[a-z-]+$/.test(practice.file)&&<p><a download href={'/datasets/'+practice.file+'.csv'}>Download source CSV</a> · <a href="/datasets/credits.json">Attribution and transformations</a></p>}</>}<h3>Data source</h3><p>{g?.source?.url&&safe(g.source.url)?<a href={g.source.url} target="_blank" rel="noreferrer">{g.source.name}</a>:g?.source?.name||'Not selected'}</p><p className="muted">{g?.source?.notes||'Confirm access, license, size and provenance.'}</p><h3>Prerequisites</h3><p>{g?.prerequisites||txt(d.prerequisites)}</p><h3>Tools and hardware</h3><p>{Array.isArray(d.tech_stack)?d.tech_stack.join(' · '):''}</p><p>{txt(d.hardware_target)}</p></section><section className="plain-card detail-section" id="methods"><h2>Baseline and methodology</h2><h3>Baseline</h3><p>{g?.baseline||'Define a fair baseline.'}</p><h3>Candidate extension</h3><p>{g?.methodology||txt(d.ai_technique)}</p><h3>Project workflow</h3><ol className="project-workflow" aria-label="Project workflow">{(g?.workflow||['Define inputs','Prepare data','Build baseline','Evaluate']).map((v,i)=><li key={i}><strong>{i+1} →</strong>{v}</li>)}</ol>{p.id==='cs-07'&&Array.isArray(d.gallery_images)&&<details className="guide-section"><summary>Existing benchmark illustration</summary><p>{txt(d.gallery_caption)}</p><div className="card-grid">{(d.gallery_images as {src:string;label:string}[]).filter(v=>/^data:image\/(png|jpeg|webp);base64,/.test(v.src)).map((v,i)=><figure key={i} style={{margin:0}}><img src={v.src} alt={v.label} style={{width:'100%',borderRadius:8}}/><figcaption>{v.label}</figcaption></figure>)}</div></details>}</section><section className="plain-card detail-section" id="implementation"><h2>Implementation guide</h2>{tested&&<p><Icon name="check" size={16}/> Starter tested on the supplied data and on a CSV re-import.</p>}<List items={g?.implementation} ordered/>{g?.notebook&&families.includes(g.notebook.id)&&<><p className="notice">{g.notebook.label}. Adapt the input contract and validation protocol before using real data.</p><a className="button primary" href={'/projects/'+encodeURIComponent(p.id)+'/notebook'} download>Download practice notebook</a></>}</section><section className="plain-card detail-section" id="evaluation"><h2>Evaluation protocol</h2><p>{g?.evaluation||txt(d.performance_metrics)}</p><h3>Independent validation</h3><p>{g?.validation}</p></section><section className="plain-card detail-section" id="deliverables"><h2>Expected deliverables</h2><List items={g?.deliverables}/></section><section className="plain-card detail-section" id="extensions"><h2>Research extensions</h2><List items={g?.extensions}/><h3>Ethics and limitations</h3><p>{g?.ethics}</p></section><section className="plain-card detail-section" id="references"><h2>References and further reading</h2><p className="muted">Use the cited material to justify the baseline and validation design. Record which findings apply to your population and data.</p><ul>{g?.references?.filter(r=>safe(r.url)).map((r,i)=><li key={i}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}</ul></section><section className="plain-card detail-section" id="rubric"><h2>Assessment rubric</h2><table className="rubric"><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>{g?.rubric?.map(r=><tr key={r.criterion}><td>{r.criterion}</td><td>{r.points}</td></tr>)}</tbody></table></section></div><aside className="plain-card detail-nav"><h3>In this project</h3>{sections.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}<hr/><p className="muted">Data: {g?.dataset_status||'Source to verify'}<br/>Compute: {g?.hardware||'To be scoped'}</p></aside></div></main>}
+import { reviewStatus } from '@/lib/reviews';
+import { getPractice } from '@/lib/practice';
+import { ProjectMentor } from '@/components/project-mentor';
+import { ProjectWorkspace } from '@/components/project-workspace';
+import Link from 'next/link';
+import { getProject } from '@/lib/catalog';
+import { disciplines, symbols } from '@/lib/taxonomy';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { Icon } from '@/components/icon';
+import { getGuide, families } from '@/lib/guide';
+
+export const dynamic = 'force-dynamic';
+
+type Props = { params: Promise<{ id: string }> };
+
+const txt = (v: unknown) => (typeof v === 'string' ? v : undefined);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const p = await getProject(id).catch(() => null);
+  return p
+    ? {
+        title: p.data.title + ' | AI Connectra',
+        description: p.data.summary?.slice(0, 160),
+      }
+    : { title: 'Project unavailable', robots: { index: false } };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { id } = await params;
+  let p;
+  try {
+    p = await getProject(id);
+  } catch {
+    return (
+      <main className="wrap section">
+        <h1>Project temporarily unavailable</h1>
+        <p>The live catalog could not be reached.</p>
+        <Link href="/projects">Return to catalog</Link>
+      </main>
+    );
+  }
+  if (!p) notFound();
+
+  const d = p.data;
+  const g = getGuide(d.guide);
+  const practice = getPractice(d.practice);
+  const run = Object.hasOwn(notebookRuns.projects, id)
+    ? notebookRuns.projects[id as keyof typeof notebookRuns.projects]
+    : undefined;
+  const tested = Boolean(run && run.sha256 === d.notebookSha256);
+  const reviews = await reviewStatus(p.id, d).catch(() => null);
+  const hasNotebook = Boolean(g?.notebook && families.includes(g.notebook.id));
+
+  const reviewLabel =
+    reviews === null
+      ? 'Review unavailable'
+      : reviews.length === 2
+        ? 'Reviewed'
+        : reviews.length === 1
+          ? `${reviews[0].role} reviewed`
+          : 'Draft';
+
+  return (
+    <main className="wrap section">
+      <div className="page-intro" style={{ paddingTop: 18, paddingBottom: 20 }}>
+        <nav className="discipline-nav compact" aria-label="Switch discipline">
+          <Link className="discipline-pill" href="/projects">
+            All disciplines
+          </Link>
+          {Object.entries(disciplines).map(([k, label]) => (
+            <Link
+              key={k}
+              href={'/projects?discipline=' + k}
+              className={
+                p.discipline === k ? 'discipline-pill active' : 'discipline-pill'
+              }
+              aria-current={p.discipline === k ? 'page' : undefined}
+            >
+              <Icon name={symbols[k]} size={14} />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="intro-top-row">
+          <div className="project-tags">
+            <span className="tag tag-solid-teal">
+              {disciplines[p.discipline] || p.discipline}
+            </span>
+            {g?.method && <span className="tag tag-solid-teal">{g.method}</span>}
+            <span className="tag tag-solid-teal">{reviewLabel}</span>
+          </div>
+
+          <div className="project-tags">
+            <span className="tag">
+              Difficulty: {d.difficulty || 'Unspecified'}
+            </span>
+            {d.duration && (
+              <span className="tag">
+                <Icon name="clock" size={14} />
+                {d.duration}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <h1 style={{ marginBottom: 10 }}>{d.title}</h1>
+        <p style={{ marginBottom: 0 }}>{d.summary}</p>
+      </div>
+
+      <ProjectWorkspace
+        projectId={p.id}
+        projectTitle={d.title}
+        overviewText={txt(d.description) || d.summary || ''}
+        problemText={txt(d.problem)}
+        scopeNote={txt(d.project_scope_note)}
+        challengeText={txt(d.challenge)}
+        dataPipelineText={txt(d.data_pipeline)}
+        prerequisitesText={txt(d.prerequisites)}
+        techStack={Array.isArray(d.tech_stack) ? d.tech_stack.map(String) : []}
+        hardwareTarget={txt(d.hardware_target)}
+        aiTechniqueText={txt(d.ai_technique)}
+        performanceMetricsText={txt(d.performance_metrics)}
+        guide={g}
+        practice={practice}
+        tested={tested}
+        hasNotebook={hasNotebook}
+        galleryCaption={txt(d.gallery_caption)}
+        galleryImages={
+          Array.isArray(d.gallery_images)
+            ? (d.gallery_images as { src: string; label: string }[])
+            : undefined
+        }
+        mentorSlot={
+          <ProjectMentor
+            projectId={p.id}
+            projectTitle={d.title}
+            independentUnit={practice?.group}
+            method={g?.method}
+          />
+        }
+      />
+    </main>
+  );
+}
