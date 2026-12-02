@@ -1,8 +1,10 @@
 import notebookRuns from '@/notebook-test-results.json';
 import { reviewStatus } from '@/lib/reviews';
 import { getPractice } from '@/lib/practice';
+import { buildHybridProjectModel } from '@/lib/project-template';
 import { ProjectMentor } from '@/components/project-mentor';
 import { ProjectWorkspace } from '@/components/project-workspace';
+import { HeroProjectVisual } from '@/components/project-visuals';
 import Link from 'next/link';
 import { getProject } from '@/lib/catalog';
 import { disciplines, symbols } from '@/lib/taxonomy';
@@ -54,6 +56,15 @@ export default async function ProjectPage({ params }: Props) {
   const reviews = await reviewStatus(p.id, d).catch(() => null);
   const hasNotebook = Boolean(g?.notebook && families.includes(g.notebook.id));
 
+  const disciplineName = disciplines[p.discipline] || p.discipline;
+  const hybrid = buildHybridProjectModel({
+    id: p.id,
+    disciplineName,
+    data: d,
+    guide: g,
+    practice,
+  });
+
   const reviewLabel =
     reviews === null
       ? 'Review unavailable'
@@ -64,8 +75,8 @@ export default async function ProjectPage({ params }: Props) {
           : 'Draft';
 
   return (
-    <main className="wrap section">
-      <div className="page-intro" style={{ paddingTop: 18, paddingBottom: 20 }}>
+    <main className="wrap section project-portal">
+      <div className="page-intro" style={{ paddingTop: 18, paddingBottom: 22 }}>
         <nav className="discipline-nav compact" aria-label="Switch discipline">
           <Link className="discipline-pill" href="/projects">
             All disciplines
@@ -87,9 +98,8 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="intro-top-row">
           <div className="project-tags">
-            <span className="tag tag-solid-teal">
-              {disciplines[p.discipline] || p.discipline}
-            </span>
+            <span className="tag tag-solid-teal">{p.id.toUpperCase()}</span>
+            <span className="tag tag-solid-teal">{disciplineName}</span>
             {g?.method && <span className="tag tag-solid-teal">{g.method}</span>}
             <span className="tag tag-solid-teal">{reviewLabel}</span>
           </div>
@@ -104,16 +114,50 @@ export default async function ProjectPage({ params }: Props) {
                 {d.duration}
               </span>
             )}
+            {txt(d.format) && <span className="tag">{txt(d.format)}</span>}
           </div>
         </div>
 
-        <h1 style={{ marginBottom: 10 }}>{d.title}</h1>
-        <p style={{ marginBottom: 0 }}>{d.summary}</p>
+        <div className="project-hero-grid">
+          <div>
+            <h1 style={{ marginBottom: 10 }}>{d.title}</h1>
+            <p style={{ marginBottom: 16 }}>{d.summary}</p>
+            <div className="actions">
+              <a className="button primary" href="#workspace-top">
+                Start Project <Icon name="arrow" size={16} />
+              </a>
+              <Link
+                className="button secondary"
+                href={'/student?project=' + encodeURIComponent(p.id)}
+              >
+                Save Project
+              </Link>
+            </div>
+          </div>
+
+          <HeroProjectVisual
+            discipline={p.discipline}
+            disciplineName={disciplineName}
+            projectId={p.id}
+            method={g?.method || 'Applied AI'}
+            notebookFamily={g?.notebook?.id || 'regression'}
+            inputs={practice?.inputs || []}
+            output={practice?.output || 'target'}
+            unit={practice?.group || 'evaluation unit'}
+            records={practice?.records}
+            format={practice?.format}
+          />
+        </div>
       </div>
 
       <ProjectWorkspace
         projectId={p.id}
+        discipline={p.discipline}
+        disciplineName={disciplineName}
         projectTitle={d.title}
+        difficulty={d.difficulty || 'Unspecified'}
+        duration={d.duration || 'Self-paced'}
+        formatLabel={txt(d.format) || 'Guided capstone'}
         overviewText={txt(d.description) || d.summary || ''}
         problemText={txt(d.problem)}
         scopeNote={txt(d.project_scope_note)}
@@ -124,6 +168,7 @@ export default async function ProjectPage({ params }: Props) {
         hardwareTarget={txt(d.hardware_target)}
         aiTechniqueText={txt(d.ai_technique)}
         performanceMetricsText={txt(d.performance_metrics)}
+        codeSnippet={txt(d.code_snippet)}
         guide={g}
         practice={practice}
         tested={tested}
@@ -134,6 +179,7 @@ export default async function ProjectPage({ params }: Props) {
             ? (d.gallery_images as { src: string; label: string }[])
             : undefined
         }
+        hybrid={hybrid}
         mentorSlot={
           <ProjectMentor
             projectId={p.id}

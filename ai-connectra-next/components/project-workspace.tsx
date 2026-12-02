@@ -3,12 +3,19 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Icon } from '@/components/icon';
+import { IllustrativeResultsVisuals } from '@/components/project-visuals';
 import type { Guide } from '@/lib/guide';
 import type { Practice } from '@/lib/practice';
+import type { HybridProjectModel, PathwayId } from '@/lib/project-template';
 
 type Props = {
   projectId: string;
+  discipline: string;
+  disciplineName: string;
   projectTitle: string;
+  difficulty: string;
+  duration: string;
+  formatLabel: string;
   overviewText: string;
   problemText?: string;
   scopeNote?: string;
@@ -19,24 +26,62 @@ type Props = {
   hardwareTarget?: string;
   aiTechniqueText?: string;
   performanceMetricsText?: string;
+  codeSnippet?: string;
   guide?: Guide;
   practice?: Practice;
   tested: boolean;
   hasNotebook: boolean;
   galleryCaption?: string;
   galleryImages?: { src: string; label: string }[];
+  hybrid: HybridProjectModel;
   mentorSlot: ReactNode;
 };
 
-const PHASES = [
-  { id: 'scope', num: '1', label: 'Scope & Hypothesis' },
-  { id: 'data', num: '2', label: 'Data & Setup' },
-  { id: 'build', num: '3', label: 'Method & Build' },
-  { id: 'evaluate', num: '4', label: 'Evaluate & Deliver' },
-  { id: 'rubric', num: '5', label: 'Rubric & Mentor' },
+const PORTAL_TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'pathways', label: 'Learning Path' },
+  { id: 'phases', label: 'Project Phases' },
+  { id: 'resources', label: 'Resources' },
+  { id: 'methodology', label: 'Methodology' },
+  { id: 'evaluation', label: 'Evaluation' },
+  { id: 'deliverables', label: 'Deliverables' },
+  { id: 'mentor', label: 'Mentor & Rubric' },
 ] as const;
 
-type PhaseId = (typeof PHASES)[number]['id'];
+type TabId = (typeof PORTAL_TABS)[number]['id'];
+
+const ROADMAP_PHASES = [
+  {
+    num: 1,
+    icon: 'activity',
+    title: 'Scope & Hypothesis',
+    desc: 'Define system, cases, metrics, and research hypothesis.',
+  },
+  {
+    num: 2,
+    icon: 'database',
+    title: 'Data & Setup',
+    desc: 'Set up the environment and prepare training/validation data.',
+  },
+  {
+    num: 3,
+    icon: 'code',
+    title: 'Method & Build',
+    desc: 'Implement domain baseline and candidate AI extension.',
+  },
+  {
+    num: 4,
+    icon: 'chart',
+    title: 'Evaluate & Deliver',
+    desc: 'Compare models on seen and unseen regimes; analyse results.',
+  },
+  {
+    num: 5,
+    icon: 'book',
+    title: 'Rubric & Mentor',
+    desc: 'Review, refine, and finalise according to rubric and feedback.',
+  },
+] as const;
 
 const safeUrl = (s: string) => /^https:\/\//i.test(s);
 
@@ -59,15 +104,14 @@ function PlainList({
   );
 }
 
-function shortCriterion(text: string, idx: number): string {
-  const clean = text.replace(/\.$/, '').trim();
-  const words = clean.split(/\s+/).slice(0, 4).join(' ');
-  return words.length > 26 ? `Criterion ${idx + 1}` : words;
-}
-
 export function ProjectWorkspace({
   projectId,
+  discipline,
+  disciplineName,
   projectTitle,
+  difficulty,
+  duration,
+  formatLabel,
   overviewText,
   problemText,
   scopeNote,
@@ -78,16 +122,22 @@ export function ProjectWorkspace({
   hardwareTarget,
   aiTechniqueText,
   performanceMetricsText,
+  codeSnippet,
   guide,
   practice,
   tested,
   hasNotebook,
   galleryCaption,
   galleryImages,
+  hybrid,
   mentorSlot,
 }: Props) {
-  const [activePhase, setActivePhase] = useState<PhaseId>('scope');
+  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [activePhaseNum, setActivePhaseNum] = useState<number>(1);
+  const [pathway, setPathway] = useState<PathwayId>('build');
+  const [methodDepth, setMethodDepth] = useState<'beginner' | 'advanced'>('beginner');
   const [doneSteps, setDoneSteps] = useState<number[]>([]);
+  const [doneDeliverables, setDoneDeliverables] = useState<number[]>([]);
   const [doneRubric, setDoneRubric] = useState<number[]>([]);
   const [copied, setCopied] = useState(false);
 
@@ -98,26 +148,52 @@ export function ProjectWorkspace({
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw) as {
+          pathway?: PathwayId;
           steps?: number[];
+          deliverables?: number[];
           rubric?: number[];
         };
+        if (parsed.pathway && parsed.pathway in hybrid.pathways) {
+          setPathway(parsed.pathway);
+        }
         if (Array.isArray(parsed.steps)) setDoneSteps(parsed.steps);
+        if (Array.isArray(parsed.deliverables)) {
+          setDoneDeliverables(parsed.deliverables);
+        }
         if (Array.isArray(parsed.rubric)) setDoneRubric(parsed.rubric);
       }
     } catch {
       // Ignore storage read errors
     }
-  }, [storageKey]);
+  }, [storageKey, hybrid.pathways]);
 
-  function persist(nextSteps: number[], nextRubric: number[]) {
+  function persist(
+    nextPathway: PathwayId,
+    nextSteps: number[],
+    nextDeliverables: number[],
+    nextRubric: number[],
+  ) {
     try {
       localStorage.setItem(
         storageKey,
-        JSON.stringify({ steps: nextSteps, rubric: nextRubric }),
+        JSON.stringify({
+          pathway: nextPathway,
+          steps: nextSteps,
+          deliverables: nextDeliverables,
+          rubric: nextRubric,
+        }),
       );
     } catch {
       // Ignore storage write errors
     }
+  }
+
+  function selectPathway(next: PathwayId) {
+    setPathway(next);
+    setDoneDeliverables([]);
+    setDoneRubric([]);
+    setMethodDepth(next === 'learn' ? 'beginner' : 'advanced');
+    persist(next, doneSteps, [], []);
   }
 
   function toggleStep(idx: number) {
@@ -125,7 +201,15 @@ export function ProjectWorkspace({
       ? doneSteps.filter((i) => i !== idx)
       : [...doneSteps, idx];
     setDoneSteps(next);
-    persist(next, doneRubric);
+    persist(pathway, next, doneDeliverables, doneRubric);
+  }
+
+  function toggleDeliverable(idx: number) {
+    const next = doneDeliverables.includes(idx)
+      ? doneDeliverables.filter((i) => i !== idx)
+      : [...doneDeliverables, idx];
+    setDoneDeliverables(next);
+    persist(pathway, doneSteps, next, doneRubric);
   }
 
   function toggleRubric(idx: number) {
@@ -133,13 +217,14 @@ export function ProjectWorkspace({
       ? doneRubric.filter((i) => i !== idx)
       : [...doneRubric, idx];
     setDoneRubric(next);
-    persist(doneSteps, next);
+    persist(pathway, doneSteps, doneDeliverables, next);
   }
 
   function resetProgress() {
     setDoneSteps([]);
+    setDoneDeliverables([]);
     setDoneRubric([]);
-    persist([], []);
+    persist(pathway, [], [], []);
   }
 
   async function copyInputs() {
@@ -153,53 +238,57 @@ export function ProjectWorkspace({
     }
   }
 
+  function jumpToPhase(num: number) {
+    setActivePhaseNum(num);
+    setActiveTab('phases');
+    const el = document.getElementById('workspace-top');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const activePathway = hybrid.pathways[pathway];
   const implSteps = guide?.implementation || [];
-  const rubricItems = guide?.rubric || [];
+  const rubricItems = activePathway.rubric;
   const totalPoints = rubricItems.reduce((sum, r) => sum + r.points, 0) || 100;
   const earnedPoints = rubricItems.reduce(
     (sum, r, idx) => (doneRubric.includes(idx) ? sum + r.points : sum),
     0,
   );
 
-  const totalChecklist = implSteps.length + rubricItems.length;
-  const completedChecklist = doneSteps.length + doneRubric.length;
+  const totalChecklist =
+    implSteps.length + activePathway.deliverables.length + rubricItems.length;
+  const completedChecklist =
+    doneSteps.length + doneDeliverables.length + doneRubric.length;
   const progressPct = totalChecklist
     ? Math.round((completedChecklist / totalChecklist) * 100)
     : 0;
 
-  const currentIdx = PHASES.findIndex((p) => p.id === activePhase);
-  const prevPhase = currentIdx > 0 ? PHASES[currentIdx - 1] : null;
-  const nextPhase =
-    currentIdx < PHASES.length - 1 ? PHASES[currentIdx + 1] : null;
+  const learnPoints = (
+    guide?.learning_objectives?.length
+      ? guide.learning_objectives
+      : activePathway.objectives
+  ).slice(0, 5);
 
-  function switchPhase(id: PhaseId) {
-    setActivePhase(id);
-    const el = document.getElementById('workspace-top');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  const pathwayIcon: Record<PathwayId, string> = {
+    learn: 'book',
+    build: 'code',
+    research: 'search',
+  };
 
   return (
     <div id="workspace-top">
-      <div className="phase-tabs" role="tablist" aria-label="Project phases">
-        {PHASES.map((phase) => (
+      <div className="portal-tabs" role="tablist" aria-label="Project sections">
+        {PORTAL_TABS.map((tab) => (
           <button
-            key={phase.id}
+            key={tab.id}
             type="button"
             role="tab"
-            id={`tab-${phase.id}`}
-            aria-selected={activePhase === phase.id}
-            aria-controls={`panel-${phase.id}`}
-            className={
-              activePhase === phase.id ? 'phase-tab active' : 'phase-tab'
-            }
-            onClick={() => setActivePhase(phase.id)}
+            id={`tab-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            aria-controls={`panel-${tab.id}`}
+            className={activeTab === tab.id ? 'portal-tab active' : 'portal-tab'}
+            onClick={() => setActiveTab(tab.id)}
           >
-            <span>
-              {phase.num}. {phase.label}
-            </span>
-            {activePhase === phase.id && (
-              <span className="phase-badge">{phase.num}</span>
-            )}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -207,87 +296,301 @@ export function ProjectWorkspace({
       <div className="detail-grid">
         <div
           role="tabpanel"
-          id={`panel-${activePhase}`}
-          aria-labelledby={`tab-${activePhase}`}
+          id={`panel-${activeTab}`}
+          aria-labelledby={`tab-${activeTab}`}
         >
-          {activePhase === 'scope' && (
+          {activeTab === 'overview' && (
             <>
-              <section
-                className="plain-card detail-section card-teal-accent"
-                id="question"
-              >
-                <h2>Research Question &amp; Hypothesis</h2>
-                <p>{guide?.research_question || challengeText || overviewText}</p>
+              <section className="plain-card detail-section" id="overview">
+                <h2>Project Overview</h2>
+                <p>{overviewText}</p>
                 {problemText && <p className="muted">{problemText}</p>}
                 {scopeNote && <p className="notice">{scopeNote}</p>}
+
+                <div className="portal-rq-box">
+                  <span className="portal-icon-circle" aria-hidden="true">
+                    <Icon name="activity" size={18} />
+                  </span>
+                  <div>
+                    <strong>Research Question</strong>
+                    <p>
+                      “{guide?.research_question || challengeText || overviewText}”
+                    </p>
+                  </div>
+                </div>
               </section>
 
-              <section className="plain-card detail-section" id="checklist">
-                <h2>Interactive Phase Checklist</h2>
-                {implSteps.length > 0 ? (
-                  <ul className="checklist">
-                    {implSteps.slice(0, 4).map((step, i) => {
-                      const isChecked = doneSteps.includes(i);
-                      return (
-                        <li key={i}>
-                          <label
-                            className={
-                              isChecked
-                                ? 'checklist-item checked'
-                                : 'checklist-item'
-                            }
-                          >
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => toggleStep(i)}
-                            />
-                            <span className="checklist-text">{step}</span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <p className="muted">Pending editorial review.</p>
-                )}
+              <section className="plain-card detail-section" id="pathways-overview">
+                <div className="portal-pathway-grid" role="radiogroup" aria-label="Learning pathways">
+                  {(['learn', 'build', 'research'] as PathwayId[]).map((pid) => {
+                    const spec = hybrid.pathways[pid];
+                    const selected = pathway === pid;
+                    return (
+                      <button
+                        key={pid}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        className={
+                          selected
+                            ? 'portal-pathway-card selected'
+                            : 'portal-pathway-card'
+                        }
+                        onClick={() => selectPathway(pid)}
+                      >
+                        <div className="portal-pathway-head">
+                          <span className="portal-icon-circle">
+                            <Icon name={pathwayIcon[pid]} size={17} />
+                          </span>
+                          <div>
+                            <h3>
+                              {pid === 'learn'
+                                ? 'Learn'
+                                : pid === 'build'
+                                  ? 'Build'
+                                  : 'Research'}
+                            </h3>
+                            <small>{spec.title}</small>
+                          </div>
+                        </div>
+                        <ul>
+                          {spec.activities.slice(0, 3).map((act, idx) => (
+                            <li key={idx}>{act}</li>
+                          ))}
+                        </ul>
+                      </button>
+                    );
+                  })}
+                </div>
               </section>
 
-              <section className="plain-card detail-section" id="overview">
-                <h2>Overview &amp; Scientific Background</h2>
-                <p>{overviewText}</p>
-                <p>
-                  {guide?.background ||
-                    'Domain background needs editorial review.'}
-                </p>
-                <h3>Learning objectives</h3>
-                <PlainList items={guide?.learning_objectives} />
+              <section className="plain-card detail-section" id="phases-overview">
+                <h2>Project Phases</h2>
+                <div className="portal-roadmap">
+                  {ROADMAP_PHASES.map((ph) => (
+                    <button
+                      key={ph.num}
+                      type="button"
+                      className="portal-phase-node"
+                      onClick={() => jumpToPhase(ph.num)}
+                    >
+                      <span className="portal-phase-num">{ph.num}</span>
+                      <span className="portal-phase-icon">
+                        <Icon name={ph.icon} size={22} />
+                      </span>
+                      <strong>{ph.title}</strong>
+                      <span>{ph.desc}</span>
+                    </button>
+                  ))}
+                </div>
               </section>
             </>
           )}
 
-          {activePhase === 'data' && (
-            <section
-              className="plain-card detail-section card-teal-accent"
-              id="dataset"
-            >
-              <h2>Dataset and Prerequisites</h2>
-              <p>{guide?.dataset || dataPipelineText}</p>
+          {activeTab === 'pathways' && (
+            <section className="plain-card detail-section" id="learning-path">
+              <h2>Three Learning Pathways</h2>
+              <p className="muted">
+                Select your preferred pathway. Objectives, methodology depth,
+                deliverables, and the 100-point rubric adapt automatically.
+              </p>
 
-              {practice && (
-                <>
-                  <h3>Starter dataset</h3>
-                  <p>{practice.activity}</p>
+              <div className="portal-pathway-grid" role="radiogroup" aria-label="Learning pathways">
+                {(['learn', 'build', 'research'] as PathwayId[]).map((pid) => {
+                  const spec = hybrid.pathways[pid];
+                  const selected = pathway === pid;
+                  return (
+                    <button
+                      key={pid}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={
+                        selected
+                          ? 'portal-pathway-card selected'
+                          : 'portal-pathway-card'
+                      }
+                      onClick={() => selectPathway(pid)}
+                    >
+                      <div className="portal-pathway-head">
+                        <span className="portal-icon-circle">
+                          <Icon name={pathwayIcon[pid]} size={17} />
+                        </span>
+                        <div>
+                          <h3>{spec.badge}</h3>
+                          <small>{spec.workload}</small>
+                        </div>
+                      </div>
+                      <p style={{ fontSize: '0.85rem', margin: '4px 0 8px' }}>
+                        {spec.audience}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pathway-detail-box">
+                <h3>
+                  {activePathway.badge}: {activePathway.title}
+                </h3>
+                <p>{activePathway.summary}</p>
+                <div className="compare-grid">
+                  <div className="compare-card" style={{ background: '#fff' }}>
+                    <h3>Pathway Objectives</h3>
+                    <PlainList items={activePathway.objectives} />
+                  </div>
+                  <div className="compare-card" style={{ background: '#fff' }}>
+                    <h3>Expected Outputs</h3>
+                    <PlainList items={activePathway.outputs} />
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeTab === 'phases' && (
+            <section className="plain-card detail-section" id="project-phases">
+              <h2>Five-Phase Project Roadmap ({activePathway.badge})</h2>
+              <p className="muted">
+                Expand each phase to review objectives, activities, exercises,
+                and check off completed steps.
+              </p>
+
+              {ROADMAP_PHASES.map((ph) => (
+                <details
+                  key={ph.num}
+                  open={activePhaseNum === ph.num}
+                  className="guide-section"
+                  onToggle={(e) => {
+                    if ((e.currentTarget as HTMLDetailsElement).open) {
+                      setActivePhaseNum(ph.num);
+                    }
+                  }}
+                >
+                  <summary>
+                    Phase {ph.num}: {ph.title} — <span className="muted">{ph.desc}</span>
+                  </summary>
+
+                  <div style={{ paddingTop: 12 }}>
+                    {ph.num === 1 && (
+                      <>
+                        <p>
+                          <strong>Introduction:</strong>{' '}
+                          {guide?.background || overviewText}
+                        </p>
+                        <p>
+                          <strong>Research Question:</strong>{' '}
+                          {guide?.research_question || challengeText}
+                        </p>
+                        <p>
+                          <strong>Expected Output:</strong> One-page protocol
+                          defining {practice?.group || 'evaluation unit'} and{' '}
+                          {practice?.output || 'target'}.
+                        </p>
+                      </>
+                    )}
+
+                    {ph.num === 2 && (
+                      <>
+                        <p>
+                          <strong>Introduction:</strong>{' '}
+                          {guide?.dataset || dataPipelineText}
+                        </p>
+                        {practice && (
+                          <p>
+                            <strong>Practical Exercise:</strong> Inspect the{' '}
+                            {practice.records}-row {practice.format} starter (
+                            <code>{practice.inputs.join(', ')}</code> →{' '}
+                            <code>{practice.output}</code>).
+                          </p>
+                        )}
+                      </>
+                    )}
+
+                    {ph.num === 3 && (
+                      <>
+                        <p>
+                          <strong>Baseline:</strong>{' '}
+                          {guide?.baseline || 'Domain & statistical baseline'}
+                        </p>
+                        <p>
+                          <strong>Extension:</strong>{' '}
+                          {guide?.methodology || aiTechniqueText}
+                        </p>
+                      </>
+                    )}
+
+                    {ph.num === 4 && (
+                      <>
+                        <p>
+                          <strong>Evaluation Protocol:</strong>{' '}
+                          {guide?.evaluation || performanceMetricsText}
+                        </p>
+                        <p>
+                          <strong>Validation Split:</strong> {guide?.validation}
+                        </p>
+                      </>
+                    )}
+
+                    {ph.num === 5 && (
+                      <>
+                        <p>
+                          <strong>Final Review:</strong> Verify deliverables
+                          against the 100-point {activePathway.badge} rubric and
+                          document limitations ({guide?.ethics}).
+                        </p>
+                      </>
+                    )}
+
+                    <h3>Interactive Checklist</h3>
+                    <ul className="checklist">
+                      {implSteps
+                        .filter((_, idx) => idx % 5 === ph.num - 1)
+                        .map((step) => {
+                          const origIdx = implSteps.indexOf(step);
+                          const isChecked = doneSteps.includes(origIdx);
+                          return (
+                            <li key={origIdx}>
+                              <label
+                                className={
+                                  isChecked
+                                    ? 'checklist-item checked'
+                                    : 'checklist-item'
+                                }
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={isChecked}
+                                  onChange={() => toggleStep(origIdx)}
+                                />
+                                <span className="checklist-text">{step}</span>
+                              </label>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                  </div>
+                </details>
+              ))}
+            </section>
+          )}
+
+          {activeTab === 'resources' && (
+            <>
+              <section className="plain-card detail-section" id="dataset">
+                <h2>Dataset Contract &amp; Starter Fixture</h2>
+                <p>{guide?.dataset || dataPipelineText}</p>
+                {practice && (
                   <dl className="spec-grid">
                     <div className="spec-item">
-                      <dt>Records and format</dt>
+                      <dt>Records &amp; Format</dt>
                       <dd>
                         {practice.records.toLocaleString('en-US')} rows ·{' '}
-                        {practice.kind} · {practice.format} export &amp; import
+                        {practice.kind} · {practice.format}
                       </dd>
                     </div>
                     <div className="spec-item">
-                      <dt>Independent unit</dt>
+                      <dt>Independent Unit</dt>
                       <dd>{practice.group}</dd>
                     </div>
                     <div className="spec-item">
@@ -304,246 +607,241 @@ export function ProjectWorkspace({
                       <dd>{practice.inputs.join(', ')}</dd>
                     </div>
                     <div className="spec-item">
-                      <dt>Outcome or labels</dt>
+                      <dt>Target / Labels</dt>
                       <dd>{practice.output}</dd>
                     </div>
-                    <div className="spec-item" style={{ gridColumn: '1 / -1' }}>
-                      <dt>License and limitations</dt>
-                      <dd>
-                        {practice.license}. {practice.scope}
-                      </dd>
-                    </div>
                   </dl>
-                  {practice.file && /^[a-z-]+$/.test(practice.file) && (
-                    <p>
-                      <a download href={'/datasets/' + practice.file + '.csv'}>
-                        Download source CSV
-                      </a>{' '}
-                      ·{' '}
-                      <a href="/datasets/credits.json">
-                        Attribution and transformations
-                      </a>
-                    </p>
-                  )}
-                </>
-              )}
-
-              <h3>Data source</h3>
-              <p>
-                {guide?.source?.url && safeUrl(guide.source.url) ? (
-                  <a href={guide.source.url} target="_blank" rel="noreferrer">
-                    {guide.source.name}
-                  </a>
-                ) : (
-                  guide?.source?.name || 'Not selected'
                 )}
-              </p>
-              <p className="muted">
-                {guide?.source?.notes ||
-                  'Confirm access, license, size and provenance.'}
-              </p>
+              </section>
 
-              <h3>Prerequisites</h3>
-              <p>{guide?.prerequisites || prerequisitesText}</p>
-
-              <h3>Tools and hardware</h3>
-              {techStack.length > 0 && (
-                <div className="pill-list" aria-label="Technology stack">
-                  {techStack.map((tool, i) => (
-                    <span className="pill" key={i}>
-                      {tool}
-                    </span>
+              <section className="plain-card detail-section" id="resources">
+                <h2>Learning Resources</h2>
+                <div className="resource-grid">
+                  {hybrid.resources.map((group) => (
+                    <div className="resource-group" key={group.category}>
+                      <h3>{group.category}</h3>
+                      <ul>
+                        {group.items.map((item, idx) => (
+                          <li key={idx}>
+                            {item.href ? (
+                              safeUrl(item.href) ? (
+                                <a
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  {item.title}
+                                </a>
+                              ) : (
+                                <Link href={item.href}>{item.title}</Link>
+                              )
+                            ) : (
+                              <strong>{item.title}</strong>
+                            )}
+                            <div className="muted" style={{ fontSize: '0.82rem' }}>
+                              {item.detail}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
                 </div>
+              </section>
+            </>
+          )}
+
+          {activeTab === 'methodology' && (
+            <section className="plain-card detail-section" id="methodology">
+              <h2>Methodology &amp; Implementation</h2>
+              <div className="compare-grid">
+                <div className="compare-card">
+                  <h3>Baseline</h3>
+                  <p>{guide?.baseline || 'Define a fair baseline.'}</p>
+                </div>
+                <div className="compare-card extension">
+                  <h3>Candidate Extension</h3>
+                  <p>{guide?.methodology || aiTechniqueText}</p>
+                </div>
+              </div>
+
+              <div className="method-toggle" role="group" aria-label="Methodology explanation depth">
+                <button
+                  type="button"
+                  aria-pressed={methodDepth === 'beginner'}
+                  onClick={() => setMethodDepth('beginner')}
+                >
+                  Beginner Explanation
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={methodDepth === 'advanced'}
+                  onClick={() => setMethodDepth('advanced')}
+                >
+                  Advanced Implementation
+                </button>
+              </div>
+
+              <div className="method-stage-list">
+                {hybrid.methodologyStages.map((stage) => (
+                  <div className="method-stage" key={stage.step}>
+                    <div className="method-stage-head">
+                      <span>0{stage.step}</span>
+                      <strong>{stage.title}</strong>
+                    </div>
+                    <p>
+                      {methodDepth === 'beginner'
+                        ? stage.beginner
+                        : stage.advanced}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {codeSnippet && (
+                <details className="guide-section" style={{ marginTop: 14 }}>
+                  <summary>
+                    Illustrative architecture excerpt (
+                    {guide?.code_status || 'Unverified snippet'})
+                  </summary>
+                  <pre className="code-block" style={{ marginTop: 10 }}>
+                    {codeSnippet}
+                  </pre>
+                </details>
               )}
-              {hardwareTarget && <p>{hardwareTarget}</p>}
+
+              {projectId === 'cs-07' &&
+                galleryImages &&
+                galleryImages.length > 0 && (
+                  <details className="guide-section">
+                    <summary>Existing benchmark illustration</summary>
+                    <p>{galleryCaption}</p>
+                    <div className="card-grid">
+                      {galleryImages
+                        .filter((v) =>
+                          /^data:image\/(png|jpeg|webp);base64,/.test(v.src),
+                        )
+                        .map((v, i) => (
+                          <figure key={i} style={{ margin: 0 }}>
+                            <img
+                              src={v.src}
+                              alt={v.label}
+                              style={{ width: '100%', borderRadius: 8 }}
+                            />
+                            <figcaption>{v.label}</figcaption>
+                          </figure>
+                        ))}
+                    </div>
+                  </details>
+                )}
             </section>
           )}
 
-          {activePhase === 'build' && (
+          {activeTab === 'evaluation' && (
             <>
-              <section
-                className="plain-card detail-section card-teal-accent"
-                id="methods"
-              >
-                <h2>Baseline and Methodology</h2>
-                <div className="compare-grid">
-                  <div className="compare-card">
-                    <h3>Baseline</h3>
-                    <p>{guide?.baseline || 'Define a fair baseline.'}</p>
-                  </div>
-                  <div className="compare-card extension">
-                    <h3>Candidate extension</h3>
-                    <p>{guide?.methodology || aiTechniqueText}</p>
-                  </div>
-                </div>
-
-                <h3>Project workflow</h3>
-                <ol className="project-workflow" aria-label="Project workflow">
-                  {(
-                    guide?.workflow || [
-                      'Define inputs',
-                      'Prepare data',
-                      'Build baseline',
-                      'Evaluate',
-                    ]
-                  ).map((v, i) => (
-                    <li key={i}>
-                      <strong>Step {i + 1}</strong>
-                      <div>{v}</div>
-                    </li>
-                  ))}
-                </ol>
-
-                {projectId === 'cs-07' &&
-                  galleryImages &&
-                  galleryImages.length > 0 && (
-                    <details className="guide-section">
-                      <summary>Existing benchmark illustration</summary>
-                      <p>{galleryCaption}</p>
-                      <div className="card-grid">
-                        {galleryImages
-                          .filter((v) =>
-                            /^data:image\/(png|jpeg|webp);base64,/.test(v.src),
-                          )
-                          .map((v, i) => (
-                            <figure key={i} style={{ margin: 0 }}>
-                              <img
-                                src={v.src}
-                                alt={v.label}
-                                style={{ width: '100%', borderRadius: 8 }}
-                              />
-                              <figcaption>{v.label}</figcaption>
-                            </figure>
-                          ))}
-                      </div>
-                    </details>
-                  )}
-              </section>
-
-              <section className="plain-card detail-section" id="implementation">
-                <h2>Full Implementation Checklist</h2>
-                {tested && (
-                  <p className="verified-badge">
-                    <Icon name="check" size={16} /> Starter tested on the
-                    supplied data and on a CSV re-import.
-                  </p>
-                )}
-
-                {implSteps.length > 0 ? (
-                  <ul className="checklist">
-                    {implSteps.map((step, i) => {
-                      const isChecked = doneSteps.includes(i);
-                      return (
-                        <li key={i}>
-                          <label
-                            className={
-                              isChecked
-                                ? 'checklist-item checked'
-                                : 'checklist-item'
-                            }
-                          >
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => toggleStep(i)}
-                            />
-                            <span className="checklist-text">{step}</span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <p className="muted">Pending editorial review.</p>
-                )}
-
-                {hasNotebook && guide?.notebook && (
-                  <>
-                    <p className="notice">
-                      {guide.notebook.label}. Adapt the input contract and
-                      validation protocol before using real data.
-                    </p>
-                    <a
-                      className="button primary"
-                      href={
-                        '/projects/' +
-                        encodeURIComponent(projectId) +
-                        '/notebook'
-                      }
-                      download
-                    >
-                      Download practice notebook
-                    </a>
-                  </>
-                )}
-              </section>
-            </>
-          )}
-
-          {activePhase === 'evaluate' && (
-            <>
-              <section
-                className="plain-card detail-section card-teal-accent"
-                id="evaluation"
-              >
-                <h2>Evaluation Protocol</h2>
+              <section className="plain-card detail-section" id="evaluation">
+                <h2>Experiments &amp; Evaluation</h2>
                 <p>{guide?.evaluation || performanceMetricsText}</p>
                 <h3>Independent validation</h3>
                 <p>{guide?.validation}</p>
+                <div className="spec-grid">
+                  <div className="spec-item">
+                    <dt>Baseline &amp; Prediction Accuracy</dt>
+                    <dd>
+                      Compare held-out absolute and squared errors on identical
+                      units.
+                    </dd>
+                  </div>
+                  <div className="spec-item">
+                    <dt>Physical / Domain Consistency</dt>
+                    <dd>
+                      Measure constraint/equation residuals alongside point
+                      accuracy.
+                    </dd>
+                  </div>
+                  <div className="spec-item">
+                    <dt>Unseen Disturbances / Regimes</dt>
+                    <dd>
+                      Test unfamiliar regimes and report where the baseline
+                      wins.
+                    </dd>
+                  </div>
+                  <div className="spec-item">
+                    <dt>Computational Performance</dt>
+                    <dd>
+                      Log runtime and memory usage at learning scale (
+                      {hardwareTarget || 'CPU / notebook'}).
+                    </dd>
+                  </div>
+                </div>
               </section>
 
-              <section className="plain-card detail-section" id="deliverables">
-                <h2>Expected Deliverables</h2>
-                <PlainList items={guide?.deliverables} />
-              </section>
-
-              <section className="plain-card detail-section" id="extensions">
-                <h2>Research Extensions &amp; Ethics</h2>
-                <PlainList items={guide?.extensions} />
-                <h3>Ethics and limitations</h3>
-                <p>{guide?.ethics}</p>
-              </section>
-
-              <section className="plain-card detail-section" id="references">
-                <h2>References and Further Reading</h2>
-                <p className="muted">
-                  Use the cited material to justify the baseline and validation
-                  design. Record which findings apply to your population and
-                  data.
-                </p>
-                <ul>
-                  {guide?.references
-                    ?.filter((r) => safeUrl(r.url))
-                    .map((r, i) => (
-                      <li key={i}>
-                        <a href={r.url} target="_blank" rel="noreferrer">
-                          {r.label}
-                        </a>
-                      </li>
-                    ))}
-                </ul>
+              <section className="plain-card detail-section" id="visuals">
+                <h2>Expected Results &amp; Illustrative Visualisations</h2>
+                <IllustrativeResultsVisuals
+                  discipline={discipline}
+                  notebookFamily={guide?.notebook?.id || 'regression'}
+                  outputLabel={practice?.output || 'Target'}
+                />
               </section>
             </>
           )}
 
-          {activePhase === 'rubric' && (
+          {activeTab === 'deliverables' && (
+            <section className="plain-card detail-section" id="deliverables">
+              <h2>Final Deliverables ({activePathway.badge})</h2>
+              {tested && (
+                <p className="verified-badge">
+                  <Icon name="check" size={16} /> Starter tested on the supplied
+                  data and on a CSV re-import.
+                </p>
+              )}
+              <p className="muted">
+                Check off deliverables as you prepare your submission. Persistent
+                file-upload grading requires configured backend storage.
+              </p>
+              <ul className="checklist">
+                {activePathway.deliverables.map((item, i) => {
+                  const isChecked = doneDeliverables.includes(i);
+                  return (
+                    <li key={`${pathway}-${i}`}>
+                      <label
+                        className={
+                          isChecked ? 'checklist-item checked' : 'checklist-item'
+                        }
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => toggleDeliverable(i)}
+                        />
+                        <span className="checklist-text">{item}</span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+              <h3>Ethics &amp; Limitations</h3>
+              <p>{guide?.ethics}</p>
+            </section>
+          )}
+
+          {activeTab === 'mentor' && (
             <>
-              <section
-                className="plain-card detail-section card-teal-accent"
-                id="rubric"
-              >
-                <h2>100-Point Assessment Rubric</h2>
+              <section className="plain-card detail-section" id="rubric">
+                <h2>100-Point Assessment Rubric ({activePathway.badge})</h2>
                 <p className="muted">
-                  Check off criteria you have completed for{' '}
-                  <strong>{projectTitle}</strong> to estimate your readiness
-                  score: <strong>{earnedPoints} / {totalPoints} pts</strong>.
+                  Self-score for <strong>{projectTitle}</strong>:{' '}
+                  <strong>
+                    {earnedPoints} / {totalPoints} pts
+                  </strong>
+                  .
                 </p>
                 <table className="rubric">
                   <thead>
                     <tr>
                       <th>Done</th>
-                      <th>Criterion</th>
+                      <th>Criterion &amp; Performance Indicator</th>
                       <th>Points</th>
                     </tr>
                   </thead>
@@ -551,7 +849,7 @@ export function ProjectWorkspace({
                     {rubricItems.map((r, idx) => {
                       const isChecked = doneRubric.includes(idx);
                       return (
-                        <tr key={`${idx}-${r.criterion}`}>
+                        <tr key={`${pathway}-${idx}-${r.criterion}`}>
                           <td>
                             <input
                               type="checkbox"
@@ -561,12 +859,15 @@ export function ProjectWorkspace({
                               style={{
                                 width: 18,
                                 height: 18,
-                                accentColor: 'var(--teal)',
+                                accentColor: 'var(--portal-accent)',
                                 cursor: 'pointer',
                               }}
                             />
                           </td>
-                          <td>{r.criterion}</td>
+                          <td>
+                            <div>{r.criterion}</div>
+                            <small className="muted">{r.indicator}</small>
+                          </td>
                           <td className="rubric-points">
                             {r.points} pts
                             <div className="rubric-track" aria-hidden="true">
@@ -584,41 +885,73 @@ export function ProjectWorkspace({
                 </table>
               </section>
 
+              <section className="plain-card detail-section" id="support">
+                <h2>FAQ &amp; Technical Troubleshooting</h2>
+                <div className="faq">
+                  {hybrid.faqs.map((f) => (
+                    <details key={f.q}>
+                      <summary>{f.q}</summary>
+                      <p>{f.a}</p>
+                    </details>
+                  ))}
+                  {hybrid.troubleshooting.map((t) => (
+                    <details key={t.issue}>
+                      <summary>Troubleshooting: {t.issue}</summary>
+                      <p>{t.fix}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+
               {mentorSlot}
             </>
           )}
-
-          <div className="phase-footer">
-            {prevPhase ? (
-              <button
-                type="button"
-                className="button secondary"
-                onClick={() => switchPhase(prevPhase.id)}
-              >
-                ← {prevPhase.num}. {prevPhase.label}
-              </button>
-            ) : (
-              <span />
-            )}
-            {nextPhase && (
-              <button
-                type="button"
-                className="button primary"
-                onClick={() => switchPhase(nextPhase.id)}
-              >
-                Next: {nextPhase.num}. {nextPhase.label}{' '}
-                <Icon name="arrow" size={16} />
-              </button>
-            )}
-          </div>
         </div>
 
-        <aside className="plain-card detail-nav">
-          <h3 style={{ textTransform: 'none', letterSpacing: 0, color: 'var(--text)', fontSize: '1.05rem', marginBottom: 6 }}>
-            Project Progress &amp; Quick Actions
-          </h3>
+        <aside className="detail-nav" style={{ display: 'grid', gap: 16 }}>
+          <div className="plain-card" style={{ padding: 20 }}>
+            <h3 style={{ marginBottom: 10 }}>Project at a glance</h3>
+            <div className="glance-list">
+              <div className="glance-row">
+                <Icon name="folder" size={16} />
+                <span className="glance-label">Project ID</span>
+                <span className="glance-value">{projectId.toUpperCase()}</span>
+              </div>
+              <div className="glance-row">
+                <Icon name="book" size={16} />
+                <span className="glance-label">Discipline</span>
+                <span className="glance-value">{disciplineName}</span>
+              </div>
+              <div className="glance-row">
+                <Icon name="activity" size={16} />
+                <span className="glance-label">Level</span>
+                <span className="glance-value">{difficulty}</span>
+              </div>
+              <div className="glance-row">
+                <Icon name="clock" size={16} />
+                <span className="glance-label">Duration</span>
+                <span className="glance-value">{duration}</span>
+              </div>
+              <div className="glance-row">
+                <Icon name="settings" size={16} />
+                <span className="glance-label">Format</span>
+                <span className="glance-value">{formatLabel}</span>
+              </div>
+            </div>
 
-          <div className="progress-inline">
+            <Link
+              className="button enroll-btn"
+              href={'/student?project=' + encodeURIComponent(projectId)}
+            >
+              Enroll in This Project
+            </Link>
+
+            <div className="progress-card-head" style={{ marginTop: 16 }}>
+              <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>
+                Project Progress
+              </span>
+              <strong>{progressPct}%</strong>
+            </div>
             <div
               className="progress-track"
               role="progressbar"
@@ -628,59 +961,73 @@ export function ProjectWorkspace({
             >
               <span style={{ width: `${progressPct}%` }} />
             </div>
-            <strong>{progressPct}%</strong>
-          </div>
+            <p className="muted" style={{ fontSize: '0.78rem', marginTop: 8 }}>
+              {completedChecklist === 0
+                ? 'Start the project to track your progress.'
+                : `${completedChecklist} of ${totalChecklist} items completed (${earnedPoints}/${totalPoints} rubric pts).`}
+            </p>
 
-          <div className="rubric-estimator">
-            <h4>Rubric Score Estimator</h4>
-            {rubricItems.map((r, idx) => (
-              <div className="rubric-mini-row" key={`${idx}-${r.criterion}`}>
-                <span>{shortCriterion(r.criterion, idx)}</span>
-                <strong>
-                  {doneRubric.includes(idx) ? r.points : 0}/{r.points}
-                </strong>
-              </div>
-            ))}
-          </div>
-
-          <div className="sidebar-actions">
-            {hasNotebook && (
-              <a
-                className="button primary"
-                href={
-                  '/projects/' + encodeURIComponent(projectId) + '/notebook'
-                }
-                download
-              >
-                Download Notebook
-              </a>
-            )}
-            <Link
-              className="button secondary"
-              href={'/student?project=' + encodeURIComponent(projectId)}
-            >
-              Save Project
-            </Link>
-            {completedChecklist > 0 && (
-              <button
-                type="button"
+            <div className="sidebar-actions">
+              {hasNotebook && (
+                <a
+                  className="button notebook-btn small"
+                  href={
+                    '/projects/' + encodeURIComponent(projectId) + '/notebook'
+                  }
+                  download
+                >
+                  Download Notebook
+                </a>
+              )}
+              <Link
                 className="button secondary small"
-                onClick={resetProgress}
+                href={'/student?project=' + encodeURIComponent(projectId)}
               >
-                Reset Checklist
-              </button>
-            )}
+                Save Project
+              </Link>
+              {completedChecklist > 0 && (
+                <button
+                  type="button"
+                  className="button secondary small"
+                  onClick={resetProgress}
+                >
+                  Reset Progress
+                </button>
+              )}
+            </div>
           </div>
 
-          <hr />
-          <div className="sidebar-meta">
-            <div className="sidebar-meta-item">
-              <span>Data readiness</span>
-              <strong>{guide?.dataset_status || 'Source to verify'}</strong>
-            </div>
-            <div className="sidebar-meta-item">
-              <span>Compute target</span>
-              <strong>{guide?.hardware || 'To be scoped'}</strong>
+          <div className="plain-card" style={{ padding: 20 }}>
+            <h3 style={{ marginBottom: 8 }}>What you will learn</h3>
+            <ul className="learn-check-list">
+              {learnPoints.map((pt, idx) => (
+                <li key={idx}>
+                  <span className="learn-check-dot" aria-hidden="true">
+                    <Icon name="check" size={12} />
+                  </span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="plain-card" style={{ padding: 20 }}>
+            <h3 style={{ marginBottom: 8 }}>Final Deliverables</h3>
+            <div className="deliverable-mini-list">
+              {activePathway.deliverables.slice(0, 3).map((del, idx) => (
+                <div className="deliverable-mini-item" key={idx}>
+                  <span className="deliverable-mini-icon" aria-hidden="true">
+                    <Icon
+                      name={idx === 0 ? 'code' : idx === 1 ? 'chart' : 'book'}
+                      size={16}
+                    />
+                  </span>
+                  <div>
+                    <strong>{del}</strong>
+                    <span>{activePathway.badge}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </aside>
