@@ -1,92 +1,175 @@
+
 generator client {
- provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
+
 datasource db {
- provider = "postgresql"
- url = env("DATABASE_URL")
- directUrl = env("DIRECT_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
+
 model Project {
- reviews ProjectReview[]
- id String @id
- discipline String
- position Int
- data Json
- published Boolean @default(true)
- updatedAt DateTime @updatedAt
- @@index([discipline,position])
+  reviews    ProjectReview[]
+  id         String          @id
+  discipline String
+  position   Int
+  data       Json
+  published  Boolean         @default(true)
+  updatedAt  DateTime        @updatedAt
+
+  @@index([discipline, position])
 }
+
 model AiUsage {
- id String @id
- count Int @default(0)
+  id    String @id
+  count Int    @default(0)
 }
+
 model Profile {
- id String @id
- displayName String @default("")
- createdAt DateTime @default(now())
+  id          String   @id
+  displayName String   @default("")
+  createdAt   DateTime @default(now())
 }
+
 model Bookmark {
- userId String
- projectId String
- createdAt DateTime @default(now())
- @@id([userId,projectId])
+  userId    String
+  projectId String
+  createdAt DateTime @default(now())
+
+  @@id([userId, projectId])
 }
+
 model Progress {
- userId String
- projectId String
- percent Int @default(0)
- updatedAt DateTime @updatedAt
- @@id([userId,projectId])
+  userId    String
+  projectId String
+  percent   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, projectId])
 }
+
 model Course {
- id String @id @default(uuid())
- title String
- description String
- published Boolean @default(false)
- premium Boolean @default(false)
- lessons Lesson[]
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  published   Boolean  @default(false)
+  premium     Boolean  @default(false)
+  lessons     Lesson[]
 }
+
 model Lesson {
- id String @id @default(uuid())
- courseId String
- course Course @relation(fields:[courseId],references:[id],onDelete:Cascade)
- title String
- body String
- position Int
+  id       String @id @default(uuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title    String
+  body     String
+  position Int
 }
+
 model LessonProgress {
- userId String
- lessonId String
- @@id([userId,lessonId])
+  userId   String
+  lessonId String
+
+  @@id([userId, lessonId])
 }
+
 model Subscription {
- userId String @id
- providerId String @unique
- status String
- updatedAt DateTime @updatedAt
+  userId     String   @id
+  providerId String   @unique
+  status     String
+  updatedAt  DateTime @updatedAt
 }
+
 model PaymentEvent {
- id String @id
- createdAt DateTime @default(now())
+  id        String   @id
+  createdAt DateTime @default(now())
 }
+
 model AnalyticsEvent {
- id String @id @default(uuid())
- kind String
- createdAt DateTime @default(now())
- @@index([createdAt])
+  id        String   @id @default(uuid())
+  kind      String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
+
 model SiteSetting {
- key String @id
- value String
+  key   String @id
+  value String
 }
 
 model ProjectReview {
- projectId String
- revision String
- role String
- reviewerId String
- note String
- createdAt DateTime @default(now())
- project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
- @@id([projectId,revision,role])
+  projectId  String
+  revision   String
+  role       String
+  reviewerId String
+  note       String
+  createdAt  DateTime @default(now())
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, revision, role])
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
