@@ -14,9 +14,11 @@
     "db:upgrade-catalog": "node scripts/upgrade-catalog.cjs"
   },
   "dependencies": {
+    "@better-auth/prisma-adapter": "^1.7.29",
     "@google/genai": "^3.6.1",
     "@prisma/client": "^6.19.0",
     "@supabase/supabase-js": "^2.80.0",
+    "better-auth": "^1.7.29",
     "lucide-react": "0.468.0",
     "next": "^15.5.0",
     "react": "^19.1.0",

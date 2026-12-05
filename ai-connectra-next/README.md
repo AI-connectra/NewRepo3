@@ -1,6 +1,6 @@
 # AI Connectra 4.0 — NewRepo3 Premium Learning & Research Upgrade
 
-This is an upgrade of **NewRepo3-master / ai-connectra-next**, not the separate ASP.NET V12 research platform. The existing Next.js App Router, TypeScript, Prisma 6, Supabase Auth/PostgreSQL/Storage, Stripe endpoints, admin allowlist and all original 260 project IDs are retained. The public legacy HTML/DOM renderer is replaced with typed React pages and a responsive navy/blue/teal design system.
+This is an upgrade of **NewRepo3-master / ai-connectra-next**, not the separate ASP.NET V12 research platform. The existing Next.js App Router, TypeScript, Prisma 6, Neon PostgreSQL and Better Auth, Stripe endpoints, admin allowlist and all original 260 project IDs are retained. The public legacy HTML/DOM renderer is replaced with typed React pages and a responsive navy/blue/teal design system.
 
 ## 1. Local visual preview (no database needed)
 
@@ -24,7 +24,7 @@ Open `http://localhost:3000`. The preview uses the bundled seed catalog and clea
 ## 2. Production setup / existing NewRepo3 deployment
 
 1. Back up the existing PostgreSQL database and keep a copy of the existing Git branch. Create a separate review branch.
-2. Copy `.env.example` to `.env` locally and configure Supabase pooler/direct connection strings, public URL and anon/publishable key, and the comma-separated confirmed administrator user UUIDs. Keep secrets out of Git. Do not commit `.env`.
+2. Copy `.env.example` to `.env` locally and configure Neon pooled/direct connection strings, `BETTER_AUTH_SECRET` (random, at least 32 characters), `BETTER_AUTH_URL`, and `APP_URL`. Use `http://localhost:3000` for both URLs locally; use the canonical HTTPS origin in production. Keep local overrides in `.env.local`. Keep secrets out of Git. Do not commit `.env`.
 3. Run:
 
 ```bash
@@ -45,12 +45,9 @@ npm run build
 
 `db:seed` is insert-only. Run it only if you want missing original records restored as new published seed records. If previously deleted projects were deliberately removed, do not seed missing records without review. For a new database use `npm run db:deploy` then `npm run db:seed`.
 
-4. Configure Supabase email confirmation and allow the canonical `/reset-password` redirect. For image uploads use a `project-media` storage bucket configured for PNG/JPEG/WebP and a 3 MB limit. Public project images are not private data. Example explicit admin upload policy (replace with the confirmed admin UUID):
+4. Authentication uses Better Auth with the Prisma tables in Neon, served at `/api/auth/[...all]`. Register at `/student`, then sign in at `/student` or `/admin`. The first registered user does not become an admin. Copy the intended account's `user.id` from the Neon SQL table `public."user"` into the server-only `ADMIN_USER_IDS` allowlist (comma-separated) and restart the app. Existing Supabase IDs and passwords do not automatically migrate. No Supabase public URL or anon key is needed. Hosted Neon Auth is a separate optional service; this app uses its existing self-hosted Better Auth integration against Neon PostgreSQL.
 
-```sql
-create policy "Connectra admin uploads" on storage.objects for insert to authenticated
-with check (bucket_id = 'project-media' and auth.uid() in ('REPLACE_WITH_ADMIN_UUID'::uuid) and (storage.foldername(name))[1] = auth.uid()::text);
-```
+Password reset uses Resend: set `RESEND_API_KEY` and `EMAIL_FROM` with a verified sending domain. The reset link returns to `/reset-password`; passwords cannot be changed without a valid reset token. Keep these values server-only. Image upload requires a separate object storage integration; the endpoint returns an explicit 503 until it is configured.
 
 5. Deploy on Vercel using the `ai-connectra-next` root, Node 22, `npm run build`. Configure all relevant environment variables and canonical `APP_URL`. Never set `CATALOG_PREVIEW` in production. Apply database migrations and catalog upgrades from an authorized environment. Test all routes and permissions in staging before switching live traffic.
 

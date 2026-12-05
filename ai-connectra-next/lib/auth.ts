@@ -1,3 +1,8 @@
-import {createClient} from '@supabase/supabase-js';
-export async function identity(req:Request){const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1];const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!token||!url||!key)return null;const client=createClient(url,key,{global:{headers:{Authorization:`Bearer ${token}`}},auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await client.auth.getUser(token);return error||!data.user?null:{user:data.user,client};}
+import {auth} from '@/lib/better-auth';
+export async function identity(req:Request){
+ const origin=req.headers.get('origin');
+ if(!['GET','HEAD','OPTIONS'].includes(req.method)&&origin&&origin!==new URL(req.url).origin)return null;
+ const session=await auth.api.getSession({headers:req.headers});
+ return session?{user:session.user}:null;
+}
 export async function admin(req:Request){const a=await identity(req);return a&&process.env.ADMIN_USER_IDS?.split(',').map(x=>x.trim()).includes(a.user.id)?a:null;}

@@ -6,6 +6,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/connectra
       DIRECT_URL: postgresql://postgres:postgres@localhost:5432/connectra
+      BETTER_AUTH_SECRET: ci-only-auth-secret-not-for-production-123456789
+      BETTER_AUTH_URL: http://localhost:3000
     services:
       postgres:
         image: postgres:16

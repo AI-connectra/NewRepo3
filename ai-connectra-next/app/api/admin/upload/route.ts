@@ -1,1 +1,5 @@
-import {admin} from '@/lib/auth';export async function POST(req:Request){const a=await admin(req);if(!a)return Response.json({error:'Forbidden'},{status:403});const f=(await req.formData()).get('file');if(!(f instanceof File)||f.size>3*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type))return Response.json({error:'Only PNG/JPEG/WebP up to 3 MB'},{status:400});const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[f.type];const path=`${a.user.id}/${crypto.randomUUID()}.${ext}`;const {error}=await a.client.storage.from('project-media').upload(path,f,{contentType:f.type});if(error)return Response.json({error:'Upload failed'},{status:400});return Response.json({url:a.client.storage.from('project-media').getPublicUrl(path).data.publicUrl})}
+import {admin} from '@/lib/auth';
+export async function POST(req:Request){
+ if(!await admin(req))return Response.json({error:'Forbidden'},{status:403});
+ return Response.json({error:'Image storage is not configured. Neon stores application data; configure an object storage provider for image uploads.'},{status:503});
+}
