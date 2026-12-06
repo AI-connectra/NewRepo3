@@ -31,6 +31,9 @@ type Props = {
   practice?: Practice;
   tested: boolean;
   hasNotebook: boolean;
+  locked?: boolean;
+  isSignedIn?: boolean;
+  billingEnabled?: boolean;
   galleryCaption?: string;
   galleryImages?: { src: string; label: string }[];
   hybrid: HybridProjectModel;
@@ -127,6 +130,9 @@ export function ProjectWorkspace({
   practice,
   tested,
   hasNotebook,
+  locked = false,
+  isSignedIn = false,
+  billingEnabled = false,
   galleryCaption,
   galleryImages,
   hybrid,
@@ -140,6 +146,81 @@ export function ProjectWorkspace({
   const [doneDeliverables, setDoneDeliverables] = useState<number[]>([]);
   const [doneRubric, setDoneRubric] = useState<number[]>([]);
   const [copied, setCopied] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+
+  async function startCheckout() {
+    setCheckoutBusy(true);
+    setCheckoutError('');
+    try {
+      const r = await fetch('/api/billing/checkout', { method: 'POST' });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.url) {
+        throw Error(j?.error || 'Checkout is unavailable right now.');
+      }
+      location.assign(j.url);
+    } catch (e) {
+      setCheckoutError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCheckoutBusy(false);
+    }
+  }
+
+  function PaywallCard({ area }: { area: string }) {
+    return (
+      <section className="plain-card detail-section card-teal-accent">
+        <span className="eyebrow">Project Access Required</span>
+        <h2 style={{ marginTop: 6 }}>Unlock {area}</h2>
+        <p>
+          Only the <strong>first project in each discipline</strong> is open for
+          free without an account. You can preview every project’s overview and
+          research question, and unlock this project’s full phases, starter
+          notebook, CSV dataset, 100-point rubric, and Gemini Research Mentor
+          once access is granted.
+        </p>
+        {checkoutError && <p className="notice">{checkoutError}</p>}
+        <div className="actions" style={{ flexWrap: 'wrap', marginTop: 14 }}>
+          {!isSignedIn ? (
+            <>
+              <Link
+                className="button primary"
+                href={'/pricing?project=' + encodeURIComponent(projectId)}
+              >
+                Unlock &amp; Payment Options <Icon name="arrow" size={16} />
+              </Link>
+              <Link
+                className="button secondary"
+                href={'/student?project=' + encodeURIComponent(projectId)}
+              >
+                Sign in
+              </Link>
+            </>
+          ) : billingEnabled ? (
+            <button
+              type="button"
+              className="button primary"
+              disabled={checkoutBusy}
+              onClick={() => void startCheckout()}
+            >
+              {checkoutBusy
+                ? 'Redirecting to Payment…'
+                : 'Proceed to Payment'}
+            </button>
+          ) : (
+            <Link
+              className="button primary"
+              href={'/pricing?project=' + encodeURIComponent(projectId)}
+            >
+              View Payment &amp; Enrollment <Icon name="arrow" size={16} />
+            </Link>
+          )}
+          <Link className="button secondary" href="/projects">
+            Browse Free Starter Projects
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const storageKey = `connectra-workspace-${projectId}`;
 
@@ -387,7 +468,10 @@ export function ProjectWorkspace({
             </>
           )}
 
-          {activeTab === 'pathways' && (
+          {activeTab === 'pathways' &&
+            (locked ? (
+              <PaywallCard area="Learning Pathways & Objectives" />
+            ) : (
             <section className="plain-card detail-section" id="learning-path">
               <h2>Three Learning Pathways</h2>
               <p className="muted">
@@ -446,9 +530,12 @@ export function ProjectWorkspace({
                 </div>
               </div>
             </section>
-          )}
+            ))}
 
-          {activeTab === 'phases' && (
+          {activeTab === 'phases' &&
+            (locked ? (
+              <PaywallCard area="Five-Phase Project Roadmap" />
+            ) : (
             <section className="plain-card detail-section" id="project-phases">
               <h2>Five-Phase Project Roadmap ({activePathway.badge})</h2>
               <p className="muted">
@@ -573,9 +660,12 @@ export function ProjectWorkspace({
                 </details>
               ))}
             </section>
-          )}
+            ))}
 
-          {activeTab === 'resources' && (
+          {activeTab === 'resources' &&
+            (locked ? (
+              <PaywallCard area="Datasets, Notebooks & Resources" />
+            ) : (
             <>
               <section className="plain-card detail-section" id="dataset">
                 <h2>Dataset Contract &amp; Starter Fixture</h2>
@@ -649,9 +739,12 @@ export function ProjectWorkspace({
                 </div>
               </section>
             </>
-          )}
+            ))}
 
-          {activeTab === 'methodology' && (
+          {activeTab === 'methodology' &&
+            (locked ? (
+              <PaywallCard area="Methodology & Implementation" />
+            ) : (
             <section className="plain-card detail-section" id="methodology">
               <h2>Methodology &amp; Implementation</h2>
               <div className="compare-grid">
@@ -735,9 +828,12 @@ export function ProjectWorkspace({
                   </details>
                 )}
             </section>
-          )}
+            ))}
 
-          {activeTab === 'evaluation' && (
+          {activeTab === 'evaluation' &&
+            (locked ? (
+              <PaywallCard area="Experiments & Evaluation" />
+            ) : (
             <>
               <section className="plain-card detail-section" id="evaluation">
                 <h2>Experiments &amp; Evaluation</h2>
@@ -785,9 +881,12 @@ export function ProjectWorkspace({
                 />
               </section>
             </>
-          )}
+            ))}
 
-          {activeTab === 'deliverables' && (
+          {activeTab === 'deliverables' &&
+            (locked ? (
+              <PaywallCard area="Final Deliverables" />
+            ) : (
             <section className="plain-card detail-section" id="deliverables">
               <h2>Final Deliverables ({activePathway.badge})</h2>
               {tested && (
@@ -824,9 +923,12 @@ export function ProjectWorkspace({
               <h3>Ethics &amp; Limitations</h3>
               <p>{guide?.ethics}</p>
             </section>
-          )}
+            ))}
 
-          {activeTab === 'mentor' && (
+          {activeTab === 'mentor' &&
+            (locked ? (
+              <PaywallCard area="100-Point Rubric & Gemini Mentor" />
+            ) : (
             <>
               <section className="plain-card detail-section" id="rubric">
                 <h2>100-Point Assessment Rubric ({activePathway.badge})</h2>
@@ -905,7 +1007,7 @@ export function ProjectWorkspace({
 
               {mentorSlot}
             </>
-          )}
+            ))}
         </div>
 
         <aside className="detail-nav" style={{ display: 'grid', gap: 16 }}>
@@ -939,12 +1041,32 @@ export function ProjectWorkspace({
               </div>
             </div>
 
-            <Link
-              className="button enroll-btn"
-              href={'/student?project=' + encodeURIComponent(projectId)}
-            >
-              Enroll in This Project
-            </Link>
+            {locked ? (
+              isSignedIn && billingEnabled ? (
+                <button
+                  type="button"
+                  className="button enroll-btn"
+                  disabled={checkoutBusy}
+                  onClick={() => void startCheckout()}
+                >
+                  {checkoutBusy ? 'Redirecting…' : 'Unlock Full Project'}
+                </button>
+              ) : (
+                <Link
+                  className="button enroll-btn"
+                  href={'/pricing?project=' + encodeURIComponent(projectId)}
+                >
+                  Unlock Full Project
+                </Link>
+              )
+            ) : (
+              <Link
+                className="button enroll-btn"
+                href={'/student?project=' + encodeURIComponent(projectId)}
+              >
+                Enroll in This Project
+              </Link>
+            )}
 
             <div className="progress-card-head" style={{ marginTop: 16 }}>
               <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>

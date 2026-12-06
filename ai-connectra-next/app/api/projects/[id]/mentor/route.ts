@@ -1,4 +1,5 @@
 import { identity } from '@/lib/auth';
+import { hasProjectAccess } from '@/lib/access';
 import { getProject } from '@/lib/catalog';
 import {
   consumeDailyQuota,
@@ -76,6 +77,12 @@ export async function POST(
   }
 
   const auth = await identity(req).catch(() => null);
+  if (!(await hasProjectAccess(project, auth?.user.id))) {
+    return fail(
+      'Sign in with an active subscription to use Gemini Mentor on this project.',
+      403,
+    );
+  }
   const allowed = await consumeDailyQuota(
     getClientBucketKey(req, auth?.user.id),
     DAILY_MENTOR_LIMIT,

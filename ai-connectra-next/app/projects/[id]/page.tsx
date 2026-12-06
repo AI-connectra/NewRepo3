@@ -1,7 +1,14 @@
 import notebookRuns from '@/notebook-test-results.json';
+import { headers } from 'next/headers';
 import { reviewStatus } from '@/lib/reviews';
 import { getPractice } from '@/lib/practice';
 import { buildHybridProjectModel } from '@/lib/project-template';
+import {
+  getSessionUser,
+  hasProjectAccess,
+  isFreeProject,
+} from '@/lib/access';
+import { enrollmentConfigured } from '@/lib/operator';
 import { ProjectMentor } from '@/components/project-mentor';
 import { ProjectWorkspace } from '@/components/project-workspace';
 import { HeroProjectVisual } from '@/components/project-visuals';
@@ -49,21 +56,50 @@ export default async function ProjectPage({ params }: Props) {
   const d = p.data;
   const g = getGuide(d.guide);
   const practice = getPractice(d.practice);
+  const user = await getSessionUser(await headers());
+  const isFree = isFreeProject(p);
+  const hasAccess = await hasProjectAccess(p, user?.id);
+  const locked = !hasAccess;
+
   const run = Object.hasOwn(notebookRuns.projects, id)
     ? notebookRuns.projects[id as keyof typeof notebookRuns.projects]
     : undefined;
-  const tested = Boolean(run && run.sha256 === d.notebookSha256);
+  const tested = hasAccess && Boolean(run && run.sha256 === d.notebookSha256);
   const reviews = await reviewStatus(p.id, d).catch(() => null);
-  const hasNotebook = Boolean(g?.notebook && families.includes(g.notebook.id));
+  const hasNotebook =
+    hasAccess && Boolean(g?.notebook && families.includes(g.notebook.id));
 
   const disciplineName = disciplines[p.discipline] || p.discipline;
   const hybrid = buildHybridProjectModel({
     id: p.id,
     disciplineName,
     data: d,
-    guide: g,
-    practice,
+    guide: hasAccess ? g : undefined,
+    practice: hasAccess ? practice : undefined,
   });
+
+  // Strip full guide/implementation/code when locked so unpaid viewers only receive preview data
+  const safeGuide =
+    g && locked
+      ? {
+          ...g,
+          background: '',
+          prerequisites: '',
+          dataset: '',
+          baseline: '',
+          methodology: '',
+          workflow: [],
+          implementation: [],
+          evaluation: '',
+          validation: '',
+          deliverables: [],
+          extensions: [],
+          ethics: '',
+          references: [],
+          rubric: [],
+          source: { name: g.source.name, notes: '' },
+        }
+      : g;
 
   const reviewLabel =
     reviews === null
@@ -102,6 +138,13 @@ export default async function ProjectPage({ params }: Props) {
             <span className="tag tag-solid-teal">{disciplineName}</span>
             {g?.method && <span className="tag tag-solid-teal">{g.method}</span>}
             <span className="tag tag-solid-teal">{reviewLabel}</span>
+            <span className={isFree ? 'tag tag-teal' : 'tag tag-accent'}>
+              {isFree
+                ? 'Free Starter'
+                : locked
+                  ? 'Preview · Access Required'
+                  : 'Project Unlocked'}
+            </span>
           </div>
 
           <div className="project-tags">
@@ -124,7 +167,8 @@ export default async function ProjectPage({ params }: Props) {
             <p style={{ marginBottom: 16 }}>{d.summary}</p>
             <div className="actions">
               <a className="button primary" href="#workspace-top">
-                Start Project <Icon name="arrow" size={16} />
+                {locked ? 'Preview Project' : 'Start Project'}{' '}
+                <Icon name="arrow" size={16} />
               </a>
               <Link
                 className="button secondary"
@@ -159,34 +203,41 @@ export default async function ProjectPage({ params }: Props) {
         duration={d.duration || 'Self-paced'}
         formatLabel={txt(d.format) || 'Guided capstone'}
         overviewText={txt(d.description) || d.summary || ''}
-        problemText={txt(d.problem)}
-        scopeNote={txt(d.project_scope_note)}
+        problemText={hasAccess ? txt(d.problem) : undefined}
+        scopeNote={hasAccess ? txt(d.project_scope_note) : undefined}
         challengeText={txt(d.challenge)}
-        dataPipelineText={txt(d.data_pipeline)}
+        dataPipelineText={hasAccess ? txt(d.data_pipeline) : undefined}
         prerequisitesText={txt(d.prerequisites)}
         techStack={Array.isArray(d.tech_stack) ? d.tech_stack.map(String) : []}
         hardwareTarget={txt(d.hardware_target)}
-        aiTechniqueText={txt(d.ai_technique)}
-        performanceMetricsText={txt(d.performance_metrics)}
-        codeSnippet={txt(d.code_snippet)}
-        guide={g}
-        practice={practice}
+        aiTechniqueText={hasAccess ? txt(d.ai_technique) : undefined}
+        performanceMetricsText={
+          hasAccess ? txt(d.performance_metrics) : undefined
+        }
+        codeSnippet={hasAccess ? txt(d.code_snippet) : undefined}
+        guide={safeGuide}
+        practice={hasAccess ? practice : undefined}
         tested={tested}
         hasNotebook={hasNotebook}
-        galleryCaption={txt(d.gallery_caption)}
+        locked={locked}
+        isSignedIn={Boolean(user)}
+        billingEnabled={enrollmentConfigured()}
+        galleryCaption={hasAccess ? txt(d.gallery_caption) : undefined}
         galleryImages={
-          Array.isArray(d.gallery_images)
+          hasAccess && Array.isArray(d.gallery_images)
             ? (d.gallery_images as { src: string; label: string }[])
             : undefined
         }
         hybrid={hybrid}
         mentorSlot={
-          <ProjectMentor
-            projectId={p.id}
-            projectTitle={d.title}
-            independentUnit={practice?.group}
-            method={g?.method}
-          />
+          hasAccess ? (
+            <ProjectMentor
+              projectId={p.id}
+              projectTitle={d.title}
+              independentUnit={practice?.group}
+              method={g?.method}
+            />
+          ) : null
         }
       />
     </main>

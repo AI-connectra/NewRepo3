@@ -1,15 +1,145 @@
 'use client';
-import {authClient} from '@/lib/auth-client';
-import {useEffect,useState} from 'react';
-import {ReviewForm} from './review-form';
-import PlatformAdmin from './platform';
-type Row={id:string;discipline:string;position:number;published:boolean;data:Record<string,unknown>};
-export default function Admin(){const {data:session,isPending}=authClient.useSession();const userId=session?.user.id||'';const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[rows,setRows]=useState<Row[]>([]),[draft,setDraft]=useState(''),[message,setMessage]=useState(''),[query,setQuery]=useState(''),[prompt,setPrompt]=useState(''),[answer,setAnswer]=useState(''),[authorized,setAuthorized]=useState(false),[advanced,setAdvanced]=useState(false);
 
-async function api(path:string,init:RequestInit={}){const r=await fetch('/api/admin/'+path,{...init,headers:init.headers});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j}
-async function refresh(){try{setRows(await api('projects'));setAuthorized(true);setMessage('Catalog loaded')}catch(e){setAuthorized(false);setRows([]);setMessage(String(e))}}
-useEffect(()=>{let cancelled=false;setAuthorized(false);setRows([]);setDraft('');setAnswer('');if(userId){api('projects').then(r=>{if(!cancelled){setRows(r);setAuthorized(true);setMessage('Catalog loaded')}}).catch(e=>{if(!cancelled)setMessage(String(e))})}return()=>{cancelled=true}},[userId]);
-async function run(fn:()=>Promise<void>){try{await fn()}catch(e){setMessage(String(e))}}
-let parsed:Row|null=null;try{parsed=draft?JSON.parse(draft):null}catch{}function updateField(key:string,value:unknown){if(!parsed)return;setDraft(JSON.stringify({...parsed,data:{...parsed.data,[key]:value}},null,2))}function updateRow(key:string,value:unknown){if(!parsed)return;setDraft(JSON.stringify({...parsed,[key]:value},null,2))}
-const newRow={id:'',discipline:'eee',position:100,published:false,data:{title:'',difficulty:'Beginner',summary:'',description:'',tech_stack:[],data_pipeline:[]}};
-return <main className="platform" style={{maxWidth:1200,margin:'30px auto',padding:20,color:'inherit'}}><h1>AI Connectra Administration</h1><p><a href="/">Return to catalog</a></p><p role="status">{message}</p>{isPending?<p>Loading account…</p>:!userId?<form onSubmit={e=>{e.preventDefault();void run(async()=>{const {error}=await authClient.signIn.email({email,password});if(error)throw Error(error.message||'Account request failed');setPassword('')})}}><label>Email <input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label> Password <input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button>Sign in</button></form>:!authorized?<section><h2>Administrator authorization required</h2><p>Only accounts on the server-side administrator allowlist can access this console.</p><button onClick={()=>void refresh()}>Check access</button><button onClick={()=>void run(async()=>{const {error}=await authClient.signOut();if(error)throw Error(error.message||'Account request failed');})}>Sign out</button></section>:<><PlatformAdmin key={userId}/><button onClick={()=>void run(async()=>{const {error}=await authClient.signOut();if(error)throw Error(error.message||'Account request failed');})}>Sign out</button> <button onClick={()=>void refresh()}>Refresh</button> <button onClick={()=>setDraft(JSON.stringify(newRow,null,2))}>New project</button><p>{rows.length} records</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,360px),1fr))',gap:20}}><section><input placeholder="Search projects" value={query} onChange={e=>setQuery(e.target.value)}/><div style={{maxHeight:650,overflow:'auto'}}>{rows.filter(r=>(r.id+' '+r.data.title+' '+r.discipline).toLowerCase().includes(query.toLowerCase())).map(r=><p key={r.id}><button onClick={()=>setDraft(JSON.stringify(r,null,2))}>{String(r.data.title)} — {r.published?'Published':'Draft'}</button></p>)}</div></section><section><h2>Project editor</h2><p>Manage core content and publication status. Use the advanced JSON editor for structured guide fields.</p>{parsed&&<div><label>Project ID<input value={parsed.id} onChange={e=>updateRow('id',e.target.value)}/></label><label>Discipline<input value={parsed.discipline} onChange={e=>updateRow('discipline',e.target.value)}/></label><label>Position<input type="number" min={0} value={parsed.position} onChange={e=>updateRow('position',Number(e.target.value))}/></label><label>Title<input value={String(parsed.data?.title||'')} onChange={e=>updateField('title',e.target.value)}/></label><label>Difficulty<select value={String(parsed.data?.difficulty||'Beginner')} onChange={e=>updateField('difficulty',e.target.value)}>{['Beginner','Intermediate','Advanced'].map(d=><option key={d}>{d}</option>)}</select></label><label><input type="checkbox" checked={parsed.published} onChange={e=>updateRow('published',e.target.checked)}/> Published</label><label><input type="checkbox" checked={parsed.data.researchFocus===true} onChange={e=>updateField('researchFocus',e.target.checked)}/> Include in research-oriented discovery</label><label>Summary<textarea value={String(parsed.data?.summary||'')} onChange={e=>updateField('summary',e.target.value)}/></label><label>Description<textarea value={String(parsed.data?.description||'')} onChange={e=>updateField('description',e.target.value)}/></label></div>}<button onClick={()=>setAdvanced(!advanced)}>{advanced?'Hide':'Show'} advanced JSON editor</button>{(advanced||!parsed)&&<textarea aria-label="Project JSON" style={{width:'100%',minHeight:420,fontFamily:'monospace'}} value={draft} onChange={e=>setDraft(e.target.value)}/>}<button disabled={!parsed} onClick={()=>void run(async()=>{await api('projects',{method:'PUT',headers:{'Content-Type':'application/json'},body:draft});await refresh()})}>Save project</button> <button onClick={()=>void run(async()=>{const id=JSON.parse(draft).id;if(confirm('Permanently delete '+id+'?')){await api('projects?id='+encodeURIComponent(id),{method:'DELETE'});setDraft('');await refresh()}})}>Delete</button>{parsed?.id&&<ReviewForm key={parsed.id} project={parsed}/>}<h2>Upload project image</h2><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f)void run(async()=>{const body=new FormData();body.append('file',f);const j=await api('upload',{method:'POST',body});setMessage('Image URL: '+j.url)})}}/><h2>AI drafting assistant</h2><textarea aria-label="AI prompt" value={prompt} onChange={e=>setPrompt(e.target.value)} style={{width:'100%'}}/><button onClick={()=>void run(async()=>{const j=await api('ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});setAnswer(j.text)})}>Generate draft</button><pre style={{whiteSpace:'pre-wrap'}}>{answer}</pre></section></div></>}</main>}
+import { authClient } from '@/lib/auth-client';
+import { useEffect, useState } from 'react';
+import PlatformAdmin, { type AdminProjectRow } from './platform';
+
+export default function Admin() {
+  const { data: session, isPending } = authClient.useSession();
+  const userId = session?.user.id || '';
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [rows, setRows] = useState<AdminProjectRow[]>([]);
+  const [message, setMessage] = useState('');
+  const [authorized, setAuthorized] = useState(false);
+
+  async function api(path: string, init: RequestInit = {}) {
+    const r = await fetch('/api/admin/' + path, {
+      ...init,
+      headers: init.headers,
+    });
+    const j = await r.json();
+    if (!r.ok) throw Error(j.error || 'Request failed');
+    return j;
+  }
+
+  async function refresh() {
+    try {
+      setRows(await api('projects'));
+      setAuthorized(true);
+      setMessage('Catalog loaded');
+    } catch (e) {
+      setAuthorized(false);
+      setRows([]);
+      setMessage(String(e));
+    }
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    setAuthorized(false);
+    setRows([]);
+    if (userId) {
+      api('projects')
+        .then((r) => {
+          if (!cancelled) {
+            setRows(r);
+            setAuthorized(true);
+            setMessage('Catalog loaded');
+          }
+        })
+        .catch((e) => {
+          if (!cancelled) setMessage(String(e));
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  async function run(fn: () => Promise<void>) {
+    try {
+      await fn();
+    } catch (e) {
+      setMessage(String(e));
+    }
+  }
+
+  async function signOut() {
+    await run(async () => {
+      const { error } = await authClient.signOut();
+      if (error) throw Error(error.message || 'Account request failed');
+    });
+  }
+
+  if (!isPending && userId && authorized) {
+    return (
+      <main className="wrap">
+        <PlatformAdmin
+          key={userId}
+          rows={rows}
+          refreshProjects={refresh}
+          onSignOut={signOut}
+          userEmail={session?.user.email}
+        />
+      </main>
+    );
+  }
+
+  return (
+    <main className="platform" style={{ maxWidth: 1200, margin: '30px auto', padding: 20 }}>
+      <h1>AI Connectra Administration</h1>
+      <p>
+        <a href="/">Return to catalog</a>
+      </p>
+      <p role="status">{message}</p>
+      {isPending ? (
+        <p>Loading account…</p>
+      ) : !userId ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(async () => {
+              const { error } = await authClient.signIn.email({
+                email,
+                password,
+              });
+              if (error) throw Error(error.message || 'Account request failed');
+              setPassword('');
+            });
+          }}
+        >
+          <label>
+            Email{' '}
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+          <label>
+            Password{' '}
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+          <button>Sign in</button>
+        </form>
+      ) : (
+        <section>
+          <h2>Administrator authorization required</h2>
+          <p>
+            Only accounts on the server-side administrator allowlist can access
+            this console.
+          </p>
+          <button onClick={() => void refresh()}>Check access</button>
+          <button onClick={() => void signOut()}>Sign out</button>
+        </section>
+      )}
+    </main>
+  );
+}

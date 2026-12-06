@@ -2,9 +2,9 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import catalogFiles from '@/content/notebooks/project-index.json';
-import {getProject} from '@/lib/catalog';import {getGuide} from '@/lib/guide';import methods from '@/content/notebooks/methods.json';
+import {getProject} from '@/lib/catalog';import {getGuide} from '@/lib/guide';import methods from '@/content/notebooks/methods.json';import {getSessionUser,hasProjectAccess} from '@/lib/access';
 export const dynamic='force-dynamic';
-export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!/^[-a-z0-9_]{1,100}$/.test(id))return Response.json({error:'Not found'},{status:404});let p;try{p=await getProject(id)}catch{return Response.json({error:'Catalog unavailable'},{status:503})}const g=getGuide(p?.data.guide);if(!p||!g)return Response.json({error:'Notebook unavailable'},{status:404});const recipe = Object.hasOwn(catalogFiles,id) ? catalogFiles[id as keyof typeof catalogFiles] : null;
+export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!/^[-a-z0-9_]{1,100}$/.test(id))return Response.json({error:'Not found'},{status:404});let p;try{p=await getProject(id)}catch{return Response.json({error:'Catalog unavailable'},{status:503})}const g=getGuide(p?.data.guide);if(!p||!g)return Response.json({error:'Notebook unavailable'},{status:404});const user=await getSessionUser(req.headers);if(!await hasProjectAccess(p,user?.id))return Response.json({error:'Active subscription required to download this project notebook.'},{status:403});const recipe = Object.hasOwn(catalogFiles,id) ? catalogFiles[id as keyof typeof catalogFiles] : null;
 if (recipe && g.notebook.project_file === id && p.data.practice && g.notebook.id===recipe.family) {
   try {
     const file = await readFile(join(process.cwd(),'content','notebooks','projects',id+'.ipynb'),'utf8');

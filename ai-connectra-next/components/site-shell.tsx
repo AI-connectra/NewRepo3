@@ -31,21 +31,21 @@ export function Footer() {
           </p>
         </div>
 
-        <div>
+        <div className="footer-col">
           <h3>Discover</h3>
           <Link href="/projects">Project library</Link>
           <Link href="/academy">Learning pathways</Link>
           <Link href="/courses">Course catalog</Link>
         </div>
 
-        <div>
+        <div className="footer-col">
           <h3>Resources</h3>
           <Link href="/resources#datasets">Dataset library</Link>
           <Link href="/resources#research">Research guides</Link>
           <Link href="/resources#notebooks">Starter notebooks</Link>
         </div>
 
-        <div>
+        <div className="footer-col">
           <h3>Platform</h3>
           <Link href="/student">Student workspace</Link>
           <Link href="/about#access">Access and payments</Link>

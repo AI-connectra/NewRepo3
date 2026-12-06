@@ -173,3 +173,14 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+
+model ProjectAccess {
+  userId    String
+  projectId String
+  note      String   @default("")
+  grantedBy String   @default("")
+  createdAt DateTime @default(now())
+
+  @@id([userId, projectId])
+}
