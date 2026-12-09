@@ -4,15 +4,18 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { Icon } from '@/components/icon';
+import {safeAuthReturn} from '@/lib/auth-return';
 
 type Mode = 'signin' | 'signup';
 
 export function AuthSplitCard({
   onNotice,
   initialMode = 'signin',
+  redirectTo = '/student',
 }: {
   onNotice?: (message: string) => void;
   initialMode?: Mode;
+  redirectTo?: string;
 }) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const [name, setName] = useState('');
@@ -36,10 +39,11 @@ export function AuthSplitCard({
         if (error) throw Error(error.message || 'Sign in failed');
         setPassword('');
         const check = await fetch('/api/admin/platform', { cache: 'no-store' }).catch(() => null);
-        if (check?.ok) {
+        if (check?.ok && safeAuthReturn(redirectTo)==='/student') {
           location.assign('/admin');
           return;
         }
+        location.assign(safeAuthReturn(redirectTo));
       } else {
         const displayName = name.trim() || email.split('@')[0];
         const { error } = await authClient.signUp.email({
@@ -91,11 +95,10 @@ export function AuthSplitCard({
             <span>AI Connectra</span>
           </div>
 
-          <div className="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+          <div className="auth-mode-tabs" aria-label="Authentication mode">
             <button
               type="button"
-              role="tab"
-              aria-selected={mode === 'signin'}
+              aria-pressed={mode === 'signin'}
               className={mode === 'signin' ? 'auth-mode-tab active' : 'auth-mode-tab'}
               onClick={() => {
                 setMode('signin');
@@ -106,8 +109,7 @@ export function AuthSplitCard({
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
+              aria-pressed={mode === 'signup'}
               className={mode === 'signup' ? 'auth-mode-tab active' : 'auth-mode-tab'}
               onClick={() => {
                 setMode('signup');

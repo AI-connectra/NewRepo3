@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
-import { AuthSplitCard } from '@/components/auth-split';
 import { Icon } from '@/components/icon';
 import { disciplines } from '@/lib/taxonomy';
 
@@ -58,6 +58,7 @@ const navItems: { tab: Tab; label: string; icon: string }[] = [
 ];
 
 export default function Student() {
+  const router = useRouter();
   const { data: session, isPending, error: sessionError } = authClient.useSession();
   const userId = session?.user.id || '';
   const userEmail = session?.user.email || '';
@@ -248,18 +249,17 @@ export default function Student() {
     );
   }
 
-  if (!ready) {
+  useEffect(() => {
+    if (ready && !userId) {
+      const target = location.pathname + location.search;
+      router.replace('/login?next=' + encodeURIComponent(target));
+    }
+  }, [ready, userId, router]);
+
+  if (!ready || !userId) {
     return (
       <main className="platform">
-        <p>Loading account…</p>
-      </main>
-    );
-  }
-
-  if (!userId) {
-    return (
-      <main className="platform auth-page">
-        <AuthSplitCard />
+        <p>{ready ? 'Redirecting to sign in…' : 'Loading account…'}</p>
       </main>
     );
   }
