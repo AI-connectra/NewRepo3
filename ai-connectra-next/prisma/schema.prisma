@@ -75,10 +75,14 @@ model LessonProgress {
 }
 
 model Subscription {
-  userId     String   @id
+  id         String   @id @default(uuid())
+  userId     String
+  projectId  String?
   providerId String   @unique
   status     String
   updatedAt  DateTime @updatedAt
+
+  @@index([userId, projectId, status])
 }
 
 model PaymentEvent {

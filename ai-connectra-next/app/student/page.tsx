@@ -571,17 +571,15 @@ export default function Student() {
                             disabled={busy}
                             onClick={() =>
                               void run(async () => {
-                                const j = await api(
-                                  'billing/' + (state.subscription ? 'portal' : 'checkout'),
-                                  {}
-                                );
+                                if(!state.subscription){location.assign('/projects');return;}
+                                const j = await api('billing/portal',{});
                                 const u = new URL(j.url);
                                 if (u.protocol !== 'https:') throw Error('Invalid payment URL');
                                 location.assign(u.href);
                               })
                             }
                           >
-                            {state.subscription ? 'Manage subscription' : 'Review paid plan'}
+                            {state.subscription ? 'Manage subscription' : 'Browse projects'}
                           </button>
                         ) : null}
                       </p>

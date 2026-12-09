@@ -1,15 +1,16 @@
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import { getSessionUser, hasPaidSubscription } from '@/lib/access';
+import { getSessionUser, hasProjectAccess } from '@/lib/access';
+import {db} from '@/lib/db';
+import {getProjectPrice} from '@/lib/project-billing';
 import { enrollmentConfigured } from '@/lib/operator';
 import { CheckoutButton } from '@/components/checkout-button';
 import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Unlock Full Access | AI Connectra',
-  description:
-    'Compare free starter access and Pro subscription benefits across all 260 AI Connectra projects.',
+  title: 'Project Access | AI Connectra',
+  description: 'Preview a project and review its subscription price before checkout.',
 };
 
 export default async function PricingPage({
@@ -18,12 +19,16 @@ export default async function PricingPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const projectId =
-    typeof params.project === 'string' ? params.project : undefined;
+  const requestedId=typeof params.project==='string'?params.project:'';
+  const project=/^[-a-z0-9_]{1,100}$/.test(requestedId)?await db.project.findFirst({where:{id:requestedId,published:true},select:{id:true,position:true,data:true}}):null;
+  const projectId=project?.id;
+  const projectTitle=project&&typeof (project.data as Record<string,unknown>).title==='string'?(project.data as Record<string,unknown>).title as string:projectId;
 
   const user = await getSessionUser(await headers());
-  const hasSub = await hasPaidSubscription(user?.id);
+  const hasSub = project?await hasProjectAccess({id:project.id,position:project.position,data:project.data as Record<string,unknown>},user?.id):false;
+  const projectSubscription=user&&projectId?await db.subscription.findFirst({where:{userId:user.id,projectId,status:{in:['active','trialing']}}}):null;
   const billingEnabled = enrollmentConfigured();
+  const price=billingEnabled?await getProjectPrice():null;
 
   return (
     <main className="wrap section project-portal">
@@ -31,16 +36,13 @@ export default async function PricingPage({
         <p className="breadcrumb">
           <Link href="/projects">Projects</Link>
           <span>/</span>
-          <span>Unlock Full Access</span>
+          <span>Project Access</span>
         </p>
         <span className="eyebrow">Membership &amp; Payment</span>
-        <h1 style={{ marginTop: 6, marginBottom: 10 }}>
-          Unlock All 260 AI Capstone Projects
-        </h1>
+        <h1 style={{ marginTop: 6, marginBottom: 10 }}>Unlock One Project</h1>
         <p style={{ marginBottom: 0 }}>
-          The first project in every discipline is free for everyone. Subscribe
-          to unlock full project workspaces, starter notebooks, CSV datasets,
-          100-point rubrics, and the Gemini Research Mentor.
+          The first project in every discipline is free. Choose one project to
+          unlock its full workspace, notebook, dataset, rubric, and research mentor.
         </p>
       </div>
 
@@ -54,7 +56,7 @@ export default async function PricingPage({
           <ul className="learn-check-list">
             {[
               'Full access to the first project in all 10 disciplines',
-              'Public preview (overview & research question) of all 260 projects',
+              'Public preview (overview & research question) of other projects',
               'Six-stage AI Academy learning pathway and module labs',
               'Starter notebooks & CSV fixtures on free starter projects',
             ].map((item) => (
@@ -78,9 +80,7 @@ export default async function PricingPage({
             {hasSub ? 'Access Active' : 'Project Access'}
           </span>
           <h2 style={{ marginTop: 12 }}>
-            {projectId
-              ? `Unlock Project ${projectId.toUpperCase()}`
-              : 'Unlock Full Project Workspace'}
+            {projectId?`Unlock ${projectTitle}`:'Select a Project'}
           </h2>
           <p className="muted">
             Get full access to your selected project’s phases, starter
@@ -88,11 +88,11 @@ export default async function PricingPage({
           </p>
           <ul className="learn-check-list">
             {[
-              'Unlock all 260 projects across 10 academic disciplines',
-              'Full 5-phase roadmaps, methodology & illustrative code excerpts',
+              'Access to the selected project only',
+              'Full 5-phase roadmap, methodology & illustrative code excerpts',
               'Downloadable .ipynb starter notebooks & local CSV datasets',
               'Interactive 100-point rubrics & Gemini Research Mentor',
-              'Access to published Premium courses',
+              'Access while this project subscription remains active',
             ].map((item) => (
               <li key={item}>
                 <span className="learn-check-dot" aria-hidden="true">
@@ -102,12 +102,16 @@ export default async function PricingPage({
               </li>
             ))}
           </ul>
+          {projectId&&billingEnabled&&price&&<p className="notice"><strong>{price.label}</strong><br/>{price.duration} The subscription renews until canceled. The final amount and terms appear in Stripe Checkout.</p>}
+          {projectId&&billingEnabled&&!price&&<p className="notice">The project price is temporarily unavailable. Checkout is paused.</p>}
+          {!projectId&&<p className="notice">Choose a project from the catalog to review its access options.</p>}
 
-          {!billingEnabled && !hasSub && (
+          {!billingEnabled && !hasSub && projectId && (
             <p className="notice" style={{ marginTop: 14 }}>
-              Pay in cash or via bKash/bank transfer, then share your registered
-              email and project ID{projectId ? ` (${projectId.toUpperCase()})` : ''}{' '}
-              at <strong>01733342787</strong> or{' '}
+              Online checkout is not available. Contact us with project ID{' '}
+              <strong>{projectId.toUpperCase()}</strong> to receive the exact price,
+              access duration, and payment instructions before paying:{' '}
+              <strong>01733342787</strong> or{' '}
               <a
                 href="https://www.facebook.com/AIConnectra"
                 target="_blank"
@@ -121,8 +125,9 @@ export default async function PricingPage({
 
           <CheckoutButton
             isSignedIn={Boolean(user)}
-            hasSubscription={hasSub}
-            billingEnabled={billingEnabled}
+            hasSubscription={Boolean(projectSubscription)}
+            hasAccess={hasSub}
+            billingEnabled={billingEnabled&&Boolean(price)}
             projectId={projectId}
           />
         </section>

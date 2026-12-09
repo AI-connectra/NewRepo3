@@ -146,25 +146,6 @@ export function ProjectWorkspace({
   const [doneDeliverables, setDoneDeliverables] = useState<number[]>([]);
   const [doneRubric, setDoneRubric] = useState<number[]>([]);
   const [copied, setCopied] = useState(false);
-  const [checkoutBusy, setCheckoutBusy] = useState(false);
-  const [checkoutError, setCheckoutError] = useState('');
-
-  async function startCheckout() {
-    setCheckoutBusy(true);
-    setCheckoutError('');
-    try {
-      const r = await fetch('/api/billing/checkout', { method: 'POST' });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.url) {
-        throw Error(j?.error || 'Checkout is unavailable right now.');
-      }
-      location.assign(j.url);
-    } catch (e) {
-      setCheckoutError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setCheckoutBusy(false);
-    }
-  }
 
   function PaywallCard({ area }: { area: string }) {
     return (
@@ -178,7 +159,6 @@ export function ProjectWorkspace({
           notebook, CSV dataset, 100-point rubric, and Gemini Research Mentor
           once access is granted.
         </p>
-        {checkoutError && <p className="notice">{checkoutError}</p>}
         <div className="actions" style={{ flexWrap: 'wrap', marginTop: 14 }}>
           {!isSignedIn ? (
             <>
@@ -195,17 +175,6 @@ export function ProjectWorkspace({
                 Sign in
               </Link>
             </>
-          ) : billingEnabled ? (
-            <button
-              type="button"
-              className="button primary"
-              disabled={checkoutBusy}
-              onClick={() => void startCheckout()}
-            >
-              {checkoutBusy
-                ? 'Redirecting to Payment…'
-                : 'Proceed to Payment'}
-            </button>
           ) : (
             <Link
               className="button primary"
@@ -1042,21 +1011,12 @@ export function ProjectWorkspace({
             </div>
 
             {locked ? (
-              isSignedIn && billingEnabled ? (
-                <button
-                  type="button"
-                  className="button enroll-btn"
-                  disabled={checkoutBusy}
-                  onClick={() => void startCheckout()}
-                >
-                  {checkoutBusy ? 'Redirecting…' : 'Unlock Full Project'}
-                </button>
-              ) : (
+              (
                 <Link
                   className="button enroll-btn"
                   href={'/pricing?project=' + encodeURIComponent(projectId)}
                 >
-                  Unlock Full Project
+                  See Project Price &amp; Access
                 </Link>
               )
             ) : (

@@ -86,7 +86,7 @@ The verifier executes each distributed notebook. It exports every project input 
 
 ## 5. Enrollment and public policies
 
-Set `SUPPORT_EMAIL`, `PRIVACY_POLICY_URL`, `ENROLLMENT_TERMS_URL` and `REFUND_POLICY_URL` to the operator’s approved public details. These values appear on the contact and policy pages. Paid checkout requires them, a published premium course, Stripe price and webhook configuration, and `BILLING_ENABLED=1`. The Stripe customer portal remains available to existing eligible subscribers. Course prices come from the configured checkout.
+Set `SUPPORT_EMAIL`, `PRIVACY_POLICY_URL`, `ENROLLMENT_TERMS_URL` and `REFUND_POLICY_URL` to the operator’s approved public details. Project checkout requires them, a recurring Stripe price (`STRIPE_PRICE_ID`), Stripe secret and webhook configuration, and `BILLING_ENABLED=1`. Each new subscription carries one selected project ID in Stripe metadata; the webhook records that project ID in Neon, and only that project is unlocked while its subscription is active. The pricing page reads the actual amount, currency and renewal interval from Stripe before checkout. Existing subscriptions without a project ID do not unlock projects; assign any historical entitlement explicitly before enabling this migration if there are existing subscribers. Premium courses require separate course access and are not included with a project subscription.
 
 ## 6. Verification
 

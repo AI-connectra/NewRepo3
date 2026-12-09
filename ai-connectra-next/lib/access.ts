@@ -29,11 +29,12 @@ export async function getSessionUser(headers: Headers) {
 
 export async function hasPaidSubscription(
   userId?: string | null,
+  projectId?: string | null,
 ): Promise<boolean> {
-  if (!userId) return false;
+  if (!userId || !projectId) return false;
   try {
     const sub = await db.subscription.findFirst({
-      where: { userId, status: { in: ['active', 'trialing'] } },
+      where: { userId, projectId, status: { in: ['active', 'trialing'] } },
       select: { userId: true },
     });
     return Boolean(sub);
@@ -67,5 +68,5 @@ export async function hasProjectAccess(
   if (!userId) return false;
   if (isAdminUser(userId)) return true;
   if (await hasManualProjectAccess(userId, project.id)) return true;
-  return hasPaidSubscription(userId);
+  return hasPaidSubscription(userId, project.id);
 }

@@ -22,7 +22,7 @@ import { getGuide, families } from '@/lib/guide';
 
 export const dynamic = 'force-dynamic';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams:Promise<{payment?:string}> };
 
 const txt = (v: unknown) => (typeof v === 'string' ? v : undefined);
 
@@ -37,8 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : { title: 'Project unavailable', robots: { index: false } };
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function ProjectPage({ params,searchParams }: Props) {
   const { id } = await params;
+  const {payment}=await searchParams;
   let p;
   try {
     p = await getProject(id);
@@ -112,6 +113,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="wrap section project-portal">
+      {payment==='returned'&&<p role="status" className="notice">Payment returned. If your project is still locked, the payment confirmation may be processing. Refresh this page shortly or check your account subscription.</p>}
       <div className="page-intro" style={{ paddingTop: 18, paddingBottom: 22 }}>
         <nav className="discipline-nav compact" aria-label="Switch discipline">
           <Link className="discipline-pill" href="/projects">

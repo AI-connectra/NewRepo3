@@ -7,11 +7,13 @@ import { Icon } from '@/components/icon';
 export function CheckoutButton({
   isSignedIn,
   hasSubscription,
+  hasAccess,
   billingEnabled,
   projectId,
 }: {
   isSignedIn: boolean;
   hasSubscription: boolean;
+  hasAccess: boolean;
   billingEnabled: boolean;
   projectId?: string;
 }) {
@@ -22,7 +24,7 @@ export function CheckoutButton({
     setBusy(true);
     setError('');
     try {
-      const r = await fetch(`/api/billing/${endpoint}`, { method: 'POST' });
+      const r = await fetch(`/api/billing/${endpoint}`, { method: 'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({projectId}) });
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.url) {
         throw Error(j?.error || 'Payment service is unavailable right now.');
@@ -56,21 +58,21 @@ export function CheckoutButton({
           >
             Sign in to Proceed to Payment <Icon name="arrow" size={16} />
           </Link>
-        ) : hasSubscription ? (
+        ) : hasAccess ? (
           <>
-            <Link className="button primary" href="/projects">
-              Browse Unlocked Projects <Icon name="arrow" size={16} />
+          <Link className="button primary" href={projectId?'/projects/'+encodeURIComponent(projectId):'/projects'}>
+              Open Your Project <Icon name="arrow" size={16} />
             </Link>
-            <button
+            {hasSubscription&&<button
               type="button"
               className="button secondary"
               disabled={busy}
               onClick={() => void goToBilling('portal')}
             >
               {busy ? 'Opening Portal…' : 'Manage Subscription'}
-            </button>
+            </button>}
           </>
-        ) : billingEnabled ? (
+        ) : billingEnabled && projectId ? (
           <button
             type="button"
             className="button primary"
