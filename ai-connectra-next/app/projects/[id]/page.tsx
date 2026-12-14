@@ -5,9 +5,11 @@ import { getPractice } from '@/lib/practice';
 import { buildHybridProjectModel } from '@/lib/project-template';
 import {
   getSessionUser,
+  hasManualProjectAccess,
   hasProjectAccess,
   isFreeProject,
 } from '@/lib/access';
+import { db } from '@/lib/db';
 import { enrollmentConfigured } from '@/lib/operator';
 import { ProjectMentor } from '@/components/project-mentor';
 import { ProjectWorkspace } from '@/components/project-workspace';
@@ -61,6 +63,25 @@ export default async function ProjectPage({ params,searchParams }: Props) {
   const isFree = isFreeProject(p);
   const hasAccess = await hasProjectAccess(p, user?.id);
   const locked = !hasAccess;
+  const [manualAccess, progressRow, bookmarkRow] = user?.id
+    ? await Promise.all([
+        hasManualProjectAccess(user.id, p.id),
+        db.progress
+          .findUnique({
+            where: { userId_projectId: { userId: user.id, projectId: p.id } },
+            select: { percent: true },
+          })
+          .catch(() => null),
+        db.bookmark
+          .findUnique({
+            where: { userId_projectId: { userId: user.id, projectId: p.id } },
+            select: { projectId: true },
+          })
+          .catch(() => null),
+      ])
+    : [false, null, null];
+  const isEnrolled = Boolean(user?.id && !locked && (manualAccess || progressRow));
+  const isSaved = Boolean(user?.id && bookmarkRow);
 
   const run = Object.hasOwn(notebookRuns.projects, id)
     ? notebookRuns.projects[id as keyof typeof notebookRuns.projects]
@@ -147,6 +168,12 @@ export default async function ProjectPage({ params,searchParams }: Props) {
                   ? 'Preview · Access Required'
                   : 'Project Unlocked'}
             </span>
+            {isEnrolled && (
+              <span className="tag tag-enrolled">
+                <Icon name="check" size={13} />
+                Enrolled
+              </span>
+            )}
           </div>
 
           <div className="project-tags">
@@ -169,14 +196,14 @@ export default async function ProjectPage({ params,searchParams }: Props) {
             <p style={{ marginBottom: 16 }}>{d.summary}</p>
             <div className="actions">
               <a className="button primary" href="#workspace-top">
-                {locked ? 'Preview Project' : 'Start Project'}{' '}
+                {locked ? 'Preview Project' : isEnrolled ? 'Continue Project' : 'Start Project'}{' '}
                 <Icon name="arrow" size={16} />
               </a>
               <Link
                 className="button secondary"
                 href={'/student?project=' + encodeURIComponent(p.id)}
               >
-                Save Project
+                {isEnrolled || isSaved ? '✓ Open in Student Portal' : 'Save Project'}
               </Link>
             </div>
           </div>
@@ -223,6 +250,8 @@ export default async function ProjectPage({ params,searchParams }: Props) {
         hasNotebook={hasNotebook}
         locked={locked}
         isSignedIn={Boolean(user)}
+        isEnrolled={isEnrolled}
+        recordedPercent={progressRow?.percent ?? 0}
         billingEnabled={enrollmentConfigured()}
         galleryCaption={hasAccess ? txt(d.gallery_caption) : undefined}
         galleryImages={

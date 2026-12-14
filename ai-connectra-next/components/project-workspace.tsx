@@ -33,6 +33,8 @@ type Props = {
   hasNotebook: boolean;
   locked?: boolean;
   isSignedIn?: boolean;
+  isEnrolled?: boolean;
+  recordedPercent?: number;
   billingEnabled?: boolean;
   galleryCaption?: string;
   galleryImages?: { src: string; label: string }[];
@@ -132,6 +134,8 @@ export function ProjectWorkspace({
   hasNotebook,
   locked = false,
   isSignedIn = false,
+  isEnrolled = false,
+  recordedPercent = 0,
   billingEnabled = false,
   galleryCaption,
   galleryImages,
@@ -146,6 +150,34 @@ export function ProjectWorkspace({
   const [doneDeliverables, setDoneDeliverables] = useState<number[]>([]);
   const [doneRubric, setDoneRubric] = useState<number[]>([]);
   const [copied, setCopied] = useState(false);
+  const [enrolled, setEnrolled] = useState(isEnrolled);
+  const [enrolling, setEnrolling] = useState(false);
+  const [enrollError, setEnrollError] = useState('');
+
+  useEffect(() => {
+    setEnrolled(isEnrolled);
+    setEnrollError('');
+  }, [isEnrolled, projectId]);
+
+  async function handleEnroll() {
+    if (enrolling || enrolled) return;
+    setEnrolling(true);
+    setEnrollError('');
+    try {
+      const r = await fetch('/api/student', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'enroll', id: projectId }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Error(j.error || 'Unable to enroll right now.');
+      setEnrolled(true);
+    } catch (err) {
+      setEnrollError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setEnrolling(false);
+    }
+  }
 
   function PaywallCard({ area }: { area: string }) {
     return (
@@ -1011,18 +1043,46 @@ export function ProjectWorkspace({
             </div>
 
             {locked ? (
-              (
+              <Link
+                className="button enroll-btn"
+                href={'/pricing?project=' + encodeURIComponent(projectId)}
+              >
+                See Project Price &amp; Access
+              </Link>
+            ) : enrolled ? (
+              <div className="enrolled-status-box">
+                <div className="enrolled-status-pill">
+                  <Icon name="check" size={15} />
+                  <span>Already Enrolled</span>
+                </div>
                 <Link
-                  className="button enroll-btn"
-                  href={'/pricing?project=' + encodeURIComponent(projectId)}
+                  className="button enrolled-portal-btn"
+                  href={'/student?project=' + encodeURIComponent(projectId)}
+                  aria-label="Go to Student Portal"
                 >
-                  See Project Price &amp; Access
+                  Student Portal <Icon name="arrow" size={14} />
                 </Link>
-              )
+              </div>
+            ) : isSignedIn ? (
+              <>
+                <button
+                  type="button"
+                  className="button enroll-btn"
+                  disabled={enrolling}
+                  onClick={() => void handleEnroll()}
+                >
+                  {enrolling ? 'Enrolling…' : 'Enroll in This Project'}
+                </button>
+                {enrollError && (
+                  <p role="status" className="muted" style={{ fontSize: '0.76rem', color: '#b91c1c', marginTop: 6 }}>
+                    {enrollError}
+                  </p>
+                )}
+              </>
             ) : (
               <Link
                 className="button enroll-btn"
-                href={'/student?project=' + encodeURIComponent(projectId)}
+                href={'/login?next=' + encodeURIComponent('/projects/' + projectId)}
               >
                 Enroll in This Project
               </Link>
