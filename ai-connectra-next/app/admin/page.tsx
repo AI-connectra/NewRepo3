@@ -89,6 +89,7 @@ export default function Admin() {
   return (
     <main className="platform" style={{ maxWidth: 1200, margin: '30px auto', padding: 20 }}>
       <h1>AI Connectra Administration</h1>
+      <a className="button secondary" href="/research-lab/review">Research Lab teaching & review</a>
       <p>
         <a href="/">Return to catalog</a>
       </p>

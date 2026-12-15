@@ -1,0 +1,164 @@
+.lab {
+  padding-block: 38px 76px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lab h1 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  max-width: 36em;
+  line-height: 1.2;
+  margin: 12px 0 20px;
+}
+.lab h2 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 16px 0 10px;
+}
+.lab .tools,
+.lab .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0;
+}
+.lab
+  :is(
+    select,
+    input:not([type='checkbox']),
+    textarea,
+    button:not(.button),
+    details
+  ) {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font: inherit;
+  max-width: 100%;
+}
+.lab button:not(.button) {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.lab button:not(.button):is(:hover, [aria-pressed='true']) {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.lab button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lab details {
+  margin: 10px 0;
+}
+.lab summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lab .tools input {
+  flex: 1;
+  min-width: 180px;
+}
+.labcards,
+.labgrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+}
+.labcards article {
+  display: flex;
+  flex-direction: column;
+}
+.labcards article p {
+  flex: 1;
+}
+.lab .plain-card {
+  padding: clamp(16px, 2vw, 28px);
+  min-width: 0;
+}
+.labgrid {
+  grid-template-columns: 265px minmax(0, 1fr);
+  align-items: start;
+}
+.labgrid aside {
+  position: sticky;
+  top: 88px;
+  max-height: 80vh;
+  overflow: auto;
+}
+.labgrid aside button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+}
+.lab progress {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.lab textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.65;
+}
+.lab pre,
+.mentor-turn pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+.lab img {
+  max-width: 100%;
+}
+.lab table,
+.mentor-turn table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+}
+.lab :is(th, td),
+.mentor-turn :is(th, td) {
+  padding: 6px;
+  border: 1px solid var(--line);
+}
+.lab .lesson {
+  border-left: 3px solid var(--teal);
+  padding: 12px 16px;
+  background: var(--bg);
+  margin: 16px 0;
+}
+.lab small {
+  color: var(--muted);
+}
+@media (max-width: 800px) {
+  .labgrid {
+    grid-template-columns: 1fr;
+  }
+  .labgrid aside {
+    position: static;
+    max-height: 280px;
+  }
+  .lab .tools > * {
+    width: 100%;
+  }
+}
+@media print {
+  body:has(.labprint) :is(header, footer, .skip-link, .labhide) {
+    display: none !important;
+  }
+  .labprint {
+    color: #000;
+    background: white;
+  }
+  .labprint h2 {
+    break-after: avoid;
+  }
+}

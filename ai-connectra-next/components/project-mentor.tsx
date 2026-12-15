@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { levels, languages } from '@/lib/teaching';
+import Markdown from 'react-markdown';
+import gfm from 'remark-gfm';
 import { Icon } from '@/components/icon';
 import { getMentorStarterPrompts } from '@/lib/mentor-prompt';
 
@@ -17,6 +20,7 @@ type Props = {
   projectTitle: string;
   independentUnit?: string;
   method?: string;
+  context?: string;
 };
 
 /**
@@ -28,7 +32,12 @@ export function ProjectMentor({
   projectTitle,
   independentUnit,
   method,
+  context,
 }: Props) {
+  const [level, setLevel] = useState('Auto');
+  const [language, setLanguage] = useState(languages[0]);
+  const [attached, setAttached] = useState<string>();
+  const attach = !!attached && attached === context;
   const [turns, setTurns] = useState<Turn[]>([]);
   const [prompt, setPrompt] = useState('');
   const [interactionId, setInteractionId] = useState<string | null>(null);
@@ -50,6 +59,7 @@ export function ProjectMentor({
 
   function resetConversation() {
     abortRef.current?.abort();
+    setAttached(undefined);
     setTurns([]);
     setInteractionId(null);
     setError('');
@@ -81,6 +91,9 @@ export function ProjectMentor({
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             prompt: question,
+            level,
+            language,
+            context: attach ? context : undefined,
             previousInteractionId: interactionId ?? undefined,
           }),
           signal: controller.signal,
@@ -122,14 +135,23 @@ export function ProjectMentor({
           }
           if (!dataLines.length) continue;
 
-          const payload = JSON.parse(dataLines.join('\n')) as Record<string, unknown>;
+          const payload = JSON.parse(dataLines.join('\n')) as Record<
+            string,
+            unknown
+          >;
 
           if (eventName === 'meta' && typeof payload.model === 'string') {
             setModelName(payload.model);
-          } else if (eventName === 'delta' && typeof payload.text === 'string') {
+          } else if (
+            eventName === 'delta' &&
+            typeof payload.text === 'string'
+          ) {
             const chunk = payload.text;
             updateTurn((t) => ({ ...t, answer: t.answer + chunk }));
-          } else if (eventName === 'thought' && typeof payload.text === 'string') {
+          } else if (
+            eventName === 'thought' &&
+            typeof payload.text === 'string'
+          ) {
             const chunk = payload.text;
             updateTurn((t) => ({ ...t, thought: t.thought + chunk }));
           } else if (eventName === 'done') {
@@ -140,7 +162,10 @@ export function ProjectMentor({
               const tokens = payload.totalTokens;
               updateTurn((t) => ({ ...t, totalTokens: tokens }));
             }
-          } else if (eventName === 'error' && typeof payload.error === 'string') {
+          } else if (
+            eventName === 'error' &&
+            typeof payload.error === 'string'
+          ) {
             setError(payload.error);
           }
         }
@@ -148,7 +173,9 @@ export function ProjectMentor({
     } catch (err) {
       if (!(err instanceof DOMException && err.name === 'AbortError')) {
         const message =
-          err instanceof Error ? err.message : 'Unable to reach Gemini Research Mentor.';
+          err instanceof Error
+            ? err.message
+            : 'Unable to reach Gemini Research Mentor.';
         setError(message);
         setTurns((prev) =>
           prev.filter((t) => t.id !== turnId || t.answer.length > 0),
@@ -165,7 +192,9 @@ export function ProjectMentor({
       <div className="mentor-head">
         <div>
           <span className="eyebrow">Gemini Interactions API</span>
-          <h2 style={{ marginTop: 6, marginBottom: 4 }}>Gemini Research Mentor</h2>
+          <h2 style={{ marginTop: 6, marginBottom: 4 }}>
+            AI Connectra Research Mentor
+          </h2>
         </div>
         <div className="project-tags">
           <span className="tag">{modelName}</span>
@@ -175,11 +204,89 @@ export function ProjectMentor({
       </div>
 
       <p className="muted">
-        Ask project-specific questions about the starter dataset, validation split,
-        baseline methodology, or 100-point rubric. Follow-ups automatically keep
-        conversation context.
+        Ask project-specific questions about the starter dataset, validation
+        split, baseline methodology, or 100-point rubric. Follow-ups
+        automatically keep conversation context.
       </p>
 
+      <div className="actions">
+        <label>
+          Knowledge level
+          <select
+            disabled={streaming}
+            className="field"
+            value={level}
+            onChange={(e) => setLevel(e.target.value)}
+          >
+            {Object.keys(levels).map((l) => (
+              <option key={l}>{l}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Language
+          <select
+            disabled={streaming}
+            className="field"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+          >
+            {languages.map((l) => (
+              <option key={l}>{l}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Learning task
+          <select
+            className="field"
+            disabled={streaming}
+            value=""
+            onChange={(e) => setPrompt(e.target.value + ' — ')}
+          >
+            <option value="">Choose a question…</option>
+            {[
+              'Explain this topic',
+              'Explain in simple English',
+              'Explain in Bangla',
+              'Explain this code line by line',
+              'Explain this equation',
+              'Why use this method?',
+              'Explain my output',
+              'Find possible mistakes',
+              'Suggest improvements',
+              'Review my paragraph',
+              'Check my objectives',
+              'Help me identify a research gap',
+              'Explain this graph',
+              'Suggest relevant references',
+              'Prepare viva questions',
+              'Give me a hint',
+              'Compare my results',
+            ].map((q) => (
+              <option key={q}>{q}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {context && (
+        <details>
+          <summary>Preview material to share with Gemini</summary>
+          <pre style={{ whiteSpace: 'pre-wrap' }}>{context}</pre>
+          <label>
+            <input
+              type="checkbox"
+              checked={attach}
+              onChange={(e) =>
+                setAttached(e.target.checked ? context : undefined)
+              }
+            />{' '}
+            Include this section, selected code and output until unchecked or
+            changed. Gemini retains conversation context. Remove private
+            information first.
+          </label>
+        </details>
+      )}
       <div className="mentor-chips" aria-label="Suggested starter prompts">
         {starters.map((s) => (
           <button
@@ -205,7 +312,10 @@ export function ProjectMentor({
               {turn.thought && (
                 <details className="guide-section mentor-thought">
                   <summary>Reasoning summary</summary>
-                  <p className="muted" style={{ whiteSpace: 'pre-wrap' }}>
+                  <p
+                    className="muted"
+                    style={{ overflowWrap: 'anywhere', overflowX: 'auto' }}
+                  >
                     {turn.thought}
                   </p>
                 </details>
@@ -216,11 +326,25 @@ export function ProjectMentor({
                     <Icon name="network" size={15} /> Gemini Mentor
                   </strong>
                   {turn.totalTokens !== null && (
-                    <span className="muted">{turn.totalTokens.toLocaleString('en-US')} tokens</span>
+                    <span className="muted">
+                      {turn.totalTokens.toLocaleString('en-US')} tokens
+                    </span>
                   )}
                 </div>
-                <div style={{ whiteSpace: 'pre-wrap' }}>
-                  {turn.answer || (streaming ? 'Thinking…' : 'No response received.')}
+                <div style={{ overflowWrap: 'anywhere', overflowX: 'auto' }}>
+                  {turn.answer ? (
+                    <Markdown
+                      remarkPlugins={[gfm]}
+                      skipHtml
+                      disallowedElements={['img']}
+                    >
+                      {turn.answer}
+                    </Markdown>
+                  ) : streaming ? (
+                    'Thinking…'
+                  ) : (
+                    'No response received.'
+                  )}
                 </div>
               </div>
             </article>

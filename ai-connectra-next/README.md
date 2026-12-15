@@ -1,3 +1,7 @@
+**Google login upgrade** · [Configure Google sign-in, Drive and Colab](docs/GOOGLE-SIGN-IN.md).
+
+**Research Lab upgrade** · Read [setup, workflows and limitations](docs/RESEARCH-LAB.md) and [verification](docs/LAB-VERIFICATION.md) before deploying.
+
 # AI Connectra 4.0 — NewRepo3 Premium Learning & Research Upgrade
 
 This is an upgrade of **NewRepo3-master / ai-connectra-next**, not the separate ASP.NET V12 research platform. The existing Next.js App Router, TypeScript, Prisma 6, Neon PostgreSQL and Better Auth, Stripe endpoints, admin allowlist and all original 260 project IDs are retained. The public legacy HTML/DOM renderer is replaced with typed React pages and a responsive navy/blue/teal design system.

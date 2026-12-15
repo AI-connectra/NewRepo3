@@ -188,3 +188,37 @@ model ProjectAccess {
 
   @@id([userId, projectId])
 }
+
+model LabWorkspace {
+  owner String
+  project String
+  revision Int @default(0)
+  state Json
+  updatedAt DateTime @updatedAt
+  submissions LabSubmission[]
+  @@id([owner,project])
+}
+
+model LabSubmission {
+  id String @id @default(cuid())
+  owner String
+  project String
+  section String
+  draft String
+  createdAt DateTime @default(now())
+  reviewer String?
+  feedback String?
+  approved Boolean @default(false)
+  workspace LabWorkspace @relation(fields:[owner,project],references:[owner,project],onDelete:Cascade)
+  @@index([project,createdAt])
+}
+
+model LabLesson {
+ project String
+ section String
+ blocks Json
+ revision Int @default(1)
+ editor String
+ updatedAt DateTime @updatedAt
+ @@id([project,section])
+}

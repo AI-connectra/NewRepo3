@@ -1,3 +1,5 @@
+import { validPreferences, type levels, languages } from '@/lib/teaching';
+import { demo } from '@/lib/lab-demo';
 import { identity } from '@/lib/auth';
 import { hasProjectAccess } from '@/lib/access';
 import { getProject } from '@/lib/catalog';
@@ -21,7 +23,9 @@ function getClientBucketKey(req: Request, userId?: string): string {
   if (userId) return `mentor:${userId}`;
   const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
   const realIp = req.headers.get('x-real-ip')?.trim();
-  const ip = (forwarded || realIp || 'local').replace(/[^a-zA-Z0-9.:_-]/g, '').slice(0, 64);
+  const ip = (forwarded || realIp || 'local')
+    .replace(/[^a-zA-Z0-9.:_-]/g, '')
+    .slice(0, 64);
   return `mentor:anon:${ip || 'local'}`;
 }
 
@@ -36,7 +40,7 @@ export async function POST(
 
   let project;
   try {
-    project = await getProject(id);
+    project = id === demo.id ? demo : await getProject(id);
   } catch {
     return fail('Catalog unavailable', 503);
   }
@@ -66,6 +70,13 @@ export async function POST(
     return fail('Enter a question up to 2,000 characters.', 400);
   }
 
+  const { level = 'Auto', language = languages[0], context = '' } = payload;
+  if (
+    !validPreferences(level, language) ||
+    typeof context !== 'string' ||
+    context.length > 8000
+  )
+    return fail('Invalid mentor preferences or context.', 400);
   const previousInteractionId = payload.previousInteractionId;
   if (
     previousInteractionId !== undefined &&
@@ -91,12 +102,21 @@ export async function POST(
     return fail('Daily mentor limit reached. Please try again tomorrow.', 429);
   }
 
-  const systemInstruction = buildMentorSystemInstruction(project);
+  const systemInstruction = buildMentorSystemInstruction(
+    project,
+    level as keyof typeof levels,
+    language as string,
+  );
 
   let streamResult;
   try {
     streamResult = await streamGeminiInteraction({
-      input: payload.prompt.trim(),
+      input: context
+        ? JSON.stringify({
+            question: payload.prompt.trim(),
+            studentMaterial: context,
+          })
+        : payload.prompt.trim(),
       systemInstruction,
       previousInteractionId:
         typeof previousInteractionId === 'string' && previousInteractionId

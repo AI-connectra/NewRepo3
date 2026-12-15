@@ -1,5 +1,6 @@
 'use client';
 
+import {GoogleAccess} from './google-access';
 import Link from 'next/link';
 import { useState } from 'react';
 import { authClient } from '@/lib/auth-client';
@@ -127,6 +128,7 @@ export function AuthSplitCard({
             {mode === 'signin' ? 'Welcome back' : 'Create your account'}
           </h1>
 
+          <GoogleAccess login={redirectTo} disabled={busy}/>
           {msg && (
             <p role="status" className="auth-split-status">
               {msg}

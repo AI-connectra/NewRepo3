@@ -195,6 +195,7 @@ export default async function ProjectPage({ params,searchParams }: Props) {
             <h1 style={{ marginBottom: 10 }}>{d.title}</h1>
             <p style={{ marginBottom: 16 }}>{d.summary}</p>
             <div className="actions">
+              {!locked && <Link className="button secondary" href={"/research-lab/"+p.id}>Open Research Lab</Link>}
               <a className="button primary" href="#workspace-top">
                 {locked ? 'Preview Project' : isEnrolled ? 'Continue Project' : 'Start Project'}{' '}
                 <Icon name="arrow" size={16} />

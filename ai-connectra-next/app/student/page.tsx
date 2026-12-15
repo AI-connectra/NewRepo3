@@ -1,5 +1,6 @@
 'use client';
 
+import {GoogleAccess} from '@/components/google-access';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -626,6 +627,8 @@ export default function Student() {
               <>
                 <div className="portal-page-head">
                   <h1>Welcome back, {displayName}</h1>
+                  <GoogleAccess/>
+                  <Link className="button secondary" href="/research-lab">My Research Lab</Link>
                   <p>Track project milestones, saved research ideas, and course progress.</p>
                 </div>
 
