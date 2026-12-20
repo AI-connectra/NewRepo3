@@ -1,5 +1,17 @@
 import outline from '../content/lab-outline.json';
 export const sections = Object.values(outline).flat();
+export type PlanNotes = {
+  rows: Record<string, string>;
+  timeline: string;
+  includeInExport: boolean;
+};
+
+export const initialPlan: PlanNotes = {
+  rows: {},
+  timeline: '',
+  includeInExport: false,
+};
+
 export const initial = {
   drafts: {} as Record<string, string>,
   done: [] as string[],
@@ -10,6 +22,7 @@ export const initial = {
   history: [] as string[],
   refs: [] as string[],
   versions: [] as { section: string; text: string; date: string }[],
+  plan: initialPlan as PlanNotes | undefined,
 };
 export type State = typeof initial;
 export function plain(v: unknown): string {
@@ -50,6 +63,62 @@ export function cells(raw: string) {
     images: string[];
   }[];
 }
+function validPlan(p: unknown): boolean {
+  if (p === undefined) return true;
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
+  const obj = p as Record<string, unknown>;
+  if (
+    obj.rows !== undefined &&
+    (!obj.rows ||
+      typeof obj.rows !== 'object' ||
+      Array.isArray(obj.rows) ||
+      !Object.entries(obj.rows).every(
+        ([k, val]) =>
+          typeof k === 'string' &&
+          k.length <= 120 &&
+          typeof val === 'string' &&
+          val.length <= 4000,
+      ))
+  )
+    return false;
+  if (
+    obj.timeline !== undefined &&
+    (typeof obj.timeline !== 'string' || obj.timeline.length > 4000)
+  )
+    return false;
+  if (obj.includeInExport !== undefined && typeof obj.includeInExport !== 'boolean')
+    return false;
+  return true;
+}
+
+export function normalizeState(raw: unknown): State {
+  const v = (raw && typeof raw === 'object' ? raw : {}) as Partial<State>;
+  const rawPlan = v.plan;
+  const plan: PlanNotes = {
+    rows:
+      rawPlan?.rows && typeof rawPlan.rows === 'object' && !Array.isArray(rawPlan.rows)
+        ? { ...rawPlan.rows }
+        : {},
+    timeline: typeof rawPlan?.timeline === 'string' ? rawPlan.timeline : '',
+    includeInExport: Boolean(rawPlan?.includeInExport),
+  };
+  return {
+    drafts: v.drafts && typeof v.drafts === 'object' ? { ...v.drafts } : {},
+    done: Array.isArray(v.done) ? [...v.done] : [],
+    section:
+      typeof v.section === 'string' && sections.includes(v.section)
+        ? v.section
+        : sections[0],
+    notebook: typeof v.notebook === 'string' ? v.notebook : '',
+    driveId: typeof v.driveId === 'string' ? v.driveId : '',
+    source: typeof v.source === 'string' ? v.source : '',
+    history: Array.isArray(v.history) ? [...v.history] : [],
+    refs: Array.isArray(v.refs) ? [...v.refs] : [],
+    versions: Array.isArray(v.versions) ? [...v.versions] : [],
+    plan,
+  };
+}
+
 export function validState(v: any): v is State {
   const str = (x: unknown) => typeof x === 'string';
   if (!(
@@ -71,7 +140,8 @@ export function validState(v: any): v is State {
     ) &&
     str(v.driveId) &&
     str(v.source) &&
-    str(v.notebook)
+    str(v.notebook) &&
+    validPlan(v.plan)
   ))
     return false;
   try {

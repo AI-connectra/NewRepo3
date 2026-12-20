@@ -1,5 +1,5 @@
 import { identity } from '@/lib/auth';
-import { hasProjectAccess } from '@/lib/access';
+import { hasResearchLabAccess } from '@/lib/access';
 import { getProject } from '@/lib/catalog';
 import { db } from '@/lib/db';
 import { fail, text } from '@/lib/http';
@@ -79,8 +79,8 @@ export async function POST(req: Request) {
         : fail('No eligible submission', 404);
     }
     const p = project === demo.id ? demo : await getProject(project);
-    if (!p || !(await hasProjectAccess(p, owner)))
-      return fail('Project access required', 403);
+    if (!p || !(await hasResearchLabAccess(p, owner)))
+      return fail('Enroll in this project first to open its Research Lab.', 403);
     const where = { owner_project: { owner, project } };
     if (action === 'open') {
       const row = await db.labWorkspace.upsert({

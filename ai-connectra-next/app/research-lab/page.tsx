@@ -1,6 +1,11 @@
 import { getCatalog } from '@/lib/catalog';
 import { headers } from 'next/headers';
-import { getSessionUser, isFreeProject, isAdminUser } from '@/lib/access';
+import {
+  getSessionUser,
+  isFreeProject,
+  isAdminUser,
+  getEnrolledProjectIds,
+} from '@/lib/access';
 import { assignments } from '@/lib/lab-access';
 import { db } from '@/lib/db';
 import { demo } from '@/lib/lab-demo';
@@ -12,14 +17,24 @@ import { getPractice } from '@/lib/practice';
 export default async function Lab() {
   const user = await getSessionUser(await headers());
   const catalog = await getCatalog();
-  const saved = user
-    ? await db.labWorkspace.findMany({
-        where: { owner: user.id },
-        orderBy: { updatedAt: 'desc' },
-      })
-    : [];
+  const [saved, enrolledIds] = user
+    ? await Promise.all([
+        db
+          .$queryRaw<{ project: string; state: unknown }[]>`
+            SELECT "project", "state" FROM "LabWorkspace"
+            WHERE "owner" = ${user.id}
+            ORDER BY "updatedAt" DESC
+          `
+          .catch(() => []),
+        getEnrolledProjectIds(user.id),
+      ])
+    : [[], new Set<string>()];
+  const isAdmin = Boolean(user && isAdminUser(user.id));
   const rows = [demo, ...catalog.rows].map((p) => {
     const w = saved.find((r) => r.project === p.id);
+    const enrolled = Boolean(
+      user && (isAdmin || p.id === demo.id || enrolledIds.has(p.id)),
+    );
     return {
       id: p.id,
       title: p.data.title,
@@ -28,6 +43,7 @@ export default async function Lab() {
       duration: p.data.duration,
       summary: p.data.summary,
       free: isFreeProject(p),
+      enrolled,
       method: getGuide(p.data.guide)?.method,
       dataset:
         getPractice(p.data.practice)?.kind ||

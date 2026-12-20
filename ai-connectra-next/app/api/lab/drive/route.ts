@@ -6,7 +6,7 @@ import { db } from '@/lib/db';
 import { validState, cells } from '@/lib/lab';
 import { getProject } from '@/lib/catalog';
 import { demo } from '@/lib/lab-demo';
-import { hasProjectAccess } from '@/lib/access';
+import { hasResearchLabAccess } from '@/lib/access';
 import { fail } from '@/lib/http';
 export const dynamic = 'force-dynamic';
 
@@ -61,8 +61,8 @@ export async function POST(req: Request) {
     return fail('Invalid notebook request.');
   const owner = session.user.id;
   const p = project === demo.id ? demo : await getProject(project);
-  if (!p || !(await hasProjectAccess(p, owner)))
-    return fail('Project access required.', 403);
+  if (!p || !(await hasResearchLabAccess(p, owner)))
+    return fail('Enroll in this project first to open its Research Lab.', 403);
   const row = await db.labWorkspace.findUnique({
     where: { owner_project: { owner, project } },
   });

@@ -1,0 +1,1850 @@
+{
+  "version": 1,
+  "overviewCount": 8,
+  "activityCount": 125,
+  "vivaCount": 30,
+  "planTemplateRows": [
+    {
+      "key": "problem-and-audience",
+      "label": "Problem and audience",
+      "placeholder": ""
+    },
+    {
+      "key": "question-and-scope",
+      "label": "Question and scope",
+      "placeholder": ""
+    },
+    {
+      "key": "evidence-and-permissions",
+      "label": "Evidence and permissions",
+      "placeholder": ""
+    },
+    {
+      "key": "independent-unit-and-time-window",
+      "label": "Independent unit and time window",
+      "placeholder": ""
+    },
+    {
+      "key": "baseline-or-comparison",
+      "label": "Baseline or comparison",
+      "placeholder": ""
+    },
+    {
+      "key": "primary-measure-or-analysis-approach",
+      "label": "Primary measure or analysis approach",
+      "placeholder": ""
+    },
+    {
+      "key": "main-risk-and-mitigation",
+      "label": "Main risk and mitigation",
+      "placeholder": ""
+    },
+    {
+      "key": "expected-deliverable",
+      "label": "Expected deliverable",
+      "placeholder": ""
+    },
+    {
+      "key": "reading-analysis-and-revision-dates",
+      "label": "Reading, analysis and revision dates",
+      "placeholder": ""
+    }
+  ],
+  "finalSubmissionChecks": [
+    "I wrote the text independently and identified assistance according to my institution’s policy.",
+    "I verified the original sources, figure captions and numbers.",
+    "I distinguished design assumptions, hypotheses, teaching examples and measured results.",
+    "I reported negative results, omitted analyses and limitations honestly.",
+    "I reviewed my export for private information, hidden outputs and credentials.",
+    "I can explain the main design choices without reading a script."
+  ],
+  "overviews": [
+    {
+      "id": "plan",
+      "slug": "plan",
+      "groupKey": "Research plan",
+      "title": "Research plan",
+      "guidingQuestion": "What question can I answer with the evidence I have?",
+      "explanation": "Build a one-page plan that names a problem, an outcome, a comparison and a realistic way to collect evidence. Revisit it as your work develops.",
+      "steps": [
+        "Name the decision and who makes it.",
+        "Check data access, time and computing limits.",
+        "Choose a fair comparison and a primary measure.",
+        "Set dates for reading, analysis, writing and revision."
+      ],
+      "illustrativePassage": "A retention team needs to identify possible departures. The proposed exercise compares four classifiers on fictional accounts.",
+      "passageExplanation": "The first sentence gives the decision a purpose. The second defines a feasible test and makes the synthetic setting explicit.",
+      "expectedDeliverable": "A provisional title, a structured abstract outline, a source matrix and a timeline.",
+      "finalCheck": "Can a reader tell what will be studied, with what evidence and by when?",
+      "referenceRun": null
+    },
+    {
+      "id": "chapter-1",
+      "slug": "chapter-1",
+      "groupKey": "Introduction",
+      "title": "Chapter 1 — Introduction",
+      "guidingQuestion": "Why does this question matter, and exactly what will I investigate?",
+      "explanation": "Move from the wider problem to a narrow, testable question. Define the scope before readers encounter your methods.",
+      "steps": [
+        "Describe the setting and affected group.",
+        "Show what remains uncertain using verified sources.",
+        "Link the aim to measurable objectives and questions.",
+        "State what your design can and cannot establish."
+      ],
+      "illustrativePassage": "A missed departure and an unnecessary outreach call have different consequences. This study compares how often four models make each error on fictional accounts.",
+      "passageExplanation": "The first sentence identifies a meaningful trade-off. The second turns it into a measurable comparison.",
+      "expectedDeliverable": "A problem statement, a justified question, aligned objectives and explicit boundaries.",
+      "finalCheck": "Can every objective be traced to an answerable question?",
+      "referenceRun": null
+    },
+    {
+      "id": "chapter-2",
+      "slug": "chapter-2",
+      "groupKey": "Literature Review",
+      "title": "Chapter 2 — Literature Review",
+      "guidingQuestion": "What does earlier research establish, and what is still uncertain?",
+      "explanation": "Organize sources by shared questions and methods. A defensible research gap depends on what the original studies actually report.",
+      "steps": [
+        "Define search terms and inclusion rules.",
+        "Read the full methods and results.",
+        "Compare studies in the matrix.",
+        "Explain what the comparisons justify investigating next."
+      ],
+      "illustrativePassage": "A random row split may place repeated accounts on both sides of a comparison. The review therefore records the unit of splitting for every study.",
+      "passageExplanation": "The first sentence explains a risk. The second turns that risk into an explicit review criterion.",
+      "expectedDeliverable": "A traceable search record, comparison matrix, evidence-based synthesis and proposed research direction.",
+      "finalCheck": "Can you locate the original passage behind every comparison?",
+      "referenceRun": null
+    },
+    {
+      "id": "chapter-3",
+      "slug": "chapter-3",
+      "groupKey": "Research Methodology",
+      "title": "Chapter 3 — Research Methodology",
+      "guidingQuestion": "How will I produce evidence that answers the question fairly?",
+      "explanation": "Specify the design before looking at final test outcomes. Someone reading this chapter should understand what is measured and why each choice is defensible.",
+      "steps": [
+        "Define the unit, population and outcome.",
+        "Document data origin and quality rules.",
+        "Choose a baseline, candidate methods and validation strategy.",
+        "Specify metrics, reproducibility checks and ethical limits."
+      ],
+      "illustrativePassage": "Each fictional customer contributes one row. A fixed stratified holdout keeps the test customers identical across the four classifiers.",
+      "passageExplanation": "The first sentence defines the unit. The second explains how the comparison controls for differences in the test sample.",
+      "expectedDeliverable": "A protocol, data dictionary, workflow, evaluation plan and ethics statement.",
+      "finalCheck": "Could another student reconstruct the design without seeing your results?",
+      "referenceRun": null
+    },
+    {
+      "id": "chapter-4",
+      "slug": "chapter-4",
+      "groupKey": "Implementation And Experimental Setup",
+      "title": "Chapter 4 — Implementation and Experimental Setup",
+      "guidingQuestion": "What exactly did I run, and how can someone repeat it?",
+      "explanation": "Turn the protocol into a record of the actual environment, code, settings and checks. Explain differences between the planned and executed procedures.",
+      "steps": [
+        "Record the environment and data version.",
+        "Run the notebook in order and inspect each check.",
+        "Fit the reference and candidate methods consistently.",
+        "Save settings, outputs and an execution log."
+      ],
+      "illustrativePassage": "The reference run used seed 42 to create a stratified split. An index check confirmed that the two partitions did not share row IDs.",
+      "passageExplanation": "The first sentence records a reproducible setting. The second documents a check and its precise scope.",
+      "expectedDeliverable": "An executable notebook, configuration table, split checks, run log and saved outputs.",
+      "finalCheck": "Can a classmate rerun the steps with the recorded inputs and settings?",
+      "referenceRun": null
+    },
+    {
+      "id": "chapter-5",
+      "slug": "chapter-5",
+      "groupKey": "Results And Discussion",
+      "title": "Chapter 5 — Results and Discussion",
+      "guidingQuestion": "What happened, and how strongly does the evidence support my interpretation?",
+      "explanation": "Show the evidence before interpreting it. Relate each result to a research question, a baseline and a limitation.",
+      "steps": [
+        "Identify the run and test population.",
+        "Present measured outputs with captions and units.",
+        "Compare methods and examine errors.",
+        "Discuss uncertainty, practical consequences and limits."
+      ],
+      "illustrativePassage": "The SVM correctly classified 200 of 250 test accounts. It also missed 39 of the 63 departures, so overall accuracy alone hides a substantial error burden.",
+      "passageExplanation": "The first sentence reports a count that can be checked. The second uses a different denominator to explain what that count misses.",
+      "expectedDeliverable": "A labeled results table, one interpreted figure, an error analysis and an answer to each research question.",
+      "finalCheck": "Can you trace every numerical claim to a named output and explain its denominator?",
+      "referenceRun": {
+        "sourceNote": "Source within the supplied project — public/churn-lab.ipynb, second code cell. The demonstration uses a stratified holdout of 250 customers, including 63 departures. Values below reproduce the saved output.",
+        "headers": [
+          "Model",
+          "Accuracy",
+          "Churn precision",
+          "Churn recall",
+          "Macro F1",
+          "ROC AUC",
+          "TN",
+          "FP",
+          "FN",
+          "TP"
+        ],
+        "rows": [
+          [
+            "Majority",
+            ".748",
+            ".000",
+            ".000",
+            ".428",
+            ".500",
+            "187",
+            "0",
+            "63",
+            "0"
+          ],
+          [
+            "Logistic",
+            ".784",
+            ".605",
+            ".413",
+            ".677",
+            ".779",
+            "170",
+            "17",
+            "37",
+            "26"
+          ],
+          [
+            "Tree",
+            ".784",
+            ".605",
+            ".413",
+            ".677",
+            ".739",
+            "170",
+            "17",
+            "37",
+            "26"
+          ],
+          [
+            "Forest",
+            ".752",
+            ".509",
+            ".460",
+            ".660",
+            ".735",
+            "159",
+            "28",
+            "34",
+            "29"
+          ],
+          [
+            "SVM",
+            ".800",
+            ".686",
+            ".381",
+            ".683",
+            ".734",
+            "176",
+            "11",
+            "39",
+            "24"
+          ]
+        ],
+        "caption": "TN means correctly retained, FP means false alarm, FN means missed departure and TP means correctly detected departure. The majority rule predicts no positive cases. Its precision is undefined and the notebook displays zero by convention. The same confusion counts need not imply identical individual predictions or identical rankings."
+      }
+    },
+    {
+      "id": "chapter-6",
+      "slug": "chapter-6",
+      "groupKey": "Conclusion And Future Work",
+      "title": "Chapter 6 — Conclusion and Future Work",
+      "guidingQuestion": "What can I conclude, and what should be tested next?",
+      "explanation": "Answer the original question within the limits of the study. Every recommendation should have a clear connection to the evidence.",
+      "steps": [
+        "Restate the aim briefly.",
+        "Match each objective to a finding.",
+        "Separate contributions from limitations.",
+        "Propose a realistic next investigation."
+      ],
+      "illustrativePassage": "The strongest observed method depended on whether the priority was macro F1 or churn recall. A later independent cohort would help test whether this trade-off persists.",
+      "passageExplanation": "The first sentence gives a bounded conclusion. The second turns a specific uncertainty into a follow-up study.",
+      "expectedDeliverable": "A defensible final answer, objective audit, contributions and a prioritized research plan.",
+      "finalCheck": "Does each conclusion have evidence, a boundary and a feasible follow-up?",
+      "referenceRun": null
+    },
+    {
+      "id": "publication",
+      "slug": "publication",
+      "groupKey": "Publication & defense",
+      "title": "Publication and viva preparation",
+      "guidingQuestion": "How can I communicate the work and defend my choices?",
+      "explanation": "Adapt the same evidence to a short paper, a visual presentation and spoken answers. Keep the sample sizes, claims and limitations consistent across formats.",
+      "steps": [
+        "Choose a central message and audience.",
+        "Outline the paper and select supporting figures.",
+        "Build a timed presentation.",
+        "Practise questions and check every answer against your own evidence."
+      ],
+      "illustrativePassage": "A model can classify most accounts correctly while missing many departures. The SVM confusion matrix shows exactly where those mistakes occur.",
+      "passageExplanation": "The opening gives the audience the main idea. The second sentence identifies the evidence needed to defend it.",
+      "expectedDeliverable": "A manuscript outline, a slide storyboard and a rehearsal log.",
+      "finalCheck": "Do the manuscript, slides and spoken answers report the same evidence?",
+      "referenceRun": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "Working title",
+      "slug": "working-title",
+      "groupKey": "Research plan",
+      "concept": "A working title tells readers what you will study and where the evidence comes from.",
+      "writingActivity": "Write two titles using the task, method and population. Pick the more precise one and explain your choice.",
+      "churnExercise": "Comparing four classifiers for next-month churn prediction in synthetic customer records.",
+      "checkYourWork": "Remove promises of improved accuracy and words such as revolutionary.",
+      "extras": [
+        {
+          "title": "Title builder",
+          "content": "[Comparison or method] for [task] in [population or setting]\n\nTry a second title that highlights the decision, such as “How often do churn classifiers miss departures? A synthetic customer study.” Decide which title more accurately reflects the planned analysis."
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "Abstract",
+      "slug": "abstract",
+      "groupKey": "Research plan",
+      "concept": "An abstract is a compact account of the problem, method, main evidence and limits.",
+      "writingActivity": "Draft one sentence for each component. Mark pending results in a proposal and replace them after the final run.",
+      "churnExercise": "In a synthetic holdout of 250 customers, the SVM reached 80% accuracy but missed 39 of 63 departures.",
+      "checkYourWork": "Do not present planned experiments as completed work.",
+      "extras": [
+        {
+          "title": "Drafting scaffold",
+          "content": "[Problem and audience]. We investigated [question] using [data and design]. We compared [methods] using [measure]. On [evaluation set], we observed [result and baseline]. This finding is limited by [constraint].\n\nFor a proposal, describe the planned evaluation in future tense and omit the result sentence."
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "Literature matrix",
+      "slug": "literature-matrix",
+      "groupKey": "Research plan",
+      "concept": "A literature matrix puts studies into comparable columns so differences are visible.",
+      "writingActivity": "Start a row for each paper. Record the citation, question, sample, method, split, metric, result, limitation and page or table.",
+      "churnExercise": "A row using a customer-level split should be distinguished from one using random transaction rows.",
+      "checkYourWork": "Never fill an unreported field by guessing. Mark it as unreported.",
+      "extras": [
+        {
+          "title": "Copy this structure into your notes",
+          "content": "| Source and locator | Question | Data and unit | Method | Validation | Metric | Finding | Limitation | Relevance |\n|---|---|---|---|---|---|---|---|---|\n| [Verified citation, page] | | | | | | | | |"
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.1 Introduction",
+      "slug": "1-1-introduction",
+      "groupKey": "Introduction",
+      "concept": "The opening introduces the decision before technical detail.",
+      "writingActivity": "Describe the setting in two sentences and end with the central question.",
+      "churnExercise": "Which accounts might leave next month, and how often would the model miss them?",
+      "checkYourWork": "Avoid opening with a list of algorithms.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.2 Background of the Study",
+      "slug": "1-2-background-of-the-study",
+      "groupKey": "Introduction",
+      "concept": "Background explains what readers need to know to understand the problem.",
+      "writingActivity": "Move from the service context to the outcome and then to the specific uncertainty.",
+      "churnExercise": "Account age and past support activity are available before the prediction date.",
+      "checkYourWork": "Separate general evidence from the assumptions built into your exercise.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.2.1 Historical Background",
+      "slug": "1-2-1-historical-background",
+      "groupKey": "Introduction",
+      "concept": "Historical background explains how an approach developed over time.",
+      "writingActivity": "Find dated sources for two changes in practice. Explain what each change made possible.",
+      "churnExercise": "Investigate when the studies you selected moved from fixed rules to fitted models.",
+      "checkYourWork": "Do not invent a timeline without dated evidence.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.2.2 Current Research Context",
+      "slug": "1-2-2-current-research-context",
+      "groupKey": "Introduction",
+      "concept": "Current context describes how the question is studied today.",
+      "writingActivity": "Compare two recent verified studies on data, prediction horizon and evaluation.",
+      "churnExercise": "Check whether each study predicts next-month churn or departure within a year.",
+      "checkYourWork": "Different prediction periods can make raw scores incomparable.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.2.3 Importance of the Research Problem",
+      "slug": "1-2-3-importance-of-the-research-problem",
+      "groupKey": "Introduction",
+      "concept": "Importance explains the practical consequence of an unresolved problem.",
+      "writingActivity": "Identify the affected group, a decision and the cost of each error type.",
+      "churnExercise": "A missed departure may leave a customer without outreach. A false alarm uses staff time.",
+      "checkYourWork": "Avoid attaching a monetary value without cost data.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.3 Problem Statement",
+      "slug": "1-3-problem-statement",
+      "groupKey": "Introduction",
+      "concept": "A problem statement identifies a specific uncertainty that evidence can resolve.",
+      "writingActivity": "Write the current situation, the missing information and the consequence of that uncertainty.",
+      "churnExercise": "Overall accuracy alone cannot tell the team how many departing customers it will miss.",
+      "checkYourWork": "A broad topic such as customer analytics is not a problem statement.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.4 Research Motivation",
+      "slug": "1-4-research-motivation",
+      "groupKey": "Introduction",
+      "concept": "Motivation explains why you chose this question and design.",
+      "writingActivity": "Connect a practical concern to a feature of the proposed comparison.",
+      "churnExercise": "Comparing recall alongside accuracy makes missed customers visible.",
+      "checkYourWork": "Personal interest alone does not establish research relevance.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.5 Research Gap",
+      "slug": "1-5-research-gap",
+      "groupKey": "Introduction",
+      "concept": "A gap is a documented unanswered question within a defined body of work.",
+      "writingActivity": "Identify a limitation shared by sources, cite the evidence and propose a feasible response.",
+      "churnExercise": "If selected studies report accuracy alone, compare missed departures under a common split.",
+      "checkYourWork": "Keep this conditional until the literature review supports it.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.6 Research Aim",
+      "slug": "1-6-research-aim",
+      "groupKey": "Introduction",
+      "concept": "An aim states the overall purpose in one sentence.",
+      "writingActivity": "Use one verb, a defined outcome and a bounded setting.",
+      "churnExercise": "Evaluate the performance of four churn classifiers on synthetic accounts.",
+      "checkYourWork": "Avoid guaranteeing a winning method.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.7 Research Objectives",
+      "slug": "1-7-research-objectives",
+      "groupKey": "Introduction",
+      "concept": "Objectives translate the aim into observable tasks.",
+      "writingActivity": "Create an objective-to-evidence table with one output per objective.",
+      "churnExercise": "Compare classifiers → held-out score table. Inspect errors → confusion matrices.",
+      "checkYourWork": "Remove activities that do not contribute to answering the question.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.7.1 General Objective",
+      "slug": "1-7-1-general-objective",
+      "groupKey": "Introduction",
+      "concept": "The general objective gives the overarching comparison.",
+      "writingActivity": "State the main comparison, evaluation population and success criterion.",
+      "churnExercise": "Compare macro F1 across four models on unseen synthetic customers.",
+      "checkYourWork": "Keep it consistent with the aim.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.7.2 Specific Objectives",
+      "slug": "1-7-2-specific-objectives",
+      "groupKey": "Introduction",
+      "concept": "Specific objectives define smaller checks that can be completed independently.",
+      "writingActivity": "Write three measurable actions and specify how each will be verified.",
+      "churnExercise": "Fit the baseline, compare macro F1 and count missed departures.",
+      "checkYourWork": "Replace vague verbs like understand with observable actions.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.8 Research Questions",
+      "slug": "1-8-research-questions",
+      "groupKey": "Introduction",
+      "concept": "Research questions determine what the results must answer.",
+      "writingActivity": "Number each question and map it to an objective and a result table.",
+      "churnExercise": "RQ1 asks how macro F1 varies. RQ2 asks which model misses the fewest departures.",
+      "checkYourWork": "Avoid asking why customers leave when the design only predicts departures.",
+      "extras": [
+        {
+          "title": "Alignment worksheet",
+          "content": "| Objective | Question | Evidence | Decision rule |\n|---|---|---|---|\n| Compare classifications | How does macro F1 vary? | Common test table | Compare scores and discuss uncertainty |\n| Inspect missed cases | Which model misses fewer departures? | Confusion counts | Compare FN and FP together |"
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.9 Research Hypotheses, where applicable",
+      "slug": "1-9-research-hypotheses-where-applicable",
+      "groupKey": "Introduction",
+      "concept": "A hypothesis is a prediction that the data could contradict.",
+      "writingActivity": "Define the comparison, expected direction and what would count as contrary evidence. Explain if the study is exploratory.",
+      "churnExercise": "A testable prediction is that the forest has higher recall than logistic regression on new customers.",
+      "checkYourWork": "A single observed difference does not establish a population effect.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.10 Significance of the Study",
+      "slug": "1-10-significance-of-the-study",
+      "groupKey": "Introduction",
+      "concept": "Significance identifies who could use the findings and how.",
+      "writingActivity": "Name one audience and one plausible decision, then state the evidence needed for real use.",
+      "churnExercise": "Students can learn why choosing a metric changes the apparent ranking.",
+      "checkYourWork": "Synthetic scores cannot establish commercial savings.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.11 Research Scope",
+      "slug": "1-11-research-scope",
+      "groupKey": "Introduction",
+      "concept": "Scope records the boundaries you deliberately selected.",
+      "writingActivity": "Specify population, horizon, variables, models and exclusions.",
+      "churnExercise": "One fictional account per row, three input fields and a one-month outcome.",
+      "checkYourWork": "Keep the same population and time window throughout.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.12 Research Limitations",
+      "slug": "1-12-research-limitations",
+      "groupKey": "Introduction",
+      "concept": "Limitations identify constraints on interpretation.",
+      "writingActivity": "For each constraint, describe the claim it weakens and one possible remedy.",
+      "churnExercise": "A single synthetic split gives limited information about performance over time.",
+      "checkYourWork": "A larger synthetic sample alone does not establish external validity.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.13 Expected Research Contributions",
+      "slug": "1-13-expected-research-contributions",
+      "groupKey": "Introduction",
+      "concept": "Expected contributions describe the useful outputs you plan to produce.",
+      "writingActivity": "List the artifact, intended user and method of checking its usefulness.",
+      "churnExercise": "A reproducible notebook and a comparison of two types of error.",
+      "checkYourWork": "Avoid claiming novelty before checking related work.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.14 Organization of the Thesis",
+      "slug": "1-14-organization-of-the-thesis",
+      "groupKey": "Introduction",
+      "concept": "A thesis roadmap shows how each chapter advances the question.",
+      "writingActivity": "Write a short sentence for each following chapter and connect it to the previous one.",
+      "churnExercise": "Chapter 3 specifies the split. Chapter 4 records how it was implemented.",
+      "checkYourWork": "Do not simply copy the table of contents.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "1.15 Chapter Summary",
+      "slug": "1-15-chapter-summary",
+      "groupKey": "Introduction",
+      "concept": "The chapter summary closes the argument for the study.",
+      "writingActivity": "Restate the problem, objective and question. Identify what the review must establish next.",
+      "churnExercise": "The review will examine whether existing comparisons count missed departures consistently.",
+      "checkYourWork": "Avoid introducing new evidence in the summary.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.1 Introduction",
+      "slug": "2-1-introduction",
+      "groupKey": "Literature Review",
+      "concept": "The review introduction specifies its boundaries and search process.",
+      "writingActivity": "Record databases, exact search strings, dates, eligibility criteria and screening counts.",
+      "churnExercise": "Try customer churn AND classification AND validation, then log the sources you actually checked.",
+      "checkYourWork": "Never invent screening counts or describe an informal search as exhaustive.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.2 Theoretical Background",
+      "slug": "2-2-theoretical-background",
+      "groupKey": "Literature Review",
+      "concept": "Theory explains the reasoning behind the relationships under study.",
+      "writingActivity": "Define the theoretical idea and explain what observation would be consistent with it.",
+      "churnExercise": "A decision-cost framework can distinguish missed departures from unnecessary calls.",
+      "checkYourWork": "A plausible explanation is not evidence of causality.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.3 Fundamental Concepts and Definitions",
+      "slug": "2-3-fundamental-concepts-and-definitions",
+      "groupKey": "Literature Review",
+      "concept": "Definitions give key terms stable meanings across studies.",
+      "writingActivity": "Write operational definitions and record differences in other authors’ definitions.",
+      "churnExercise": "Churn means departure within the month after the prediction date.",
+      "checkYourWork": "Do not combine cancellation and inactivity without justification.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.4 Relevant Technologies",
+      "slug": "2-4-relevant-technologies",
+      "groupKey": "Literature Review",
+      "concept": "Technology choices affect the evidence you can produce.",
+      "writingActivity": "Compare two tools on the task they support, constraints and reproducibility.",
+      "churnExercise": "A notebook records the steps while a pipeline keeps transformations together with the fitted model.",
+      "checkYourWork": "A software feature list is insufficient without explaining its relevance.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.5 Existing Research Approaches",
+      "slug": "2-5-existing-research-approaches",
+      "groupKey": "Literature Review",
+      "concept": "Approach families organize studies around how they answer a question.",
+      "writingActivity": "Group papers by analytical strategy and summarize the evidence for each family.",
+      "churnExercise": "Separate fixed rules, linear models and nonlinear models.",
+      "checkYourWork": "Avoid describing algorithms without connecting them to study designs.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.5.1 Traditional Approaches",
+      "slug": "2-5-1-traditional-approaches",
+      "groupKey": "Literature Review",
+      "concept": "Traditional approaches offer interpretable reference points.",
+      "writingActivity": "Describe the information a rule uses and its likely failure mode.",
+      "churnExercise": "A majority rule predicts that every account stays and misses every departure in this example.",
+      "checkYourWork": "Report the reference rule even when it performs poorly.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.5.2 Machine Learning Approaches",
+      "slug": "2-5-2-machine-learning-approaches",
+      "groupKey": "Literature Review",
+      "concept": "Machine learning approaches fit patterns using training examples.",
+      "writingActivity": "Compare assumptions, required input preparation and how predictions are evaluated.",
+      "churnExercise": "Logistic regression models linear log odds while a tree can represent threshold rules.",
+      "checkYourWork": "Do not infer that additional complexity improves generalization.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.5.3 Deep Learning Approaches",
+      "slug": "2-5-3-deep-learning-approaches",
+      "groupKey": "Literature Review",
+      "concept": "Deep learning approaches can learn representations from complex inputs.",
+      "writingActivity": "Explain what data structure might justify a neural model and what baseline it must beat in a fair test.",
+      "churnExercise": "A sequence of service interactions could motivate a sequence model. The demo only provides aggregate fields.",
+      "checkYourWork": "Do not describe neural training as completed if it was never run.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.5.4 Recent Research Developments",
+      "slug": "2-5-4-recent-research-developments",
+      "groupKey": "Literature Review",
+      "concept": "Recent developments should be evaluated against earlier evidence.",
+      "writingActivity": "Select a publication window and identify one documented change in method or evaluation.",
+      "churnExercise": "Check whether newer studies evaluate later cohorts or only random holdouts.",
+      "checkYourWork": "Verify publication dates and peer-review status.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.6 Review of Related Studies",
+      "slug": "2-6-review-of-related-studies",
+      "groupKey": "Literature Review",
+      "concept": "A related-study summary extracts the evidence behind a conclusion.",
+      "writingActivity": "For each paper, summarize question, sample, design, result and a limitation in your own words.",
+      "churnExercise": "Identify the test population before quoting a reported recall value.",
+      "checkYourWork": "Keep a page or table locator for numerical claims.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.7 Comparative Analysis of Existing Studies",
+      "slug": "2-7-comparative-analysis-of-existing-studies",
+      "groupKey": "Literature Review",
+      "concept": "Comparative synthesis explains agreements and disagreements.",
+      "writingActivity": "Group papers with similar tasks, then identify design differences that may explain contrasting results.",
+      "churnExercise": "A longer forecast horizon may change the share of positive cases.",
+      "checkYourWork": "Avoid ranking models across unrelated datasets.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.8 Literature Review Matrix",
+      "slug": "2-8-literature-review-matrix",
+      "groupKey": "Literature Review",
+      "concept": "The chapter matrix condenses the working notes into evidence for your argument.",
+      "writingActivity": "Select the most relevant columns, normalize metric definitions and cite every row.",
+      "churnExercise": "Keep macro F1 and positive-class F1 in separate columns.",
+      "checkYourWork": "Do not replace a missing score with zero.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.9 Strengths and Weaknesses of Existing Methods",
+      "slug": "2-9-strengths-and-weaknesses-of-existing-methods",
+      "groupKey": "Literature Review",
+      "concept": "Strengths and weaknesses depend on the intended use.",
+      "writingActivity": "Compare interpretability, sample requirements, error patterns and computational cost using documented evidence.",
+      "churnExercise": "A short tree can be inspected directly. Its split points may vary across samples.",
+      "checkYourWork": "Explain trade-offs without declaring a universal best model.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.10 Research Gap Identification",
+      "slug": "2-10-research-gap-identification",
+      "groupKey": "Literature Review",
+      "concept": "Gap identification turns the comparison into a justified question.",
+      "writingActivity": "Cite the relevant rows, identify the unresolved issue and limit the claim to the reviewed studies.",
+      "churnExercise": "If validation protocols differ, a fixed-split comparison can isolate one source of variation.",
+      "checkYourWork": "A gap in your reading may not be a gap in the field.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.11 Conceptual Framework",
+      "slug": "2-11-conceptual-framework",
+      "groupKey": "Literature Review",
+      "concept": "A conceptual framework connects inputs, processes and outcomes.",
+      "writingActivity": "Draw the data flow and label each arrow as a measured relationship, transformation or prediction.",
+      "churnExercise": "Prior contacts → risk score → predicted departure → error counts.",
+      "checkYourWork": "A prediction arrow should not imply a causal mechanism.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.12 Proposed Research Direction",
+      "slug": "2-12-proposed-research-direction",
+      "groupKey": "Literature Review",
+      "concept": "Research direction explains how your design responds to the review.",
+      "writingActivity": "Map each documented weakness to a design choice and evaluation check.",
+      "churnExercise": "Use identical held-out customers for every model to support paired comparisons.",
+      "checkYourWork": "Do not promise to resolve limitations outside your design.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "2.13 Chapter Summary",
+      "slug": "2-13-chapter-summary",
+      "groupKey": "Literature Review",
+      "concept": "The review summary connects evidence to methodology.",
+      "writingActivity": "Write one supported conclusion, one unresolved question and one resulting design decision.",
+      "churnExercise": "The next chapter specifies how a common holdout will be constructed.",
+      "checkYourWork": "Do not add uncited studies at the end.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.1 Introduction",
+      "slug": "3-1-introduction",
+      "groupKey": "Research Methodology",
+      "concept": "The opening gives a map of the design decisions.",
+      "writingActivity": "Identify the design, unit and primary outcome, then preview how the work will be evaluated.",
+      "churnExercise": "This synthetic benchmark compares next-month churn predictions on unseen accounts.",
+      "checkYourWork": "Keep final scores in the results chapter.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.2 Research Design",
+      "slug": "3-2-research-design",
+      "groupKey": "Research Methodology",
+      "concept": "Research design specifies what kind of evidence the study can provide.",
+      "writingActivity": "Name the design and explain how it fits the question. Identify which claims it cannot support.",
+      "churnExercise": "A predictive benchmark can compare errors but cannot measure the effect of an intervention.",
+      "checkYourWork": "Avoid causal claims from a prediction exercise.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.3 Proposed Research Framework",
+      "slug": "3-3-proposed-research-framework",
+      "groupKey": "Research Methodology",
+      "concept": "A research framework identifies the components of your proposed analysis.",
+      "writingActivity": "Draw an input, transformation, model and evaluation diagram. Define each boundary.",
+      "churnExercise": "Account fields feed a feature pipeline, which produces a score for each customer.",
+      "checkYourWork": "Keep outcome information outside the predictor path.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.4 Research Workflow",
+      "slug": "3-4-research-workflow",
+      "groupKey": "Research Methodology",
+      "concept": "A workflow specifies the order of operations and decision points.",
+      "writingActivity": "Number each step and identify what must be fixed before testing.",
+      "churnExercise": "Generate data, split accounts, fit preprocessing on training data, fit models, evaluate once.",
+      "checkYourWork": "Avoid selecting model settings after inspecting the test scores.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5 Dataset Description",
+      "slug": "3-5-dataset-description",
+      "groupKey": "Research Methodology",
+      "concept": "A dataset description tells readers what each observation represents.",
+      "writingActivity": "State data source, unit, size, inputs, outcome, coverage and restrictions.",
+      "churnExercise": "The demonstration generates 1,000 fictional accounts with three original inputs.",
+      "checkYourWork": "Do not describe the generated records as company data.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.1 Dataset Source",
+      "slug": "3-5-1-dataset-source",
+      "groupKey": "Research Methodology",
+      "concept": "Provenance links the data to its origin and permissions.",
+      "writingActivity": "Record creator, version, license, access date and the file or generator used.",
+      "churnExercise": "The project notebook labels its embedded exercise data CC0 and sets seed 42.",
+      "checkYourWork": "A public download alone does not establish reuse rights.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.2 Data Collection",
+      "slug": "3-5-2-data-collection",
+      "groupKey": "Research Methodology",
+      "concept": "Collection explains how observations entered the study.",
+      "writingActivity": "Describe sampling or generation, inclusion rules and when the outcome is observed.",
+      "churnExercise": "The exercise samples inputs and draws a binary outcome from a specified probability.",
+      "checkYourWork": "Separate simulated labels from observations collected in the field.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.3 Dataset Characteristics",
+      "slug": "3-5-3-dataset-characteristics",
+      "groupKey": "Research Methodology",
+      "concept": "Characteristics summarize the structure of the sample.",
+      "writingActivity": "Describe row count, variable types, independent units, time coverage and repeated observations.",
+      "churnExercise": "Each of the 1,000 generated rows represents a different fictional customer.",
+      "checkYourWork": "The number of rows may exceed the number of independent units in other studies.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.4 Feature Description",
+      "slug": "3-5-4-feature-description",
+      "groupKey": "Research Methodology",
+      "concept": "A feature dictionary explains exactly what a predictor measures.",
+      "writingActivity": "Record names, units, allowed ranges, timing and availability at prediction.",
+      "churnExercise": "months is account age in months. contacts counts prior-quarter interactions. fee is monthly cost in arbitrary units.",
+      "checkYourWork": "Exclude fields that become available only after departure.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.5 Class Distribution",
+      "slug": "3-5-5-class-distribution",
+      "groupKey": "Research Methodology",
+      "concept": "Class distribution shows how common each outcome is.",
+      "writingActivity": "Count labels and calculate percentages by partition. Explain how prevalence affects evaluation.",
+      "churnExercise": "The test partition contains 63 departures and 187 retained accounts.",
+      "checkYourWork": "For continuous outcomes, describe the distribution and range instead.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.5.6 Data Quality",
+      "slug": "3-5-6-data-quality",
+      "groupKey": "Research Methodology",
+      "concept": "Quality checks establish whether observations satisfy the study rules.",
+      "writingActivity": "Define tests for missing values, out-of-range fields, invalid labels and repeated IDs.",
+      "churnExercise": "Check for negative contact counts and unknown outcome codes.",
+      "checkYourWork": "A complete table may still contain systematic measurement errors.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6 Data Preprocessing",
+      "slug": "3-6-data-preprocessing",
+      "groupKey": "Research Methodology",
+      "concept": "Preprocessing converts raw observations into consistent inputs.",
+      "writingActivity": "Specify each transformation, the data used to fit it and the check applied afterward.",
+      "churnExercise": "The reference pipeline fits a scaler separately within each training pipeline.",
+      "checkYourWork": "Never estimate preprocessing parameters using the held-out outcomes or features.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.1 Missing Value Handling",
+      "slug": "3-6-1-missing-value-handling",
+      "groupKey": "Research Methodology",
+      "concept": "Handling missing values requires a documented policy.",
+      "writingActivity": "Measure missingness, select a rule and justify the possible bias it introduces.",
+      "churnExercise": "The demonstration stops on incomplete inputs. A real study could compare training-fold imputation strategies.",
+      "checkYourWork": "Do not assume that missing always means zero.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.2 Duplicate Removal",
+      "slug": "3-6-2-duplicate-removal",
+      "groupKey": "Research Methodology",
+      "concept": "Duplicate handling prevents repeated observations from distorting performance.",
+      "writingActivity": "Define the uniqueness key and distinguish accidental duplication from genuine follow-up records.",
+      "churnExercise": "Repeated transactions for one customer may need grouped splitting rather than deletion.",
+      "checkYourWork": "Identical feature values do not prove that two customers are the same.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.3 Outlier Detection",
+      "slug": "3-6-3-outlier-detection",
+      "groupKey": "Research Methodology",
+      "concept": "Outlier assessment distinguishes rare values from likely errors.",
+      "writingActivity": "Define plausible ranges, inspect unusual records and record any exclusions.",
+      "churnExercise": "A negative account age is invalid. High support activity may be genuine.",
+      "checkYourWork": "Do not automatically discard rare cases that matter to the question.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.4 Data Encoding",
+      "slug": "3-6-4-data-encoding",
+      "groupKey": "Research Methodology",
+      "concept": "Encoding maps categories to model inputs.",
+      "writingActivity": "Identify nominal and ordered fields. Specify how unseen levels will be handled.",
+      "churnExercise": "An added plan type could use one-hot encoding fitted on training accounts.",
+      "checkYourWork": "Do not impose numerical order on unrelated plan names.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.5 Normalization and Standardization",
+      "slug": "3-6-5-normalization-and-standardization",
+      "groupKey": "Research Methodology",
+      "concept": "Scaling changes feature magnitudes so distance calculations are meaningful.",
+      "writingActivity": "Explain the transformation and where its parameters come from. Check how constant features are handled.",
+      "churnExercise": "Standardization subtracts the training mean and divides by the training standard deviation for nonconstant fields.",
+      "checkYourWork": "Test data must use the training transformation.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.6.6 Class Imbalance Handling",
+      "slug": "3-6-6-class-imbalance-handling",
+      "groupKey": "Research Methodology",
+      "concept": "Imbalance handling addresses uneven outcome frequencies.",
+      "writingActivity": "Choose whether to test weighting or resampling and define how it will be evaluated.",
+      "churnExercise": "Compare class weights inside training folds and measure departure recall alongside precision.",
+      "checkYourWork": "Never oversample the full dataset before splitting.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.7 Exploratory Data Analysis",
+      "slug": "3-7-exploratory-data-analysis",
+      "groupKey": "Research Methodology",
+      "concept": "Exploratory analysis helps identify structure and potential issues.",
+      "writingActivity": "Inspect training summaries, distributions and relationships. Label discoveries as exploratory.",
+      "churnExercise": "Plot training contact counts by outcome and check for sparse regions.",
+      "checkYourWork": "Do not use the held-out test set to design new predictors.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.8 Feature Engineering",
+      "slug": "3-8-feature-engineering",
+      "groupKey": "Research Methodology",
+      "concept": "Feature engineering builds a new input from available information.",
+      "writingActivity": "Define the formula, rationale and time of availability. Plan a comparison without the new input.",
+      "churnExercise": "The repeated-contact indicator equals one for four or more prior contacts.",
+      "checkYourWork": "A useful-looking threshold still needs independent testing.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.9 Feature Selection",
+      "slug": "3-9-feature-selection",
+      "groupKey": "Research Methodology",
+      "concept": "Feature selection determines which inputs are retained.",
+      "writingActivity": "Describe the candidate list, selection criterion and where selection occurs inside validation.",
+      "churnExercise": "A proposed extension can compare all inputs against a smaller subset chosen in training folds.",
+      "checkYourWork": "Selecting on the full sample leaks information into evaluation.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.10 Proposed Algorithms",
+      "slug": "3-10-proposed-algorithms",
+      "groupKey": "Research Methodology",
+      "concept": "An algorithm description explains how a method turns inputs into predictions.",
+      "writingActivity": "For each method, describe its decision rule, key assumption and a plausible failure mode.",
+      "churnExercise": "The tree partitions accounts by feature thresholds. A forest averages across many trees.",
+      "checkYourWork": "Distinguish the four fitted classifiers from the majority sanity check.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.11 Mathematical Formulation",
+      "slug": "3-11-mathematical-formulation",
+      "groupKey": "Research Methodology",
+      "concept": "A mathematical formulation connects symbols to the research task.",
+      "writingActivity": "Define every symbol, state the equation and interpret one numerical case.",
+      "churnExercise": "For logistic regression, p = 1/(1 + exp(−z)), where z is the intercept plus weighted inputs. At z = 0, p = 0.5.",
+      "checkYourWork": "Do not call a raw SVM decision score a probability.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.12 Model Architecture",
+      "slug": "3-12-model-architecture",
+      "groupKey": "Research Methodology",
+      "concept": "Architecture describes how components connect from data to output.",
+      "writingActivity": "Specify the input shape, fitted transformations, estimator and output type.",
+      "churnExercise": "Three original inputs plus the contact flag yield four model features.",
+      "checkYourWork": "Keep architecture separate from the software installation instructions.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.13 Training and Validation Strategy",
+      "slug": "3-13-training-and-validation-strategy",
+      "groupKey": "Research Methodology",
+      "concept": "Validation estimates how a method handles unseen observations.",
+      "writingActivity": "Choose a split that respects grouping or time. Reserve the test set and explain any internal validation.",
+      "churnExercise": "The demo uses a fixed stratified 75/25 holdout. Repeated customers would require grouping.",
+      "checkYourWork": "A random split may be invalid for predicting a later time period.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.14 Hyperparameter Optimization",
+      "slug": "3-14-hyperparameter-optimization",
+      "groupKey": "Research Methodology",
+      "concept": "Optimization selects settings using only development data.",
+      "writingActivity": "Prespecify candidate ranges, selection metric, budget and stopping rule. State when no search is conducted.",
+      "churnExercise": "The reference tree uses depth four without a search. A follow-up could compare depths inside training folds.",
+      "checkYourWork": "Never select the best settings from the final holdout.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.15 Performance Evaluation Metrics",
+      "slug": "3-15-performance-evaluation-metrics",
+      "groupKey": "Research Methodology",
+      "concept": "Metrics define what counts as useful performance.",
+      "writingActivity": "Choose a primary measure and secondary checks. Explain the consequence of each error and any undefined-value rule.",
+      "churnExercise": "Macro F1 weights both classes equally. Churn recall shows how many departures were detected.",
+      "checkYourWork": "Use other measures such as MAE for continuous outcomes when appropriate.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.16 Ethical Considerations",
+      "slug": "3-16-ethical-considerations",
+      "groupKey": "Research Methodology",
+      "concept": "Ethics addresses permission, potential harm and accountability.",
+      "writingActivity": "Describe data rights, affected groups, approval requirements and safeguards. State the actual approval status.",
+      "churnExercise": "The exercise uses fictional accounts. A real outreach system would require a separate impact review.",
+      "checkYourWork": "Never invent an ethics approval or exemption.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.17 Data Privacy and Reproducibility",
+      "slug": "3-17-data-privacy-and-reproducibility",
+      "groupKey": "Research Methodology",
+      "concept": "Privacy and reproducibility require separating shareable procedures from restricted data.",
+      "writingActivity": "Document access controls, retention, code versions, seeds and a safe reproduction path.",
+      "churnExercise": "Share the generator and environment versions while keeping any private source records outside exports.",
+      "checkYourWork": "Do not publish secrets or identifying fields in a notebook.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "3.18 Chapter Summary",
+      "slug": "3-18-chapter-summary",
+      "groupKey": "Research Methodology",
+      "concept": "The methods summary connects design decisions to execution.",
+      "writingActivity": "Recap the unit, comparison, evaluation and checks that the next chapter will implement.",
+      "churnExercise": "The implementation must preserve a common holdout and training-only scaling.",
+      "checkYourWork": "Do not claim that the method has already succeeded.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.1 Introduction",
+      "slug": "4-1-introduction",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "The implementation introduction identifies the artifacts readers can inspect.",
+      "writingActivity": "Point to the notebook, data source and output files, and explain their order.",
+      "churnExercise": "The first code cell generates and splits the data. The following cells compare models and draw ROC curves.",
+      "checkYourWork": "Do not repeat the whole rationale from Chapter 3.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.2 Hardware Requirements",
+      "slug": "4-2-hardware-requirements",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Hardware reporting states what resources were actually used.",
+      "writingActivity": "Record CPU or accelerator type, available memory and relevant runtime constraints.",
+      "churnExercise": "The demo is designed for a CPU. Record the hardware assigned to your own session.",
+      "checkYourWork": "A recommended specification is not a measurement of your machine.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.3 Software Requirements",
+      "slug": "4-3-software-requirements",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Software reporting identifies the packages that influence behavior.",
+      "writingActivity": "Record the language version and package versions printed during execution.",
+      "churnExercise": "The saved reference output lists scikit-learn 1.8.0. Check your own version before comparing.",
+      "checkYourWork": "Do not copy reference versions into your run log without checking.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.4 Development Environment",
+      "slug": "4-4-development-environment",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "The development environment defines where and how code is executed.",
+      "writingActivity": "Specify the runtime, file locations, environment variables and working directory without secrets.",
+      "churnExercise": "A local run uses the notebook generator. A Colab run executes the downloaded notebook cells.",
+      "checkYourWork": "Avoid private absolute file paths that classmates cannot reproduce.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.5 Google Colab Environment Setup",
+      "slug": "4-5-google-colab-environment-setup",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Colab setup keeps individual work separate from the reference notebook.",
+      "writingActivity": "Create a private copy, inspect the code, select a runtime, execute in order and save outputs.",
+      "churnExercise": "Open your Drive copy in Colab, run the cells and sync the saved notebook back into the lab.",
+      "checkYourWork": "Check the signed-in Google account before saving or sharing.",
+      "extras": [
+        {
+          "title": "Lab workflow",
+          "content": "1. Create a private notebook copy and wait for Saved.\n2. Create the Drive copy if connected, then open it in Colab. Otherwise download the IPYNB and upload it manually.\n3. Inspect code before execution. Run in order and preserve the outputs.\n4. Sync or import the saved notebook, inspect a cell and insert the result into the selected section.\n5. Add the data version, run date, interpretation and limitation."
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.6 Library Installation",
+      "slug": "4-6-library-installation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Library installation makes the environment reproducible.",
+      "writingActivity": "List required packages, install compatible versions when needed and confirm imports in a clean runtime.",
+      "churnExercise": "NumPy generates inputs, pandas organizes records, scikit-learn fits models and Matplotlib draws curves.",
+      "checkYourWork": "Record changes made during the session before restarting it.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.7 Dataset Loading",
+      "slug": "4-7-dataset-loading",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Loading establishes that the program read the intended data.",
+      "writingActivity": "Identify the file or generator, inspect column names and verify the row count and outcome alignment.",
+      "churnExercise": "Check that the generated table has 1,000 rows and its label vector has the same length.",
+      "checkYourWork": "Never continue silently when columns are missing or reordered.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.8 Data Exploration",
+      "slug": "4-8-data-exploration",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Exploration documents the checks performed before fitting.",
+      "writingActivity": "Produce a training summary and explain one observation that affects the implementation.",
+      "churnExercise": "The training summary should describe 750 records in the fixed demo.",
+      "checkYourWork": "Treat an unexpected count as a reason to check the pipeline.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.9 Data Preprocessing Implementation",
+      "slug": "4-9-data-preprocessing-implementation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Preprocessing implementation shows where each rule appears in code.",
+      "writingActivity": "Map each planned rule to a function or cell and describe how you verified it.",
+      "churnExercise": "The features function adds the contact flag before the scaler and classifier run.",
+      "checkYourWork": "Keep the same feature calculation at training and inference.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.10 Training and Testing Data Preparation",
+      "slug": "4-10-training-and-testing-data-preparation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Partition preparation creates the exact development and test samples.",
+      "writingActivity": "Record the split function, size, seed, stratification and overlap checks.",
+      "churnExercise": "train_test_split uses test_size=0.25, stratify=y and random_state=42.",
+      "checkYourWork": "Disjoint row indices alone cannot detect repeated people under different IDs.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.11 Baseline Model Implementation",
+      "slug": "4-11-baseline-model-implementation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "A baseline provides a result that other methods can be judged against.",
+      "writingActivity": "Run a simple check and a meaningful benchmark on the same records. Save both predictions.",
+      "churnExercise": "DummyClassifier predicts the majority class. Logistic regression is the fitted comparison baseline.",
+      "checkYourWork": "Do not compare a tuned candidate to a deliberately weakened baseline.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.12 Proposed Model Implementation",
+      "slug": "4-12-proposed-model-implementation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Candidate implementation documents the differences under evaluation.",
+      "writingActivity": "List each estimator, changed settings and the parts of the pipeline held constant.",
+      "churnExercise": "Compare a depth-four tree, a 100-tree forest and an SVM with the same input representation.",
+      "checkYourWork": "Do not silently change the split between models.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.13 Model Training",
+      "slug": "4-13-model-training",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Training fits parameters using the development examples.",
+      "writingActivity": "Identify the training inputs and label vector, record the fit operation and check prediction shape.",
+      "churnExercise": "Each pipeline fits on features(train) and a, then predicts one label per test row.",
+      "checkYourWork": "Never fit the estimator on the held-out labels.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.14 Hyperparameter Tuning",
+      "slug": "4-14-hyperparameter-tuning",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "A tuning log records which settings were actually tried.",
+      "writingActivity": "Report search space, metric, validation scores and tie handling, or explicitly state that settings were fixed.",
+      "churnExercise": "The demonstration uses fixed settings and has no tuning history.",
+      "checkYourWork": "Do not invent a grid search to make the study appear more extensive.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.15 Model Validation",
+      "slug": "4-15-model-validation",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Validation implementation confirms that the proposed checks ran.",
+      "writingActivity": "Record fold or holdout indices, failure checks and any deviation from the protocol.",
+      "churnExercise": "The demo asserts that each confusion matrix sums to the 250 test cases.",
+      "checkYourWork": "A final test is different from a development validation loop.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.16 Experimental Configuration",
+      "slug": "4-16-experimental-configuration",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "The configuration table groups the settings needed to reproduce a run.",
+      "writingActivity": "Record run identifier, data version, seed, estimator settings, partition and metric conventions.",
+      "churnExercise": "The reference comparison uses seed 42 and sets undefined positive precision to zero.",
+      "checkYourWork": "A seed by itself cannot reproduce an undocumented environment.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.17 Implementation Challenges",
+      "slug": "4-17-implementation-challenges",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Implementation challenges explain how problems were detected and corrected.",
+      "writingActivity": "For each actual issue, record symptom, diagnosis, change and retest. Mark hypothetical issues as checks only.",
+      "churnExercise": "If the output shows fewer than 250 predictions, check filtering and index alignment.",
+      "checkYourWork": "Do not report hypothetical failures as events that occurred.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.18 Model Saving and Reproducibility",
+      "slug": "4-18-model-saving-and-reproducibility",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "Saving makes the work inspectable after the runtime closes.",
+      "writingActivity": "Save code, dependency versions, split information and outputs. If a model file is needed, test reloading it in a trusted environment.",
+      "churnExercise": "The demo saves notebook outputs. Its generator also creates a logistic score file for the browser exercise.",
+      "checkYourWork": "A notebook with output does not automatically contain a reusable trained model.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "4.19 Chapter Summary",
+      "slug": "4-19-chapter-summary",
+      "groupKey": "Implementation And Experimental Setup",
+      "concept": "The setup summary connects executed settings to the tables that follow.",
+      "writingActivity": "Identify the completed run, its checks and the exact outputs used in Chapter 5.",
+      "churnExercise": "The saved comparison table and confusion counts provide the evidence for the results section.",
+      "checkYourWork": "Exclude scores from old or incompatible runs.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.1 Introduction",
+      "slug": "5-1-introduction",
+      "groupKey": "Results And Discussion",
+      "concept": "The opening tells readers which questions the evidence will address.",
+      "writingActivity": "State the evaluation sample, primary metric and order of results.",
+      "churnExercise": "The comparison starts with held-out macro F1 and then examines errors among departing accounts.",
+      "checkYourWork": "Identify the data source before introducing a score.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.2 Dataset Analysis Results",
+      "slug": "5-2-dataset-analysis-results",
+      "groupKey": "Results And Discussion",
+      "concept": "Dataset results describe the observations that entered the final analysis.",
+      "writingActivity": "Report inclusion counts, exclusions, class proportions and any meaningful partition differences.",
+      "churnExercise": "The test set contains 63 departures out of 250 accounts, or 25.2%.",
+      "checkYourWork": "Keep the denominator visible when reporting percentages.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.3 Experimental Results",
+      "slug": "5-3-experimental-results",
+      "groupKey": "Results And Discussion",
+      "concept": "Experimental results are the outputs from a named run.",
+      "writingActivity": "Build a table with one row per method, consistent rounding and an explicit baseline.",
+      "churnExercise": "In the synthetic reference run, logistic regression and the tree both produced macro F1 of 0.677.",
+      "checkYourWork": "Do not replace missing runs with estimated values.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4 Model Performance Analysis",
+      "slug": "5-4-model-performance-analysis",
+      "groupKey": "Results And Discussion",
+      "concept": "Performance analysis relates several metrics to one decision.",
+      "writingActivity": "Compare the primary measure first, then look for cases in which the secondary measures disagree.",
+      "churnExercise": "The SVM had higher accuracy than the forest, while the forest detected more departing accounts.",
+      "checkYourWork": "Do not hide a weaker metric behind the strongest one.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.1 Accuracy",
+      "slug": "5-4-1-accuracy",
+      "groupKey": "Results And Discussion",
+      "concept": "Accuracy is the fraction of all decisions that were correct.",
+      "writingActivity": "Divide true positives plus true negatives by the number of evaluated cases. Compare against majority accuracy.",
+      "churnExercise": "For the SVM, (24 + 176)/250 = 0.800. The majority rule achieved 0.748.",
+      "checkYourWork": "High accuracy can coexist with many missed positive cases.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.2 Precision",
+      "slug": "5-4-2-precision",
+      "groupKey": "Results And Discussion",
+      "concept": "Precision asks how many predicted positive cases were actually positive.",
+      "writingActivity": "Divide true positives by all positive predictions and state the positive label.",
+      "churnExercise": "For logistic regression, 26/(26 + 17) = 0.605 of flagged accounts departed.",
+      "checkYourWork": "If there are no positive predictions, record how undefined precision was handled.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.3 Recall",
+      "slug": "5-4-3-recall",
+      "groupKey": "Results And Discussion",
+      "concept": "Recall asks how many actual positive cases were detected.",
+      "writingActivity": "Divide true positives by all actual positives. Connect missed cases to the decision.",
+      "churnExercise": "The forest detected 29 of 63 departures, giving recall of 0.460 after rounding.",
+      "checkYourWork": "Do not divide by the number of predicted departures.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.4 F1-Score",
+      "slug": "5-4-4-f1-score",
+      "groupKey": "Results And Discussion",
+      "concept": "F1 combines precision and recall. Macro F1 averages the class-specific F1 values equally.",
+      "writingActivity": "Calculate positive F1 as 2TP/(2TP + FP + FN), repeat for the other class and average.",
+      "churnExercise": "Logistic positive F1 is 52/106 ≈ 0.491. Its macro F1 is 0.677 because the retained class is also counted.",
+      "checkYourWork": "Always report which averaging rule produced the score.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.5 Confusion Matrix",
+      "slug": "5-4-5-confusion-matrix",
+      "groupKey": "Results And Discussion",
+      "concept": "A confusion matrix separates correct classifications, false alarms and missed cases.",
+      "writingActivity": "Label rows as actual and columns as predicted. State class order and verify the total.",
+      "churnExercise": "For logistic regression the retained row is 170 and 17. The departure row is 37 and 26.",
+      "checkYourWork": "Reversing the axes swaps the meanings of false positives and false negatives.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.4.6 ROC Curve and AUC",
+      "slug": "5-4-6-roc-curve-and-auc",
+      "groupKey": "Results And Discussion",
+      "concept": "A ROC curve plots true positive rate against false positive rate as the threshold changes. AUC summarizes ranking.",
+      "writingActivity": "Use continuous scores, mark the positive class and explain the trade-off at a chosen threshold.",
+      "churnExercise": "Logistic ROC AUC was 0.779, compared with 0.734 for the SVM, although the SVM had higher accuracy.",
+      "checkYourWork": "AUC alone does not choose an operating threshold or establish calibration.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.5 Training and Validation Curves",
+      "slug": "5-5-training-and-validation-curves",
+      "groupKey": "Results And Discussion",
+      "concept": "Learning curves show changes in performance as training size or iteration changes.",
+      "writingActivity": "If available, plot training and validation scores against the same x-axis. Explain the gap and variability.",
+      "churnExercise": "The reference notebook records one final score per model. To add learning curves, vary training size within development data.",
+      "checkYourWork": "Never manufacture epoch histories for models that did not record them.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.6 Comparative Performance Analysis",
+      "slug": "5-6-comparative-performance-analysis",
+      "groupKey": "Results And Discussion",
+      "concept": "A comparative analysis expresses differences using the same units and evaluation set.",
+      "writingActivity": "Calculate paired differences against a named baseline and check how the ranking changes by metric.",
+      "churnExercise": "The SVM exceeded logistic accuracy by 1.6 percentage points but detected two fewer departures.",
+      "checkYourWork": "A small numerical difference does not establish reliable superiority.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.7 Statistical Analysis",
+      "slug": "5-7-statistical-analysis",
+      "groupKey": "Results And Discussion",
+      "concept": "Statistical analysis describes uncertainty in a reported estimate or difference.",
+      "writingActivity": "Identify the independent unit. If paired predictions exist, resample the same units for both models and report the interval method.",
+      "churnExercise": "A paired bootstrap would need both models’ predictions for each customer. The aggregate table alone is insufficient.",
+      "checkYourWork": "Do not invent confidence intervals or significance tests from rounded scores.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.8 Error Analysis",
+      "slug": "5-8-error-analysis",
+      "groupKey": "Results And Discussion",
+      "concept": "Error analysis asks which cases failed and why they deserve attention.",
+      "writingActivity": "Separate false alarms and misses, inspect permitted examples and label possible explanations as hypotheses.",
+      "churnExercise": "The forest missed five fewer departures than the SVM but generated 17 more false alarms.",
+      "checkYourWork": "Counts alone do not reveal why individual predictions failed.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.9 Explainability and Feature Importance",
+      "slug": "5-9-explainability-and-feature-importance",
+      "groupKey": "Results And Discussion",
+      "concept": "Explainability investigates how inputs influence a fitted prediction.",
+      "writingActivity": "Name the interpretation method, dataset and score. Check stability across repeats and related features.",
+      "churnExercise": "A proposed permutation check would shuffle contacts and measure how much the chosen score changes.",
+      "checkYourWork": "Importance does not show that changing a feature causes churn.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.10 Ablation Study, where applicable",
+      "slug": "5-10-ablation-study-where-applicable",
+      "groupKey": "Results And Discussion",
+      "concept": "An ablation removes one component to check its contribution.",
+      "writingActivity": "Repeat the same evaluation with and without the component. Keep the split, budget and model settings fixed.",
+      "churnExercise": "Remove the repeated-contact flag and compare paired macro F1 values on development folds.",
+      "checkYourWork": "Label this as a proposed extension until both runs exist.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.11 Comparison with Existing Literature",
+      "slug": "5-11-comparison-with-existing-literature",
+      "groupKey": "Results And Discussion",
+      "concept": "Comparison with literature locates your results relative to prior evidence.",
+      "writingActivity": "Select a verified study and compare population, horizon, split and metric definition before discussing scores.",
+      "churnExercise": "A real telecom cohort and a synthetic benchmark may justify a methodological comparison without a numerical ranking.",
+      "checkYourWork": "Different study populations prevent a straightforward performance claim.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.12 Interpretation of Findings",
+      "slug": "5-12-interpretation-of-findings",
+      "groupKey": "Results And Discussion",
+      "concept": "Interpretation explains what the evidence supports and what remains uncertain.",
+      "writingActivity": "Write an observation, a plausible explanation and a competing explanation or check.",
+      "churnExercise": "The forest detected more departures. Its larger number of positive predictions may help explain the recall difference.",
+      "checkYourWork": "Keep possible mechanisms separate from demonstrated effects.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.13 Discussion of Research Questions",
+      "slug": "5-13-discussion-of-research-questions",
+      "groupKey": "Results And Discussion",
+      "concept": "The discussion of research questions converts tables into explicit answers.",
+      "writingActivity": "Repeat each question briefly, answer it with an observed value and name the limitation.",
+      "churnExercise": "For the recall question, the forest detected 29 departures on this split. Replication on other data remains necessary.",
+      "checkYourWork": "Do not silently replace the original question with an easier one.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.14 Practical Implications",
+      "slug": "5-14-practical-implications",
+      "groupKey": "Results And Discussion",
+      "concept": "Practical implications connect model errors to a realistic decision.",
+      "writingActivity": "Explain who acts on the prediction and what resources each action consumes.",
+      "churnExercise": "The forest flags 57 accounts, compared with 35 for the SVM. A team with 40 calls available would need a further prioritization rule.",
+      "checkYourWork": "The 40-call limit is an illustrative assumption, not a measured business constraint.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.15 Limitations of Experimental Results",
+      "slug": "5-15-limitations-of-experimental-results",
+      "groupKey": "Results And Discussion",
+      "concept": "Result limitations describe where a finding may fail to generalize.",
+      "writingActivity": "Identify how sampling, measurement or model choice narrows your conclusion.",
+      "churnExercise": "The data generator includes a contact threshold, which may affect how useful the engineered flag appears.",
+      "checkYourWork": "Avoid presenting synthetic patterns as evidence of actual customer behavior.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "5.16 Chapter Summary",
+      "slug": "5-16-chapter-summary",
+      "groupKey": "Results And Discussion",
+      "concept": "The chapter summary ranks the evidence by relevance to the questions.",
+      "writingActivity": "Report the main result, one trade-off and one important uncertainty.",
+      "churnExercise": "The SVM had the highest observed macro F1, while the forest detected the most departures. Both findings concern one split.",
+      "checkYourWork": "Do not introduce an unreported experiment in the summary.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.1 Introduction",
+      "slug": "6-1-introduction",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "The conclusion opening brings readers back to the original decision.",
+      "writingActivity": "Restate the aim and the setting in two sentences using language from Chapter 1.",
+      "churnExercise": "The study assessed next-month departure predictions on fictional customer accounts.",
+      "checkYourWork": "Avoid beginning with an unrelated new topic.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.2 Summary of the Research",
+      "slug": "6-2-summary-of-the-research",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "A study summary condenses the research path into a short account.",
+      "writingActivity": "Cover the problem, data, comparison and evaluation without repeating implementation details.",
+      "churnExercise": "Four classifiers and a majority check were evaluated on the same 250 synthetic test accounts.",
+      "checkYourWork": "Include the study population so the scope stays clear.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.3 Major Findings",
+      "slug": "6-3-major-findings",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Major findings are the results that most directly answer the questions.",
+      "writingActivity": "Select two or three findings and point each to its supporting table or figure.",
+      "churnExercise": "The SVM reached macro F1 of 0.683. The forest achieved the highest churn recall at 0.460.",
+      "checkYourWork": "Avoid claiming statistical significance without an appropriate analysis.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.4 Achievement of Research Objectives",
+      "slug": "6-4-achievement-of-research-objectives",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "An objective audit links planned work to completed evidence.",
+      "writingActivity": "List each objective with a status, supporting output and any unfinished step.",
+      "churnExercise": "Comparing classifiers was completed. Evaluating a real customer cohort was outside the demo.",
+      "checkYourWork": "Honest partial completion is preferable to unsupported success claims.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.5 Research Contributions",
+      "slug": "6-5-research-contributions",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Contributions describe what the research makes available to others.",
+      "writingActivity": "Name the artifact or insight, its evidence and who can reuse it.",
+      "churnExercise": "The exercise supplies a reproducible generator, shared evaluation protocol and an error comparison.",
+      "checkYourWork": "Distinguish original work from the instructor’s starting materials.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.6 Theoretical Implications",
+      "slug": "6-6-theoretical-implications",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Theoretical implications explain how observations relate to a concept.",
+      "writingActivity": "Connect one finding to a theory or principle. State whether the design provides a genuine test.",
+      "churnExercise": "Different rankings illustrate the distinction between discrimination and threshold-based decisions.",
+      "checkYourWork": "Do not claim a new theory from a teaching example.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.7 Practical Implications",
+      "slug": "6-7-practical-implications",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Practical implications translate conclusions into cautious actions.",
+      "writingActivity": "Identify the decision, required evidence and conditions that must be checked before use.",
+      "churnExercise": "A retention team would need to estimate the relative cost of missed cases and unnecessary contacts.",
+      "checkYourWork": "Prediction alone cannot demonstrate that outreach improves retention.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.8 Research Limitations",
+      "slug": "6-8-research-limitations",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Research limitations identify remaining threats to the main conclusion.",
+      "writingActivity": "Prioritize constraints and state which interpretation each affects.",
+      "churnExercise": "A synthetic label rule and a single split limit transfer to a changing real customer base.",
+      "checkYourWork": "List the implications of each limitation rather than only naming it.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.9 Recommendations",
+      "slug": "6-9-recommendations",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Recommendations are actions justified by the available evidence.",
+      "writingActivity": "State the action, audience, reason and a condition for reconsideration.",
+      "churnExercise": "Report recall alongside accuracy when missed departures matter to the decision.",
+      "checkYourWork": "Do not recommend production deployment from this benchmark.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.10 Future Research Directions",
+      "slug": "6-10-future-research-directions",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "Future work turns limitations into feasible new experiments.",
+      "writingActivity": "Specify the new evidence, proposed change, evaluation and criterion for learning something useful.",
+      "churnExercise": "Compare the same fixed methods on a permitted later cohort and estimate paired performance differences.",
+      "checkYourWork": "Adding a larger model without a research question is insufficient.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "6.11 Final Conclusion",
+      "slug": "6-11-final-conclusion",
+      "groupKey": "Conclusion And Future Work",
+      "concept": "The final conclusion is the shortest defensible response to the study aim.",
+      "writingActivity": "Write one answer, one boundary and one implication. Read it against the original title.",
+      "churnExercise": "On these synthetic accounts, the choice of metric changed which model ranked first. Real-world use requires independent evidence.",
+      "checkYourWork": "Avoid unsupported claims of universal superiority.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "Paper",
+      "slug": "paper",
+      "groupKey": "Publication & defense",
+      "concept": "A paper presents one contribution with enough detail to check it.",
+      "writingActivity": "Outline the title, abstract, introduction, methods, results and discussion. Check venue rules, authorship, citations, disclosure and data availability.",
+      "churnExercise": "Lead with the trade-off between overall accuracy and departure detection. Include the baseline and the shared test set.",
+      "checkYourWork": "Do not reuse the thesis verbatim without checking the venue and institution’s rules.",
+      "extras": [],
+      "vivaQuestions": null
+    },
+    {
+      "id": "Slides",
+      "slug": "slides",
+      "groupKey": "Publication & defense",
+      "concept": "Slides turn the argument into a sequence of readable visuals.",
+      "writingActivity": "Use one slide each for question, gap, data, method, key result and limitation. Add short speaker notes and rehearse to time.",
+      "churnExercise": "Place the SVM and forest error counts side by side and explain the cost of extra false alarms.",
+      "checkYourWork": "Do not shrink a full notebook table until the audience cannot read it.",
+      "extras": [
+        {
+          "title": "Six-slide rehearsal outline",
+          "content": "1. What problem did you choose, and for whom?\n2. What limitation did the literature establish?\n3. What do the observations represent?\n4. What kept the comparison fair?\n5. Which result answers your question, and what trade-off does it reveal?\n6. What can you conclude, and what should be tested next?"
+        }
+      ],
+      "vivaQuestions": null
+    },
+    {
+      "id": "Viva notes",
+      "slug": "viva-notes",
+      "groupKey": "Publication & defense",
+      "concept": "A viva tests ownership of decisions and the ability to reason about alternatives.",
+      "writingActivity": "Answer each question in your own words, cite an output, acknowledge a limit and propose a check. Record one weak point per rehearsal.",
+      "churnExercise": "Why did you use macro F1? It gives the two classes equal weight. I also examined recall to isolate missed departures.",
+      "checkYourWork": "Do not memorize an answer that contradicts the experiment you actually ran.",
+      "extras": [],
+      "vivaQuestions": [
+        {
+          "number": 1,
+          "question": "What is the outcome?",
+          "answer": "A binary indicator of departure in the next month."
+        },
+        {
+          "number": 2,
+          "question": "What does one row represent?",
+          "answer": "One fictional customer at the prediction date."
+        },
+        {
+          "number": 3,
+          "question": "What is the research question?",
+          "answer": "How do fixed classifiers compare on unseen customers under the same protocol?"
+        },
+        {
+          "number": 4,
+          "question": "Why use synthetic data?",
+          "answer": "It lets us check the pipeline without exposing private records."
+        },
+        {
+          "number": 5,
+          "question": "Can this study establish causality?",
+          "answer": "No. It compares predictions without randomizing any intervention."
+        },
+        {
+          "number": 6,
+          "question": "What determines the generated label?",
+          "answer": "A probability derived from age of the account, contacts and fee, followed by a random draw."
+        },
+        {
+          "number": 7,
+          "question": "Why set a seed?",
+          "answer": "It lets others reproduce the generated data and split with matching software."
+        },
+        {
+          "number": 8,
+          "question": "Why stratify?",
+          "answer": "To keep class proportions similar across the two partitions."
+        },
+        {
+          "number": 9,
+          "question": "What if customers repeat?",
+          "answer": "Keep all rows for each customer together when testing generalization to new people."
+        },
+        {
+          "number": 10,
+          "question": "What would leak the target?",
+          "answer": "A cancellation confirmation recorded after prediction."
+        },
+        {
+          "number": 11,
+          "question": "What happens to missing values?",
+          "answer": "The example checks for them and stops. Real data needs a documented training-only policy."
+        },
+        {
+          "number": 12,
+          "question": "Why create a contact flag?",
+          "answer": "It represents a possible threshold effect. Test its value by removing it under the same protocol."
+        },
+        {
+          "number": 13,
+          "question": "Why scale?",
+          "answer": "Distance-based kernels are sensitive to feature ranges. Fit the scaler on training data."
+        },
+        {
+          "number": 14,
+          "question": "Why a majority baseline?",
+          "answer": "It shows the accuracy possible without learning any feature relationship."
+        },
+        {
+          "number": 15,
+          "question": "Why logistic regression?",
+          "answer": "It supplies a simple linear model of the log odds."
+        },
+        {
+          "number": 16,
+          "question": "What controls tree complexity?",
+          "answer": "Here the depth is capped at four."
+        },
+        {
+          "number": 17,
+          "question": "Why a forest?",
+          "answer": "Averaging randomized trees can reduce variance. It may still perform worse."
+        },
+        {
+          "number": 18,
+          "question": "How does the SVM rank examples?",
+          "answer": "The signed decision score measures position relative to the boundary."
+        },
+        {
+          "number": 19,
+          "question": "How would you tune?",
+          "answer": "Use folds within training data and freeze choices before final testing."
+        },
+        {
+          "number": 20,
+          "question": "How do you read the matrix?",
+          "answer": "Rows are actual labels, columns are predictions, ordered retained then churned."
+        },
+        {
+          "number": 21,
+          "question": "What is a false negative?",
+          "answer": "A customer who leaves despite being predicted to stay."
+        },
+        {
+          "number": 22,
+          "question": "What is precision?",
+          "answer": "The share of predicted departures that really depart."
+        },
+        {
+          "number": 23,
+          "question": "What is recall?",
+          "answer": "The share of actual departures detected."
+        },
+        {
+          "number": 24,
+          "question": "Why macro F1?",
+          "answer": "It averages the class-specific F1 values with equal class weights."
+        },
+        {
+          "number": 25,
+          "question": "Why can accuracy mislead?",
+          "answer": "A majority prediction can be correct often yet miss all departures."
+        },
+        {
+          "number": 26,
+          "question": "What does ROC AUC summarize?",
+          "answer": "How well the score ranks positive cases above negative cases across thresholds."
+        },
+        {
+          "number": 27,
+          "question": "Why might metrics disagree?",
+          "answer": "Ranking and decisions at one threshold measure different properties."
+        },
+        {
+          "number": 28,
+          "question": "How should a threshold be selected?",
+          "answer": "Specify error costs and compare thresholds on validation data."
+        },
+        {
+          "number": 29,
+          "question": "How uncertain is the comparison?",
+          "answer": "One split is insufficient. Estimate paired differences over repeats or bootstrap held-out customers."
+        },
+        {
+          "number": 30,
+          "question": "What is the next study?",
+          "answer": "Predefine the protocol and validate on a permitted later cohort before discussing real-world use."
+        }
+      ]
+    }
+  ]
+}

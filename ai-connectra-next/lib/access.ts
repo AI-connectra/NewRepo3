@@ -70,3 +70,68 @@ export async function hasProjectAccess(
   if (await hasManualProjectAccess(userId, project.id)) return true;
   return hasPaidSubscription(userId, project.id);
 }
+
+export async function isEnrolledInProject(
+  projectId?: string | null,
+  userId?: string | null,
+): Promise<boolean> {
+  if (!projectId || !userId) return false;
+  if (await hasManualProjectAccess(userId, projectId)) return true;
+  try {
+    const [progressRow, labRows] = await Promise.all([
+      db.progress
+        .findUnique({
+          where: { userId_projectId: { userId, projectId } },
+          select: { projectId: true },
+        })
+        .catch(() => null),
+      db
+        .$queryRaw<{ project: string }[]>`
+          SELECT "project" FROM "LabWorkspace"
+          WHERE "owner" = ${userId} AND "project" = ${projectId}
+          LIMIT 1
+        `
+        .catch(() => []),
+    ]);
+    return Boolean(progressRow || labRows.length > 0);
+  } catch {
+    return false;
+  }
+}
+
+export async function hasResearchLabAccess(
+  project: { id?: string; position: number; data?: Record<string, unknown> },
+  userId?: string | null,
+): Promise<boolean> {
+  if (!userId || !project.id) return false;
+  if (isAdminUser(userId)) return true;
+  if (project.id === 'churn-lab') return true;
+  if (!(await hasProjectAccess(project, userId))) return false;
+  return isEnrolledInProject(project.id, userId);
+}
+
+export async function getEnrolledProjectIds(
+  userId?: string | null,
+): Promise<Set<string>> {
+  const ids = new Set<string>();
+  if (!userId) return ids;
+  const [progressRows, accessRows, labRows] = await Promise.all([
+    db.progress
+      .findMany({ where: { userId }, select: { projectId: true } })
+      .catch(() => []),
+    db
+      .$queryRaw<{ projectId: string }[]>`
+        SELECT "projectId" FROM "ProjectAccess" WHERE "userId" = ${userId}
+      `
+      .catch(() => []),
+    db
+      .$queryRaw<{ project: string }[]>`
+        SELECT "project" FROM "LabWorkspace" WHERE "owner" = ${userId}
+      `
+      .catch(() => []),
+  ]);
+  for (const r of progressRows) ids.add(r.projectId);
+  for (const r of accessRows) ids.add(r.projectId);
+  for (const r of labRows) ids.add(r.project);
+  return ids;
+}

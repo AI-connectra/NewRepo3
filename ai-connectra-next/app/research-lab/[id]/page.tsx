@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
-import { getSessionUser, hasProjectAccess } from '@/lib/access';
+import { getSessionUser, hasResearchLabAccess } from '@/lib/access';
 import { getProject } from '@/lib/catalog';
 import { demo } from '@/lib/lab-demo';
 import { getGuide } from '@/lib/guide';
@@ -17,7 +17,7 @@ export default async function Learn({
   const user = await getSessionUser(await headers());
   if (!user)
     redirect('/login?next=' + encodeURIComponent('/research-lab/' + id));
-  if (!(await hasProjectAccess(p, user.id))) redirect('/projects/' + id);
+  if (!(await hasResearchLabAccess(p, user.id))) redirect('/projects/' + id);
   return (
     <Workspace
       key={user.id + id}

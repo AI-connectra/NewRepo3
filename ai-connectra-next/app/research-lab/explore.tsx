@@ -11,6 +11,7 @@ type Card = {
   duration?: string;
   summary?: string;
   free: boolean;
+  enrolled: boolean;
   method?: string;
   dataset?: string;
   count: number;
@@ -28,7 +29,7 @@ export default function Explore({ rows }: { rows: Card[] }) {
       (!level || level === r.level) &&
       (mode === 'All projects' ||
         (mode === 'My work'
-          ? r.count >= 0
+          ? r.enrolled || r.count >= 0
           : mode === 'Free'
             ? r.free
             : !r.free)) &&
@@ -86,7 +87,7 @@ export default function Explore({ rows }: { rows: Card[] }) {
         {list.slice(0, limit).map((r) => (
           <article className="plain-card" key={r.id}>
             <span className="eyebrow">
-              {r.free ? 'Free' : 'Premium'} · {r.level}
+              {r.enrolled ? 'Enrolled' : r.free ? 'Free · Enroll required' : 'Enroll & Unlock'} · {r.level}
             </span>
             <h2>{r.title}</h2>
             <p>{r.summary}</p>
@@ -95,12 +96,21 @@ export default function Explore({ rows }: { rows: Card[] }) {
             </small>
             {r.count >= 0 && <progress value={r.count} max={sections.length} />}
             <div className="actions">
-              <Link
-                className="button primary small"
-                href={'/research-lab/' + r.id}
-              >
-                {r.count >= 0 ? 'Resume' : 'Start learning'}
-              </Link>
+              {r.enrolled ? (
+                <Link
+                  className="button primary small"
+                  href={'/research-lab/' + r.id}
+                >
+                  {r.count >= 0 ? 'Resume Lab' : 'Open Research Lab'}
+                </Link>
+              ) : (
+                <Link
+                  className="button secondary small"
+                  href={'/projects/' + r.id}
+                >
+                  {r.free ? 'Enroll to Open Lab →' : 'Unlock & Enroll →'}
+                </Link>
+              )}
               {r.id !== 'churn-lab' ? (
                 <Link href={'/projects/' + r.id}>Details & save</Link>
               ) : (

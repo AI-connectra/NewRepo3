@@ -125,7 +125,11 @@ export function lesson(s: string) {
       'Write one sentence each for problem, aim, data, method, measured result and limitation. Leave results blank until you run the experiment.',
     ],
     [
-      /matrix/i,
+      /^5\.4\.5\b/,
+      'Label rows as actual classes and columns as predicted classes, keep the class order explicit, and verify that the four cells sum to the exact evaluation partition count.',
+    ],
+    [
+      /^(Literature matrix|2\.8 Literature Review Matrix)$/i,
       'Use one row per source. Record its full citation, population, split, baseline, metric and limitation. Check each detail against the original publication.',
     ],
     [

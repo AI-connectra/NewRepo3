@@ -21,6 +21,8 @@ type Props = {
   independentUnit?: string;
   method?: string;
   context?: string;
+  sectionKey?: string;
+  sectionTitle?: string;
 };
 
 /**
@@ -33,6 +35,8 @@ export function ProjectMentor({
   independentUnit,
   method,
   context,
+  sectionKey,
+  sectionTitle,
 }: Props) {
   const [level, setLevel] = useState('Auto');
   const [language, setLanguage] = useState(languages[0]);
@@ -50,6 +54,37 @@ export function ProjectMentor({
     () => getMentorStarterPrompts(projectTitle, independentUnit),
     [projectTitle, independentUnit],
   );
+
+  const labQuickActions = useMemo(() => {
+    if (!sectionTitle) return [];
+    return [
+      {
+        label: 'Explain this section',
+        prompt: `Explain the purpose of "${sectionTitle}" for "${projectTitle}" in plain language, what evidence belongs here, and one common mistake to avoid.`,
+      },
+      {
+        label: 'Give me a hint',
+        prompt: `Give me a practical next-step hint for completing "${sectionTitle}" independently without writing the submission for me.`,
+      },
+      {
+        label: 'Explain the selected code',
+        prompt: `Explain the selected notebook code cell's purpose, dependencies, implementation steps, and a small check to verify it works.`,
+      },
+      {
+        label: 'Check my reasoning',
+        prompt: `Check my reasoning for "${sectionTitle}". Ask focused questions if essential evidence or split details are missing, and distinguish hypotheses from measured results.`,
+      },
+      {
+        label: 'Review my paragraph',
+        prompt: `Review my draft for "${sectionTitle}" against reproducible research standards (fair baseline comparison, appropriate metrics, and explicit limitations) without fabricating results.`,
+      },
+    ];
+  }, [sectionTitle, projectTitle]);
+
+  useEffect(() => {
+    setAttached(undefined);
+    setError('');
+  }, [sectionKey]);
 
   useEffect(() => {
     return () => {
@@ -288,6 +323,17 @@ export function ProjectMentor({
         </details>
       )}
       <div className="mentor-chips" aria-label="Suggested starter prompts">
+        {labQuickActions.map((qa) => (
+          <button
+            key={qa.label}
+            type="button"
+            className="button secondary small"
+            disabled={streaming}
+            onClick={() => void submitQuestion(qa.prompt)}
+          >
+            {qa.label}
+          </button>
+        ))}
         {starters.map((s) => (
           <button
             key={s.label}

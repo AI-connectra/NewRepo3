@@ -1,4 +1,5 @@
 import { sections, type State, cells } from './lab';
+import { PLAN_TEMPLATE_ROWS } from './lab-curriculum';
 export function download(name: string, data: Blob | string) {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(
@@ -11,8 +12,25 @@ export function download(name: string, data: Blob | string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 export function manuscript(title: string, w: State) {
+  const planEntries: [string, string][] = [];
+  if (w.plan?.includeInExport) {
+    const filledRows = PLAN_TEMPLATE_ROWS.filter((r) => w.plan?.rows?.[r.key]?.trim());
+    const table = filledRows.length
+      ? [
+          '| Decision | Working answer |',
+          '|---|---|',
+          ...filledRows.map(
+            (r) => `| ${r.label} | ${(w.plan?.rows?.[r.key] || '').replace(/\r?\n+/g, ' ').replace(/\|/g, '\\|')} |`,
+          ),
+        ].join('\n')
+      : '';
+    const timeline = w.plan?.timeline?.trim() ? `\n\n### Timeline notes\n\n${w.plan.timeline.trim()}` : '';
+    const body = (table + timeline).trim();
+    if (body) planEntries.push(['Research plan worksheet', body]);
+  }
   return [
     [title, ''],
+    ...planEntries,
     ...sections.filter((s) => w.drafts[s]).map((s) => [s, w.drafts[s]]),
     ['References', w.refs.map((r, i) => '[' + (i + 1) + '] ' + r).join('\n')],
   ];

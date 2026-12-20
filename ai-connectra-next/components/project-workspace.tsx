@@ -1110,6 +1110,14 @@ export function ProjectWorkspace({
             </p>
 
             <div className="sidebar-actions">
+              {enrolled && (
+                <Link
+                  className="button notebook-btn small"
+                  href={'/research-lab/' + encodeURIComponent(projectId)}
+                >
+                  Open Research Lab <Icon name="arrow" size={14} />
+                </Link>
+              )}
               {hasNotebook && (
                 <a
                   className="button notebook-btn small"

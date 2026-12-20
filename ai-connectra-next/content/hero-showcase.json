@@ -1,0 +1,842 @@
+[
+  {
+    "id": 0,
+    "field": "Agriculture",
+    "line1": "Crop health",
+    "line2": "from above.",
+    "title": "Crop mapping",
+    "desc": "Map crop stress with multispectral drone imagery and flag the rows that need a closer look.",
+    "howToTest": "Calculate NDVI from red and near-infrared images. Compare flagged patches with field observations and measure how often the model misses stressed plants.",
+    "image": "/showcase/01.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Scan each crop row",
+        "bullets": [
+          "The drone records red and near-infrared light.",
+          "Each pair of readings belongs to one patch of plants."
+        ],
+        "example": "Row 7 · Red 0.20 · Near-infrared 0.40",
+        "story": "Which crop rows need attention? A drone photographs the field in red and near-infrared light so we can compare how plants reflect each wavelength."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Calculate a vegetation score",
+        "bullets": [
+          "NDVI divides the difference between the readings by their sum.",
+          "A model compares that score with past field inspections."
+        ],
+        "example": "(0.40 − 0.20) ÷ (0.40 + 0.20) = 0.33",
+        "story": "We combine both images into a vegetation index called NDVI. A model uses past field checks to learn which patterns may signal stress."
+      },
+      {
+        "title": "Result",
+        "heading": "Flag rows for inspection",
+        "bullets": [
+          "The orange markers show patches with unusual scores.",
+          "A grower checks the leaves and soil to find the cause."
+        ],
+        "example": "Row 7 · 0.33 vs. nearby rows at 0.68",
+        "story": "Orange markers flag patches worth inspecting. A grower checks the plants on the ground to find the cause and confirm whether the alert was useful."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "field": "Electrical Engineering",
+    "line1": "Forecasting",
+    "line2": "solar power.",
+    "title": "Solar power",
+    "desc": "Use local weather and generation records to predict how much electricity a solar farm will produce in the next hour.",
+    "howToTest": "Compare a tree model against the last observed output. Plot errors by cloud cover on a later month.",
+    "image": "/showcase/02.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Match weather to power output",
+        "bullets": [
+          "Record how much power the panels produce each hour.",
+          "Pair each reading with the weather forecast for that hour."
+        ],
+        "example": "Current output · 80 kW",
+        "story": "How much power will these panels produce next hour? We match past electricity readings with the weather forecasts available at the time."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Learn how clouds affect output",
+        "bullets": [
+          "The model finds past hours with similar light and temperature.",
+          "It uses the expected cloud cover to predict the next hour."
+        ],
+        "example": "Clouds approaching · Forecast 62 kW",
+        "story": "A model learns how cloud cover, temperature and recent output change the forecast. For example, approaching clouds can reduce expected generation."
+      },
+      {
+        "title": "Result",
+        "heading": "Check the forecast",
+        "bullets": [
+          "Compare the prediction with the next meter reading.",
+          "Check whether it beat the simple forecast of 80 kW."
+        ],
+        "example": "Actual 65 kW · Model error 3 kW",
+        "story": "We compare the forecast with the meter reading an hour later. Does the model beat simply assuming output will stay the same?"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "field": "Civil Engineering",
+    "line1": "Spot cracks",
+    "line2": "on bridges.",
+    "title": "Bridge inspection",
+    "desc": "Train a vision model to highlight cracks in bridge photographs for an inspector to review.",
+    "howToTest": "Label cracks on concrete surfaces. Test on a separate bridge and count false alarms caused by shadows.",
+    "image": "/showcase/03.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Teach the model what a crack looks like",
+        "bullets": [
+          "Inspectors trace cracks in close-up bridge photos.",
+          "They leave joints, stains and shadows unmarked."
+        ],
+        "example": "Training photo · 2 cracks traced",
+        "story": "Can we help inspectors find hairline cracks? We collect close-up bridge photos and ask inspectors to trace the cracks they can see."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Locate cracks in a new photo",
+        "bullets": [
+          "The model studies the edges and texture around each pixel.",
+          "It joins likely crack pixels into highlighted lines."
+        ],
+        "example": "New bridge · 3 lines highlighted",
+        "story": "A vision model learns from the traced examples. It compares textures and edges to separate likely cracks from joints, stains and shadows."
+      },
+      {
+        "title": "Result",
+        "heading": "Verify the highlighted lines",
+        "bullets": [
+          "An inspector checks each line and searches for missed cracks.",
+          "False alerts reveal which patterns confuse the model."
+        ],
+        "example": "2 cracks confirmed · 1 shadow",
+        "story": "The model highlights suspicious areas on a new bridge. Inspectors review each one and check the unmarked areas for missed cracks."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "field": "Healthcare",
+    "line1": "Reading the",
+    "line2": "heart’s rhythm.",
+    "title": "ECG analysis",
+    "desc": "Find unusual heartbeats in ECG recordings and see which parts of the signal shaped each prediction.",
+    "howToTest": "Use de-identified recordings. Separate patients before training and report sensitivity by rhythm class for this research exercise.",
+    "image": "/showcase/04.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Collect labeled heartbeats",
+        "bullets": [
+          "An ECG records the heart’s electrical activity over time.",
+          "Specialists label examples of different rhythms."
+        ],
+        "example": "Recording · 10 seconds",
+        "story": "How can we spot an unusual heartbeat? We start with anonymous ECG recordings in which specialists have labeled different heart rhythms."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Compare the beats",
+        "bullets": [
+          "The model measures the gaps between successive beats.",
+          "It also compares each waveform with labeled examples."
+        ],
+        "example": "Beat intervals · 0.8 s → 0.8 s → 0.5 s",
+        "story": "We split the signal into short windows. A model compares the shape of each beat and the time between beats with patterns it has learned."
+      },
+      {
+        "title": "Result",
+        "heading": "Review the flagged segment",
+        "bullets": [
+          "A reviewer checks the highlighted beat in context.",
+          "Separate patient recordings help reveal false alerts."
+        ],
+        "example": "Review window · Seconds 4–6",
+        "story": "A highlighted segment invites closer review. We test on recordings from different patients and count both missed events and false alarms."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "field": "Telecommunications",
+    "line1": "Predicting",
+    "line2": "signal gaps.",
+    "title": "Signal mapping",
+    "desc": "Combine tower locations and terrain data to find places where mobile coverage may drop.",
+    "howToTest": "Predict received power from distance and elevation. Reserve a whole neighborhood to evaluate the coverage map.",
+    "image": "/showcase/05.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Map reception along a route",
+        "bullets": [
+          "Record signal strength at known locations.",
+          "Add tower distance, terrain and nearby buildings."
+        ],
+        "example": "Street A · 800 m from the tower",
+        "story": "Where might a phone lose signal? We pair field measurements with nearby tower locations, building heights and terrain."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Estimate reception between readings",
+        "bullets": [
+          "A model learns how obstacles affect the signal.",
+          "It predicts reception on streets without measurements."
+        ],
+        "example": "Behind a tall building · Predicted −108 dBm",
+        "story": "The model learns how distance and obstacles affect signal strength. It then estimates reception at locations where we have no measurements."
+      },
+      {
+        "title": "Result",
+        "heading": "Check the coverage map",
+        "bullets": [
+          "A field team measures reception on the flagged street.",
+          "The difference shows how far the estimate was off."
+        ],
+        "example": "Measured −105 dBm · Error 3 dB",
+        "story": "A coverage map shows likely weak spots. We take fresh readings in a neighborhood the model has never seen to check the estimates."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "field": "Mechanical Engineering",
+    "line1": "Hear wear",
+    "line2": "before failure.",
+    "title": "Gear diagnostics",
+    "desc": "Turn gearbox vibration into frequency maps and teach a classifier to recognize signs of wear.",
+    "howToTest": "Compare spectral features with a spectrogram model. Hold out entire machines to test generalization.",
+    "image": "/showcase/06.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Record gearbox vibrations",
+        "bullets": [
+          "Sensors capture vibration as the gears turn.",
+          "Label each recording with speed and known gear condition."
+        ],
+        "example": "Test run · 1,200 revolutions per minute",
+        "story": "Can vibration reveal a worn gear? Sensors record a gearbox running at different speeds with both healthy and worn components."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Find repeating vibrations",
+        "bullets": [
+          "A frequency plot reveals how often vibrations repeat.",
+          "A model compares peaks with healthy gears at the same speed."
+        ],
+        "example": "New peak · 240 cycles per second",
+        "story": "We turn vibration into a frequency map. A classifier looks for repeating peaks linked to wear while accounting for changes in speed."
+      },
+      {
+        "title": "Result",
+        "heading": "Inspect the suspected fault",
+        "bullets": [
+          "A technician checks the gear linked to the unusual pattern.",
+          "Inspection records show whether the warning was justified."
+        ],
+        "example": "Gearbox 04 · Inspection requested",
+        "story": "A flagged pattern tells a technician which recording to inspect. We test on another machine to see whether the warning still holds."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "field": "Environmental Science",
+    "line1": "Mapping the",
+    "line2": "flood line.",
+    "title": "Flood mapping",
+    "desc": "Compare satellite radar images before and after a storm to estimate where floodwater spread.",
+    "howToTest": "Mask permanent water, then compare predicted flood boundaries with independent reference maps using intersection over union.",
+    "image": "/showcase/07.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Compare two views of the river",
+        "bullets": [
+          "Radar satellites capture the area before and after a storm.",
+          "Align both images so each pixel covers the same location."
+        ],
+        "example": "River basin · 2 radar images",
+        "story": "How far did the flood spread? We align satellite radar images of the same river basin taken before and after heavy rain."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Separate new water from permanent water",
+        "bullets": [
+          "The model finds changes in radar reflections linked to water.",
+          "Remove known rivers and lakes from the detected area."
+        ],
+        "example": "Water detected 18 km² · Permanent 11 km²",
+        "story": "We compare the radar reflections and remove permanent rivers and lakes. A classifier identifies areas that appear newly covered by water."
+      },
+      {
+        "title": "Result",
+        "heading": "Map the flood boundary",
+        "bullets": [
+          "Highlight the remaining area as possible flooding.",
+          "Compare the outline with an independent field survey."
+        ],
+        "example": "Estimated new flooding · 7 km²",
+        "story": "The map outlines likely flooding. We overlay an independent flood survey to see where the boundaries agree and where the model missed water."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "field": "Business & Finance",
+    "line1": "Forecasting",
+    "line2": "cash flow.",
+    "title": "Cash flow",
+    "desc": "Predict weekly cash balances and explore how delayed payments affect a small business.",
+    "howToTest": "Build rolling forecasts from anonymized invoices. Compare absolute errors against a seasonal baseline.",
+    "image": "/showcase/08.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "List the week’s payments",
+        "bullets": [
+          "Start with the cash available today.",
+          "Add invoices due from customers and upcoming bills."
+        ],
+        "example": "Opening balance · ৳50,000",
+        "story": "Will there be enough cash for next week’s bills? We organize past invoices, payment dates and expenses into a weekly timeline."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Estimate when cash will arrive",
+        "bullets": [
+          "A model learns which invoices customers tend to pay late.",
+          "Add expected receipts and subtract bills due this week."
+        ],
+        "example": "৳50,000 + ৳20,000 − ৳60,000 = ৳10,000",
+        "story": "A model estimates when customers will pay. We add expected receipts to the opening balance and subtract the bills due each week."
+      },
+      {
+        "title": "Result",
+        "heading": "Test a late payment",
+        "bullets": [
+          "Move the expected receipt into next week.",
+          "The revised balance shows how much cash may be missing."
+        ],
+        "example": "Without the receipt · ৳10,000 shortfall",
+        "story": "The forecast shows when cash could run low. We can move a large payment back a week and see how the projected balance changes."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "field": "Computer Science",
+    "line1": "Search by",
+    "line2": "what you see.",
+    "title": "Visual search",
+    "desc": "Build an image search engine in PyTorch that finds similar photographs without needing keywords.",
+    "howToTest": "Compare color histograms with ResNet embeddings. Rank matches by cosine similarity and evaluate the first five results.",
+    "image": "/showcase/09.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Choose a reference photo",
+        "bullets": [
+          "Select an image that represents what you want to find.",
+          "Send it through the same network used for the gallery."
+        ],
+        "example": "Search photo · A red bicycle",
+        "story": "How can we find a similar photo without keywords? We start with a gallery of images and choose one picture as the search query."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Compare visual features",
+        "bullets": [
+          "The network represents each photo as a list of numbers.",
+          "A similarity score ranks photos by how closely those lists align."
+        ],
+        "example": "Bicycle 0.92 · Red car 0.51",
+        "story": "A neural network turns each image into a list of numbers describing its visual features. We compare the query with every gallery entry."
+      },
+      {
+        "title": "Result",
+        "heading": "Show the closest matches",
+        "bullets": [
+          "Display the five photos with the highest scores.",
+          "Count how many show bicycles rather than just similar colors."
+        ],
+        "example": "4 bicycles in 5 results · 80% precision",
+        "story": "The five closest matches appear first. We check whether they show the same subject or simply share similar colors."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "field": "Education",
+    "line1": "Reading at",
+    "line2": "the right level.",
+    "title": "Readability",
+    "desc": "Estimate how difficult a passage is and highlight sentences that may slow learners down.",
+    "howToTest": "Compare sentence length with language model features. Test on books by authors excluded from training.",
+    "image": "/showcase/10.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Collect passages with known levels",
+        "bullets": [
+          "Teachers rate passages by reading difficulty.",
+          "Pair each text with its assigned level."
+        ],
+        "example": "Reference passage · Grade 6",
+        "story": "Is this passage suitable for a learner? We collect texts that teachers have already rated by reading difficulty."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Measure what makes reading difficult",
+        "bullets": [
+          "The model considers vocabulary and sentence structure.",
+          "It also scores individual sentences to find difficult sections."
+        ],
+        "example": "Sentence 4 · 32 words and 3 unfamiliar terms",
+        "story": "A model combines vocabulary, sentence length and context to estimate difficulty. We also score individual sentences to locate possible stumbling blocks."
+      },
+      {
+        "title": "Result",
+        "heading": "Guide a teacher’s review",
+        "bullets": [
+          "Highlight sentences that may need explanation.",
+          "Compare the prediction with a teacher’s independent rating."
+        ],
+        "example": "Predicted grade 7 · Teacher rating 6",
+        "story": "A teacher sees the suggested reading level and highlighted sentences. We check the estimates against teacher ratings for books by unfamiliar authors."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "field": "Agriculture",
+    "line1": "A closer look",
+    "line2": "at rice leaves.",
+    "title": "Leaf screening",
+    "desc": "Use field photographs to distinguish common rice leaf symptoms from healthy growth.",
+    "howToTest": "Train a classifier across changing light conditions. Reserve one farm for testing and inspect confused classes.",
+    "image": "/showcase/11.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Photograph rice leaves",
+        "bullets": [
+          "Capture healthy and affected leaves in different light.",
+          "Attach a field expert’s symptom label to each example."
+        ],
+        "example": "Leaf 12 · Brown spots visible",
+        "story": "What might explain spots on a rice leaf? We collect photos of healthy and affected leaves under different lighting conditions."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Compare spot patterns",
+        "bullets": [
+          "The model examines spot shape, color and distribution.",
+          "It scores how closely the photo matches each known pattern."
+        ],
+        "example": "Closest match · Oval brown lesions",
+        "story": "A vision model learns how the color, shape and distribution of spots vary across labeled examples. It then scores a new photograph."
+      },
+      {
+        "title": "Result",
+        "heading": "Check the suggested category",
+        "bullets": [
+          "A field expert reviews the highlighted area.",
+          "Photos from a different farm test whether the model generalizes."
+        ],
+        "example": "Leaf 12 · Field review needed",
+        "story": "The screen suggests a symptom category for field review. We test photos from another farm to check how often lighting confuses the model."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "field": "Electrical Engineering",
+    "line1": "Anticipating",
+    "line2": "peak demand.",
+    "title": "Grid demand",
+    "desc": "Forecast tomorrow’s busiest hour on the grid from weather, calendar patterns and historical load.",
+    "howToTest": "Compare predictions with the same weekday last week. Score both peak timing and peak magnitude.",
+    "image": "/showcase/12.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Build an hourly demand record",
+        "bullets": [
+          "Pair electricity use with weather and calendar data.",
+          "Mark holidays and workdays so the model can compare similar days."
+        ],
+        "example": "Tomorrow · Working day, 34 °C",
+        "story": "When will tomorrow’s electricity demand peak? We line up hourly demand records with weather forecasts, weekdays and holidays."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Forecast each hour",
+        "bullets": [
+          "The model learns how demand changes on hot workdays.",
+          "It estimates consumption for all 24 hours tomorrow."
+        ],
+        "example": "5 pm · 420 MW → 6 pm · 460 MW",
+        "story": "A model estimates demand for each hour. It uses previous hot days and similar work schedules to learn when consumption tends to rise."
+      },
+      {
+        "title": "Result",
+        "heading": "Identify the busiest hour",
+        "bullets": [
+          "The highest forecast value gives the expected peak.",
+          "Compare its size and timing with actual grid readings."
+        ],
+        "example": "Predicted 6 pm · Actual 7 pm",
+        "story": "The highest point on the forecast curve gives the predicted peak hour. We compare its timing and size with the next day’s meter readings."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "field": "Civil Engineering",
+    "line1": "Predicting",
+    "line2": "concrete strength.",
+    "title": "Mix design",
+    "desc": "Estimate 28-day compressive strength from mix proportions and curing records.",
+    "howToTest": "Compare linear regression and boosted trees on unseen mix batches. Report mean absolute error in MPa.",
+    "image": "/showcase/13.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Record the concrete recipe",
+        "bullets": [
+          "Measure the water, cement and aggregates in each batch.",
+          "Add the strength measured after 28 days of curing."
+        ],
+        "example": "Water 180 kg · Cement 360 kg",
+        "story": "How strong will this concrete be after 28 days? We pair mix recipes and curing records with laboratory compression tests."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Estimate strength for a new mix",
+        "bullets": [
+          "The model learns how past recipes relate to test results.",
+          "It uses the new mix proportions to estimate strength."
+        ],
+        "example": "Water–cement ratio 0.50 · Estimate 32 MPa",
+        "story": "The model learns how water, cement, aggregates and curing conditions relate to strength. We enter a new recipe to get an estimate."
+      },
+      {
+        "title": "Result",
+        "heading": "Check against a laboratory test",
+        "bullets": [
+          "A press crushes a sample after 28 days.",
+          "Compare its measured strength with the model estimate."
+        ],
+        "example": "Measured 34 MPa · Error 2 MPa",
+        "story": "The estimate appears in megapascals. We compare it with the crushing test for a new batch to measure the prediction error."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "field": "Healthcare",
+    "line1": "Checking",
+    "line2": "X-ray quality.",
+    "title": "Image quality",
+    "desc": "Identify chest radiographs with blur or poor exposure for a research review queue.",
+    "howToTest": "Use de-identified images with quality labels. Compare error rates across devices and review false positives.",
+    "image": "/showcase/14.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Collect X-rays with quality ratings",
+        "bullets": [
+          "Remove patient identifiers from the images.",
+          "Specialists label examples of blur and poor exposure."
+        ],
+        "example": "Training labels · Clear, blurred, poorly exposed",
+        "story": "Is this chest X-ray clear enough for review? We start with de-identified images that specialists have rated for blur and exposure."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Look for signs of poor image quality",
+        "bullets": [
+          "The model examines edge sharpness and contrast.",
+          "It compares each new image with the labeled examples."
+        ],
+        "example": "Image 08 · Possible motion blur",
+        "story": "A vision model learns to recognize soft edges and lost contrast. It scores each new image for potential quality problems."
+      },
+      {
+        "title": "Result",
+        "heading": "Route the image for review",
+        "bullets": [
+          "A specialist checks whether the flag is justified.",
+          "Compare false alerts across different scanners."
+        ],
+        "example": "Image 08 · Quality review requested",
+        "story": "Flagged images enter a human review queue. We compare results across scanners to see whether one device triggers extra false alerts."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "field": "Telecommunications",
+    "line1": "Tracking a",
+    "line2": "satellite link.",
+    "title": "Link forecasting",
+    "desc": "Predict changes in satellite signal quality as elevation and weather shift during each pass.",
+    "howToTest": "Use past signal measurements and orbital geometry. Evaluate on later passes against a persistence forecast.",
+    "image": "/showcase/15.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Track each satellite pass",
+        "bullets": [
+          "Record signal strength as the satellite crosses the sky.",
+          "Match each reading to elevation and local weather."
+        ],
+        "example": "Pass begins · Elevation 12°",
+        "story": "When might a satellite connection weaken? We align past signal readings with the satellite’s position and local weather during each pass."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Predict when reception may weaken",
+        "bullets": [
+          "The model learns from past passes under similar conditions.",
+          "It estimates signal strength along the next flight path."
+        ],
+        "example": "Expected signal dip · 14:06–14:08",
+        "story": "The model learns how signal strength changes as the satellite rises and sets. It combines the next flight path with forecast weather."
+      },
+      {
+        "title": "Result",
+        "heading": "Check the timing of the dip",
+        "bullets": [
+          "Highlight the forecast interval on a timeline.",
+          "Compare it with the next recorded pass."
+        ],
+        "example": "Actual dip · 14:07–14:09",
+        "story": "A timeline highlights possible dips in reception. We compare it with the next recorded pass to check whether the predicted dips occurred."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "field": "Mechanical Engineering",
+    "line1": "Power in",
+    "line2": "the wind.",
+    "title": "Wind turbines",
+    "desc": "Learn a turbine’s power curve and spot when output falls below expectations.",
+    "howToTest": "Fit a baseline on normal operating periods. Check anomalous days against maintenance and curtailment logs.",
+    "image": "/showcase/16.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Measure wind and power together",
+        "bullets": [
+          "Record wind speed and turbine output at the same time.",
+          "Keep normal operating periods as reference examples."
+        ],
+        "example": "Wind speed · 8 m/s",
+        "story": "Is this turbine producing as much power as expected? We pair wind speed with output during periods of normal operation."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Learn the turbine’s power curve",
+        "bullets": [
+          "A model estimates typical output at each wind speed.",
+          "Compare the live reading with the expected value."
+        ],
+        "example": "Expected 900 kW · Actual 720 kW",
+        "story": "A model learns the usual power output at each wind speed. It compares that estimate with the turbine’s actual readings over time."
+      },
+      {
+        "title": "Result",
+        "heading": "Investigate a persistent gap",
+        "bullets": [
+          "Check whether operators deliberately reduced output.",
+          "If the gap remains unexplained, request an inspection."
+        ],
+        "example": "Output gap · 180 kW below expected",
+        "story": "A persistent gap prompts a maintenance check. Operators review shutdown records first to rule out deliberate reductions in output."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "field": "Environmental Science",
+    "line1": "Tomorrow’s",
+    "line2": "air quality.",
+    "title": "Air quality",
+    "desc": "Forecast fine particle levels across Dhaka using monitoring stations and weather observations.",
+    "howToTest": "Predict next-day PM2.5 with lagged features. Measure forecast error by station and season.",
+    "image": "/showcase/17.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Gather air readings across Dhaka",
+        "bullets": [
+          "Stations measure fine particles suspended in the air.",
+          "Pair recent readings with wind, rain and humidity forecasts."
+        ],
+        "example": "Station A · PM2.5 today 58 µg/m³",
+        "story": "What could air quality in Dhaka look like tomorrow? We combine recent fine particle measurements with forecasts for wind, humidity and rain."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Forecast tomorrow’s particle levels",
+        "bullets": [
+          "The model learns how weather affects particle buildup.",
+          "It estimates the next day’s average for each station."
+        ],
+        "example": "Station A · Forecast 46 µg/m³",
+        "story": "The model learns which weather patterns tend to trap or disperse particles. It predicts tomorrow’s PM2.5 level at each monitoring station."
+      },
+      {
+        "title": "Result",
+        "heading": "Compare the map with observations",
+        "bullets": [
+          "Plot each station’s forecast on the city map.",
+          "Check the estimates against the following day’s readings."
+        ],
+        "example": "Measured 50 µg/m³ · Error 4 µg/m³",
+        "story": "We map the estimates and compare them with the next day’s observations. Errors by station show where the forecast needs improvement."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "field": "Business & Finance",
+    "line1": "Predicting",
+    "line2": "port delays.",
+    "title": "Port logistics",
+    "desc": "Estimate cargo arrival delays using ship movements, weather and port congestion.",
+    "howToTest": "Use only information available at departure. Compare forecasts with scheduled arrivals on future voyages.",
+    "image": "/showcase/18.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Record the departure conditions",
+        "bullets": [
+          "Collect earlier voyage times for the same shipping route.",
+          "Add the weather forecast and port queue at departure."
+        ],
+        "example": "Scheduled voyage · 36 hours",
+        "story": "Which shipments might arrive late? We collect past voyage durations, departure times, weather forecasts and port queues known at departure."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Estimate the travel time",
+        "bullets": [
+          "The model compares the voyage with similar past trips.",
+          "It accounts for expected weather and port congestion."
+        ],
+        "example": "Estimated voyage · 41 hours",
+        "story": "A model compares each new voyage with similar routes and conditions. It estimates how many hours the trip is likely to take."
+      },
+      {
+        "title": "Result",
+        "heading": "Flag likely delays",
+        "bullets": [
+          "Compare the estimated arrival with the shipping schedule.",
+          "Check the prediction against the actual arrival log."
+        ],
+        "example": "Expected delay · 5 hours",
+        "story": "We add the estimated travel time to departure and compare it with the shipping schedule. Later arrival logs reveal how accurate the warning was."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "field": "Computer Science",
+    "line1": "Detecting",
+    "line2": "model drift.",
+    "title": "Model monitoring",
+    "desc": "Monitor a live data stream and spot when an AI model starts seeing unfamiliar inputs.",
+    "howToTest": "Simulate a distribution shift. Track alerts and later accuracy before testing a retraining strategy.",
+    "image": "/showcase/19.webp",
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Establish a reference pattern",
+        "bullets": [
+          "Measure how often each type of input appears in training.",
+          "Track the same proportions in incoming data."
+        ],
+        "example": "Training data · 20% nighttime images",
+        "story": "How can we tell when an AI model needs attention? We record typical input patterns from training and compare them with incoming data."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Detect a shift in incoming data",
+        "bullets": [
+          "Compare recent batches with the original proportions.",
+          "A sustained change triggers a performance review."
+        ],
+        "example": "Recent data · 55% nighttime images",
+        "story": "A monitoring system checks whether recent values have shifted beyond their usual range. A sustained change triggers a review."
+      },
+      {
+        "title": "Result",
+        "heading": "Check whether accuracy changed",
+        "bullets": [
+          "Compare predictions with newly verified labels.",
+          "Test a revised model if performance has dropped."
+        ],
+        "example": "Example accuracy · 91% → 83%",
+        "story": "We check new predictions against verified outcomes. If accuracy has fallen, we test an updated model before deciding whether to replace the original."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "field": "Education",
+    "line1": "Find the next",
+    "line2": "lesson.",
+    "title": "Learning paths",
+    "desc": "Connect prerequisite concepts in a knowledge graph and suggest what a learner could practice next.",
+    "howToTest": "Map skills to lesson outcomes. Compare recommendations against teacher-selected sequences and review skipped prerequisites.",
+    "image": null,
+    "steps": [
+      {
+        "title": "Input",
+        "heading": "Connect lessons by prerequisite",
+        "bullets": [
+          "Map which skills each lesson depends on.",
+          "Add the learner’s latest quiz answers to the map."
+        ],
+        "example": "Goal · Understand linear regression",
+        "story": "What should a learner practice next? We connect lessons by prerequisite skills and add the learner’s recent quiz results."
+      },
+      {
+        "title": "Analysis",
+        "heading": "Trace a mistake back to a skill",
+        "bullets": [
+          "The system follows links from missed questions to earlier topics.",
+          "Repeated errors point to a skill worth practicing."
+        ],
+        "example": "Slope questions · 1 correct out of 4",
+        "story": "The system traces a difficult topic back to earlier skills. For example, trouble with linear regression may point to a gap in understanding slopes."
+      },
+      {
+        "title": "Result",
+        "heading": "Recommend the next lesson",
+        "bullets": [
+          "Offer a short activity on reading slope from a graph.",
+          "A follow-up quiz checks whether the learner is ready to move on."
+        ],
+        "example": "Next lesson · Rise over run",
+        "story": "The learner gets a suggested lesson and a reason for it. A follow-up question checks whether the missing skill has improved."
+      }
+    ]
+  }
+]
